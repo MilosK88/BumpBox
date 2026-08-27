@@ -1,20 +1,32 @@
 Artifact class: Architecture phase-entry gate
-Status: Proposed
-Owner acceptance: Pending
+Status: PASS
+Owner acceptance: Recorded on 2026-08-27
 Delivery horizon: MVP architecture
 Assurance: Prototype only; security unreviewed; legally unreviewed; production blocked
-Implementation authority: None
+Implementation authority: AIP-2 documentation only
 Last updated: 2026-08-27
 
 # AIP-2 Entry Gate
 
 ## Purpose
 
-This document defines the conditions under which AIP-2 architecture documentation may begin. It does not itself satisfy those conditions and does not authorize implementation.
+This document defines and records the conditions under which AIP-2 architecture
+documentation may begin. The conditions are satisfied by the explicit owner
+responses recorded on 2026-08-27. This gate does not authorize implementation.
 
-The current entry-gate outcome is `BLOCKED` pending owner response and a later
-authorized decision-recording sprint. No recommendation, draft, or partial
-response is a pass.
+The current entry-gate outcome is `PASS`. The authoritative responses are in the
+[owner decision record](../product/owner-decision-record-2026-08-27.md); no
+recommendation, draft, partial response, or inferred choice produced this pass.
+
+```text
+AIP-2 documentation is authorized.
+
+AIP-2 content has not yet begun.
+
+AIP-3 is not authorized.
+
+Program implementation remains blocked.
+```
 
 ## Mandatory pass conditions
 
@@ -50,17 +62,14 @@ AIP-2 status is `PASS` only when all are true:
 
 8. The owner explicitly authorizes AIP-2 through `GATE-AIP2-001`.
 
-An amended response passes only when its replacement is concrete, internally
-consistent, within the documentation-only AIP-2 boundary, and recorded through
-the later process below. A deferred mandatory response does not pass unless the
-owner supplies a complete narrower AIP-2 scope that satisfies every applicable
-condition.
+Every condition above is satisfied by the exact accepted responses shown in the
+gate-status table. No amendment or deferred mandatory response was used.
 
 ## Non-blocking decisions
 
 The following do not block AIP-2:
 
-- final public license;
+- license-file realization;
 - exact toolchain;
 - program framework;
 - package manager;
@@ -73,9 +82,9 @@ The following do not block AIP-2:
 - Kora; and
 - Package Vault final public component name.
 
-They remain required at their later gates. In particular, a license decision
-does not authorize license realization, and the absence of a license does not
-authorize public reuse.
+They remain required at their later gates. Apache License 2.0 is selected, but
+that decision does not authorize license realization, and the absence of a
+license file does not authorize public reuse.
 
 ## What AIP-2 may produce
 
@@ -89,8 +98,9 @@ AIP-2 may create:
 - source-of-truth matrix;
 - on-chain/off-chain responsibility boundary;
 - quality-attribute scenarios;
-- backend boundary at the level authorized by `GATE-KERNEL-001`; and
-- proposed ADRs for protocol/backend boundaries and role separation.
+- backend boundary at the level authorized by `GATE-KERNEL-001`;
+- proposed ADR-0006 for protocol/backend boundaries; and
+- proposed ADR-0007 for role separation.
 
 Every artifact remains architecture documentation and must preserve its source
 classification, owner status, assurance boundary, and deferred decisions.
@@ -120,19 +130,35 @@ behavior or production authorization.
 ## Gate-status table
 
 The seven required owner gates are shown with `Required` set to `Yes`. The
-license gate is included for decision-packet completeness and is explicitly
-non-blocking.
+license gate is included for decision-record completeness and remains
+non-blocking for AIP-2.
 
-| Gate | Required | Current status | Evidence | Pass condition |
-| ---- | -------: | -------------- | -------- | -------------- |
-| `GATE-POSITION-001` | Yes | Pending owner response | [Owner packet](../product/owner-decision-gates.md#gate-position-001); proposed [ADR-0000](../decisions/ADR-0000-project-identity-and-positioning.md) | Concrete accepted or precisely amended position is recorded. |
-| `GATE-PRODUCT-001` | Yes | Pending owner response | [Owner packet](../product/owner-decision-gates.md#gate-product-001); proposed [product contract](../product/product-contract.md) | Normative AIP-2 product input is accepted or precisely amended and recorded. |
-| `GATE-KERNEL-001` | Yes | Pending owner response | [Owner packet](../product/owner-decision-gates.md#gate-kernel-001); proposed [ADR-0021](../decisions/ADR-0021-reference-kernel-strategy.md) | One permitted backend assumption or a complete consistent amendment is recorded. |
-| `GATE-AUDIENCE-001` | Yes | Pending owner response | [Owner packet](../product/owner-decision-gates.md#gate-audience-001); proposed [audience evidence](../product/target-users-and-adoption.md) | Technical and product-discovery audiences for architecture use are explicit. |
-| `GATE-LUKUL-001` | Yes | Pending owner response | [Owner packet](../product/owner-decision-gates.md#gate-lukul-001); proposed [product contract](../product/product-contract.md) | Dependency, privacy, signing, authority, outage, and future-adapter boundary is explicit. |
-| `GATE-ROLE-001` | Yes | Pending owner response | [Owner packet](../product/owner-decision-gates.md#gate-role-001); proposed actor model in the [product contract](../product/product-contract.md) | Complete address-level relationships for AIP-2 trust modelling are recorded. |
-| `GATE-LICENSE-001` | No | Pending owner response | [Owner packet](../product/owner-decision-gates.md#gate-license-001); proposed [ADR-0023](../decisions/ADR-0023-public-license.md) | Non-blocking; any selection still requires a later realization sprint. |
-| `GATE-AIP2-001` | Yes | Pending owner response | [Owner packet](../product/owner-decision-gates.md#gate-aip2-001); this entry gate | Owner authorization is explicit and all mandatory prerequisites pass. |
+| Gate | Required | Exact owner response | Decision record and affected accepted artifact | Result |
+| ---- | -------: | -------------------- | ---------------------------------------------- | ------ |
+| `GATE-POSITION-001` | Yes | `GATE-POSITION-001: ACCEPT` | [Owner record](../product/owner-decision-record-2026-08-27.md); accepted [ADR-0000](../decisions/ADR-0000-project-identity-and-positioning.md) | PASS |
+| `GATE-PRODUCT-001` | Yes | `GATE-PRODUCT-001: ACCEPT` | [Owner record](../product/owner-decision-record-2026-08-27.md); accepted [product contract](../product/product-contract.md), [MVP boundary](../product/mvp-and-non-goals.md), and [terminology](../product/terminology.md) | PASS |
+| `GATE-KERNEL-001` | Yes | `GATE-KERNEL-001: OPTION_2` | [Owner record](../product/owner-decision-record-2026-08-27.md); accepted [ADR-0021](../decisions/ADR-0021-reference-kernel-strategy.md) | PASS |
+| `GATE-AUDIENCE-001` | Yes | `GATE-AUDIENCE-001: TWO_LAYER_AUDIENCE` | [Owner record](../product/owner-decision-record-2026-08-27.md); accepted architecture [audience assumption](../product/target-users-and-adoption.md) | PASS |
+| `GATE-LUKUL-001` | Yes | `GATE-LUKUL-001: ACCEPT` | [Owner record](../product/owner-decision-record-2026-08-27.md); binding boundary in the accepted [product contract](../product/product-contract.md) | PASS |
+| `GATE-ROLE-001` | Yes | `GATE-ROLE-001: ACCEPT_RECOMMENDED` | [Owner record](../product/owner-decision-record-2026-08-27.md); address-level assumptions reflected in the accepted [product contract](../product/product-contract.md) | PASS |
+| `GATE-LICENSE-001` | No | `GATE-LICENSE-001: APACHE_2_0` | [Owner record](../product/owner-decision-record-2026-08-27.md); accepted [ADR-0023](../decisions/ADR-0023-public-license.md) | PASS (non-blocking; realization pending) |
+| `GATE-AIP2-001` | Yes | `GATE-AIP2-001: AUTHORIZE_AFTER_GATE_PASS` | [Owner record](../product/owner-decision-record-2026-08-27.md); this entry gate | PASS |
+
+## Contradiction review
+
+- Positioning is accepted through ADR-0000.
+- The product contract is accepted for architecture use.
+- Package Vault is selected as one minimal reference kernel; no second backend
+  implementation is authorized.
+- The two-layer audience is accepted for architecture use; market validation is
+  not established.
+- LuKul isolation is a binding architecture boundary.
+- Address-level role assumptions are accepted; instruction enforcement remains
+  unresolved.
+- No accepted response contradicts accepted branding ADR-0022, the clean-room
+  policy and provenance, the prior-art register, backend-conformance findings,
+  or prototype/mainnet restrictions.
+- `GATE-AIP2-001` explicitly authorizes AIP-2 documentation after this pass.
 
 ## Failure conditions
 
@@ -149,9 +175,9 @@ AIP-2 status is `FAIL` or `BLOCKED` if:
 
 `UNKNOWN` or an ambiguous amendment cannot be promoted to `PASS`.
 
-## Post-owner-response process
+## Completed owner-response realization process
 
-A separate authorized sprint must:
+AIP-1B.3D is authorized to:
 
 1. read the owner response;
 2. validate every response value;
@@ -161,7 +187,9 @@ A separate authorized sprint must:
 6. push the decision branch; and
 7. verify that AIP-2 is either authorized or blocked.
 
-Those steps are not performed in AIP-1B.3.
+The decision and entry-gate updates are recorded in this sprint. Commit and
+remote preservation occur only after the complete validation required by the
+AIP-1B.3D work order. AIP-2 content has not begun.
 
 ## Source basis and decision dependencies
 

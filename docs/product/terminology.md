@@ -1,6 +1,6 @@
-Artifact class: Proposed product vocabulary authority
-Status: Proposed
-Owner acceptance: Pending
+Artifact class: Product vocabulary authority
+Status: Accepted current vocabulary for AIP-2
+Owner acceptance: Granted on 2026-08-27
 Delivery horizon: MVP
 Assurance: Prototype only; security unreviewed; legally unreviewed; production blocked
 Implementation authority: None
@@ -8,31 +8,32 @@ Last updated: 2026-08-27
 
 # Terminology
 
-Uppercase normative terms describe the proposed product contract. They become
-binding implementation requirements only after explicit owner acceptance and
-linkage to accepted architecture decisions.
+Uppercase normative terms describe the accepted current product vocabulary for
+AIP-2. Terminology acceptance does not authorize implementation.
 
 ## Purpose and use
 
-This document defines proposed product meanings. It does not prescribe program
+This document defines accepted product meanings for architecture use. It does
+not prescribe program
 types, stored-data structures, transaction call signatures, serialization,
-deadlines, or role-overlap rules. Architecture specifications may add precision
-but must not silently change these meanings.
+deadlines, or instruction-level enforcement of accepted address relationships.
+Architecture specifications may add precision but must not silently change
+these meanings.
 
 ## Canonical vocabulary
 
 | Canonical term | Plain-language definition | Developer meaning | Allowed contexts | Avoid or prohibit | Public/privacy note |
 | --- | --- | --- | --- | --- | --- |
 | BumpBox | The accepted current project name for the prototype service-delivery claim and settlement-policy layer. | Product/orchestration boundary above a settlement backend and beside an independent source platform. | Internal and public prototype and architecture documentation. | Implication that every component or account uses a PDA; legal-clearance or permanent-production-brand claim. | “Bump” is a branding reference to Solana PDA bump seeds; the name supplies no privacy or storage assurance. |
-| Package Vault | Provisional component codename for a possible Solana reference settlement kernel. | Candidate backend used to validate owner-accepted custody and claim semantics. | Architecture comparison and proposed prototype scope. | Final public brand; product moat; novel escrow; insured vault; regulated custodian. | Public settlement metadata would remain visible. |
+| Package Vault | Provisional component codename for the selected Solana reference settlement kernel strategy. | Architecture reference backend whose realization has not started. | Architecture comparison and accepted prototype scope. | Final public brand; product moat; novel escrow; insured vault; regulated custodian. | Public settlement metadata would remain visible. |
 | Service agreement | The private commercial understanding about service content and terms. | Source-platform-owned private record; not the public settlement representation. | Private source-platform and product-boundary discussion. | On-chain readable contract; settlement source of truth. | May contain sensitive service, identity, and commercial data and stays off chain. |
 | Settlement agreement | The proposed public arrangement governing controlled principal, units, parties, and settlement policy. | Backend-recognized generic settlement state, without human-readable service content. | Product workflow and settlement status. | Copy of the private service agreement; legal escrow agreement. | Addresses, amounts, timing, and relationships may be public. |
 | Service package | A finite prepaid bundle of interchangeable service units. | Product grouping with a fixed unit count and price assumption. | Product scope and user explanations. | Subscription entitlement; arbitrary milestone list. | Package size and value may be inferable from public settlement data. |
 | Service unit | One interchangeable portion of the package at the fixed unit price. | Integer claim quantity multiplied by one agreement-level unit price; exact mechanics remain unresolved. | Product requirements and accounting explanations. | Fractional display arithmetic; unique milestone with arbitrary price. | Unit counts may be public and linkable to activity. |
-| Client | Party that reviews and funds the proposed settlement agreement and exercises client confirmation rights. | Product role; address and overlap rules are deferred. | Product workflows, UX, and later role architecture. | Employer, buyer, patient, trainee, or LuKul-specific role as canonical vocabulary. | A public address need not reveal a legal identity, but may be linkable. |
+| Client | Party that reviews and funds the proposed settlement agreement and exercises client confirmation rights. | Product role; `client != provider` is accepted for AIP-2, while exact instruction enforcement is deferred. | Product workflows, UX, and later role architecture. | Employer, buyer, patient, trainee, or LuKul-specific role as canonical vocabulary. | A public address need not reveal a legal identity, but may be linkable. |
 | Provider | Party eligible to receive controlled value for finalized delivered-unit claims. | Product role; not necessarily the claim submitter. | Product workflows, UX, and later role architecture. | Worker or seller as required marketplace semantics. | Provider address and receipts may be public. |
-| Claim submitter | Authorized party that proposes a sanitized claim. | Role permitted to submit claim intent without approval or release authority. | Product and trust-boundary discussion. | Oracle; automatic payer; proof that service occurred. | Its address or activity may be observable even when service content is absent. |
-| Resolver | Dedicated party proposed to decide a challenged claim within bounded authority. | Agreement-related decision role whose overlap, rotation, powers, and timeout remain unresolved. | Product explanations and future authority models. | Judge of service quality; global administrator; guaranteed neutral arbitrator. | Resolver identity/address and timing may be public and correlatable. |
+| Claim submitter | Authorized party that proposes a sanitized claim. | May equal the provider; if distinct, accepted AIP-2 assumptions permit eligible proposal or cancellation but no approval, rejection, challenge, early finalization, resolution, principal receipt or redirection, or administrator authority. Exact instruction enforcement is deferred. | Product and trust-boundary discussion. | Oracle; automatic payer; proof that service occurred. | Its address or activity may be observable even when service content is absent. |
+| Resolver | Dedicated party proposed to decide a challenged claim within bounded authority. | Accepted AIP-2 assumptions separate its address from client, provider, claim submitter, and protocol administrator; exact powers, rotation, timeout, instruction enforcement, and real-world independence remain unresolved. | Product explanations and future authority models. | Judge of service quality; global administrator; guaranteed neutral arbitrator. | Resolver identity/address and timing may be public and correlatable. |
 | Delivery event | Authoritative private source-platform record that a delivery-related fact occurred. | Versioned private input that may be sanitized into claim intent. | Source-platform and adapter contracts. | On-chain evidence; direct release command. | Private content and source identifiers must not enter public state. |
 | Claim proposal | Sanitized intent to request settlement for a number of units. | Off-chain or pre-submission product object that has no fund-moving authority. | Adapter, SDK, and review workflows. | Final settlement; payment instruction; proof of quality. | Must exclude private service content and private source identifiers. |
 | Claim | A settlement request subject to the selected confirmation and resolution policy. | Backend-recognized request for a controlled amount derived from proposed units. | Product state and settlement explanations. | Invoice with arbitrary marketplace semantics; private dispute narrative. | Amount, timing, parties, and state may be public. |
@@ -47,7 +48,7 @@ but must not silently change these meanings.
 | Released amount | Controlled value already transferred through eligible finalized settlement. | Cumulative settlement output counted once in conservation. | Receipts, status, and accounting. | Clicked amount; requested amount; merely indexed amount. | Recipient, amount, and timing may be public. |
 | Refundable amount | Portion of controlled liability eligible for client return under the current state and owner-accepted rules. | State-derived amount, not an unconditional promise. | Exit and refund explanations. | Guaranteed refund; raw vault balance. | Eligibility and eventual transfer may be public. |
 | Surplus vault balance | Same-mint tokens present beyond recorded controlled liability. | Unsolicited or unidentified balance that must remain separate from earnings and refunds. | Accounting-risk and later recovery design. | Client windfall; provider earnings; controlled principal. | A transfer may be public even when its sender or purpose is unknown. |
-| Settlement backend | System that enforces custody, authorization, deadlines, releases, refunds, conservation, and terminal settlement. | Replaceable conceptual boundary; concrete interface and backend selection remain unresolved. | Product boundary and conformance evaluation. | Source platform; UI policy; authoritative service database. | Its ledger exposes settlement metadata according to the selected network. |
+| Settlement backend | System that enforces custody, authorization, deadlines, releases, refunds, conservation, and terminal settlement. | Replaceable conceptual boundary; Package Vault is selected as the one MVP reference strategy, while its concrete interface and implementation remain unresolved. | Product boundary and conformance evaluation. | Source platform; UI policy; authoritative service database. | Its ledger exposes settlement metadata according to the selected network. |
 | Source platform | Independently usable system authoritative for private service records and source-event correctness. | External trust boundary that may later emit sanitized asynchronous intent. | Integration and source-of-truth documentation. | Fund-settlement authority; required LuKul dependency. | Private records stay off chain and outside the settlement repository. |
 | Commitment | Public integrity value intended to detect whether independently held private material changed. | Versioned integrity commitment whose encoding and domain separation are unresolved. | Integrity and reconciliation discussion with limitations. | Encryption; confidentiality; anonymity; deletion; proof that content is true. | Low-entropy or linkable inputs may still leak through guessing and correlation. |
 | Permissionless finalization | Ability for any address to submit an already eligible finalization transaction. | Caller advances a deterministic eligible transition but cannot choose amount or destination. | Optimistic liveness explanations. | Automatic execution; discretionary payout; free transaction. | A fee payer and submitted transaction are still required. |
@@ -108,12 +109,12 @@ when needed to prevent misunderstanding.
 
 ## Source basis and decision dependencies
 
-- [Product contract](product-contract.md) is the proposed normative source for
+- [Product contract](product-contract.md) is the accepted normative source for
   the product boundaries summarized by these terms.
 - [ADR-0000](../decisions/ADR-0000-project-identity-and-positioning.md) governs
-  proposed positioning, confidentiality limitations, and the LuKul boundary.
+  accepted positioning, confidentiality limitations, and the LuKul boundary.
 - [ADR-0021](../decisions/ADR-0021-reference-kernel-strategy.md) governs the
-  proposed reference-backend strategy and replacement path.
+  accepted reference-backend strategy and replacement path.
 - [ADR-0022](../decisions/ADR-0022-public-branding.md) governs the accepted
   current project and repository name and historical-name treatment.
 - [Prior-art register](../research/prior-art-register.md),
@@ -121,5 +122,6 @@ when needed to prevent misunderstanding.
   and [differentiation analysis](../research/differentiation-analysis.md) support
   the prior-art and scope limits without making these terms novelty claims.
 - [Open questions](../decisions/open-questions.md) keeps production naming
-  diligence, license, cohort, backend, role, timing, custody, and implementation
-  gates unresolved.
+  diligence, validation, timing, custody, instruction enforcement, and
+  implementation gates visible, including realization limits on resolved
+  architecture choices.

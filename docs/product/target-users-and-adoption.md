@@ -1,6 +1,6 @@
 Artifact class: Product evidence, hypotheses, and discovery plan
-Status: Proposed
-Owner acceptance: Pending
+Status: Architecture audience accepted; market evidence unvalidated
+Owner acceptance: Granted for architecture audience on 2026-08-27
 Delivery horizon: MVP
 Assurance: Prototype only; security unreviewed; legally unreviewed; production blocked
 Implementation authority: None
@@ -8,9 +8,14 @@ Last updated: 2026-08-27
 
 # Target Users and Adoption
 
-Uppercase normative terms describe the proposed product contract. They become
-binding implementation requirements only after explicit owner acceptance and
-linkage to accepted architecture decisions.
+Architecture audience assumption: Accepted on 2026-08-27
+
+Market validation: Not established
+
+Owner response: `GATE-AUDIENCE-001: TWO_LAYER_AUDIENCE`
+
+The audience decision guides AIP-2 and prototype framing. It is not evidence of
+demand and does not authorize a pilot or implementation.
 
 ## Purpose and evidence boundary
 
@@ -36,10 +41,11 @@ Statements use only these classifications:
 
 - **Classification:** `OWNER_DIRECTIVE`.
 - BumpBox must remain useful without LuKul.
-- Current LuKul users are not the proposed MVP adoption cohort.
+- Current LuKul users are not the primary MVP cohort.
 - No live LuKul adapter, production connection, or private LuKul access belongs
   in the MVP.
-- The target cohort remains an owner decision.
+- The architecture audience is owner-selected; product validation remains an
+  open evidence question.
 
 ### Founder-supplied wallet-friction evidence
 
@@ -118,18 +124,18 @@ Statements use only these classifications:
 - No demand, segment size, switching intent, or payment preference is claimed
   for any of them.
 
-## Recommended working audience
+## Accepted architecture audiences
 
-**Recommendation — `ARCHITECTURAL_RECOMMENDATION`, not an owner-selected
-cohort:**
+**Owner-selected architecture assumption — not market validation:**
 
 ```text
 Technical and educational audience:
-Solana developers, reviewers, and service-platform integrators.
+Solana developers, architecture reviewers, security reviewers, and
+service-platform integrators.
 
 Product-discovery audience:
 Wallet-tolerant service providers and clients who already use prepaid
-packages, credits, or retainers.
+service packages, credits, blocks, or retainers.
 ```
 
 The technical audience can assess architecture and integration quality without
@@ -268,19 +274,22 @@ Recommend narrowing, pivoting, or stopping if:
 ## Source basis and decision dependencies
 
 - [ADR-0000](../decisions/ADR-0000-project-identity-and-positioning.md) records
-  proposed positioning and the LuKul adoption boundary.
-- [ADR-0021](../decisions/ADR-0021-reference-kernel-strategy.md) keeps adapter-
-  only and abandonment paths available.
+  accepted positioning and the LuKul adoption boundary.
+- [ADR-0021](../decisions/ADR-0021-reference-kernel-strategy.md) selects one
+  reference-kernel strategy while keeping adapter-only and abandonment paths
+  available for reassessment.
 - [ADR-0022](../decisions/ADR-0022-public-branding.md) records BumpBox as the
-  accepted current name without selecting a cohort or accepting product claims.
+  accepted current name; the architecture audience is separately accepted in
+  the [owner decision record](owner-decision-record-2026-08-27.md).
 - [Prior-art register](../research/prior-art-register.md) is the authority for
   external comparable-system evidence.
 - [Settlement-backend conformance](../research/settlement-backend-conformance.md)
   informs backend fit, not user demand.
 - [Differentiation analysis](../research/differentiation-analysis.md) records the
   founder-supplied wallet-friction evidence and target-user hypothesis.
-- [Open questions](../decisions/open-questions.md) tracks OQ-PRODUCT-001 and
-  OQ-VALIDATION-001 alongside unresolved naming-diligence, license, backend, and
-  security gates.
+- [Open questions](../decisions/open-questions.md) records OQ-PRODUCT-001 as
+  resolved for AIP-2 and keeps OQ-VALIDATION-001 and other technical, naming,
+  and security gates visible.
 
-The initial audience and minimum evidence standard remain owner decisions.
+The architecture audience is accepted. The minimum evidence standard and actual
+market validation remain unresolved.

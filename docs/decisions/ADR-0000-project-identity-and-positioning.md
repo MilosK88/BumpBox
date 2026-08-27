@@ -1,14 +1,14 @@
 ---
 adr_id: ADR-0000
 title: Project identity and positioning
-decision_status: proposed
+decision_status: accepted
 realization_status: designed
 delivery_horizon: mvp
 assurance_status: prototype_only
 decision_owner: project_owner
 date_proposed: 2026-08-27
-date_decided: null
-approval_evidence: null
+date_decided: 2026-08-27
+approval_evidence: ../product/owner-decision-record-2026-08-27.md
 supersedes: null
 superseded_by: null
 related_questions:
@@ -21,11 +21,11 @@ related_questions:
 
 ## Decision summary
 
-Recommend a narrow service-delivery claim orchestration and settlement-policy
-positioning for BumpBox, paired with Package Vault as an independent Solana
-reference settlement kernel. BumpBox is accepted separately as the current name
-under ADR-0022; the positioning and Package Vault recommendations in this ADR
-remain proposed and are not owner-accepted.
+BumpBox is accepted as a privacy-minimizing service-delivery claim and
+settlement-policy layer for recurring prepaid services. Package Vault is the
+selected independently authored Solana reference settlement kernel for
+architecture design, not the product moat. BumpBox remains an educational
+localnet/devnet prototype, and program implementation remains unauthorized.
 
 ## Context
 
@@ -127,24 +127,47 @@ account layout, resolver powers, deployment model, or production posture.
 | --- | --- | --- | --- |
 | Broad generic escrow protocol | Direct control over all mechanics; superficially broad reuse | Crowded prior art; weak product focus; larger state, security, and public-claim surface | Not recommended |
 | Adapter only against an existing settlement protocol | Smaller on-chain scope; may reduce implementation work | Makes the product dependent on external semantics, upgrade policy, availability, and feature fit; weak independent reference evidence | Credible future backend option, not recommended as the sole architecture |
-| Narrow claim/policy layer plus independent reference kernel | Aligns scope to delivery claims; keeps settlement boundary explicit; supports independent invariant tests and backend comparison | Requires both a policy layer and a carefully bounded kernel; risks accidental coupling without a strong interface contract | Recommended, subject to owner approval |
+| Narrow claim/policy layer plus independent reference kernel | Aligns scope to delivery claims; keeps settlement boundary explicit; supports independent invariant tests and backend comparison | Requires both a policy layer and a carefully bounded kernel; risks accidental coupling without a strong interface contract | Accepted positioning through `GATE-POSITION-001` |
 
 ## Decision
 
-Recommend option 3. BumpBox is the accepted current name under ADR-0022. This
-ADR recommends that the BumpBox product layer use the delivery-claim
-orchestration and settlement-policy positioning and that Package Vault remain a
-provisional independent Solana reference settlement kernel, not a claim that
-the project invented generic escrow.
+The owner accepted the narrow positioning through `GATE-POSITION-001`. BumpBox
+is a privacy-minimizing service-delivery claim and settlement-policy layer for
+recurring prepaid services. It is not positioned as a novel generic escrow
+protocol. Package Vault remains a provisional independent Solana reference
+settlement kernel and is not the product moat. The accepted product framing is
+the constrained differentiation documented by the product contract and
+prior-art analysis.
 
-The positioning and reference-kernel recommendation is not accepted. Accepting
-BumpBox as the current name does not accept this ADR. Legal and market name
-clearance remains open under OQ-NAME-003, and public differentiation language
-remains blocked until the prior-art sprint is reviewed.
+Legal and market name clearance remains open under OQ-NAME-003. The accepted
+position supplies no product-market, audit, legal-escrow, production,
+anonymity, confidentiality, or mainnet claim.
+
+## Decision realization — 2026-08-27
+
+**Owner response:** `GATE-POSITION-001: ACCEPT`.
+
+**Acceptance date:** 2026-08-27.
+
+**Authority:** Explicit project-owner decision.
+
+The accepted position is:
+
+- BumpBox is a privacy-minimizing service-delivery claim and settlement-policy
+  layer for recurring prepaid services.
+- It is not positioned as a novel generic escrow protocol.
+- Package Vault is a reference settlement kernel and not the product moat.
+- The constrained differentiation is the accepted product framing.
+- The project remains a localnet/devnet educational prototype.
+- Product-market validation remains absent.
+- Implementation authority remains absent.
+
+The complete response and authorization boundary are preserved in the
+[owner decision record](../product/owner-decision-record-2026-08-27.md).
 
 ## Normative consequences
 
-If accepted:
+Under this accepted decision:
 
 - BumpBox specifications MUST distinguish claim/policy responsibilities
   from settlement-backend responsibilities.
@@ -202,7 +225,7 @@ a migration ADR.
 
 ## Reversibility and exit strategy
 
-The proposed positioning is reversible before public launch. The architecture
+The accepted positioning is reversible before public launch. The architecture
 should preserve a backend interface so Package Vault can remain a reference,
 be replaced, or be used only for conformance without changing claim semantics.
 
@@ -215,14 +238,14 @@ be replaced, or be used only for conformance without changing claim semantics.
 - Package Vault conformance tests run without LuKul or private inputs.
 - Repository scans find no unsupported novelty language or copied comparable
   expression.
-- Owner approval evidence is linked before `decision_status` changes.
+- Owner approval evidence remains linked while `decision_status` is accepted.
 
 ## Residual risks
 
 - “Box” may be misunderstood as insured, private, or regulated custody despite
   explicit limitations.
 - The Package Vault boundary may leak policy concerns without ADR-0006.
-- Prior-art review may require different positioning.
+- New prior-art evidence may require a reviewed positioning amendment.
 - Wallet friction may constrain adoption beyond the MVP assumptions.
 
 ## Deferred decisions
@@ -235,7 +258,7 @@ be replaced, or be used only for conformance without changing claim semantics.
 
 ## Review triggers
 
-- Owner positioning decision or a change to the accepted branding decision.
+- A proposed change to the accepted positioning or branding decision.
 - Completed prior-art sprint.
 - Selection of an external settlement backend.
 - Any proposal for confidential computation, attestation, current LuKul access,

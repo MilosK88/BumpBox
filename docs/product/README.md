@@ -1,6 +1,6 @@
 Artifact class: Product documentation authority map
-Status: Proposed
-Owner acceptance: Pending
+Status: Accepted architecture inputs with unvalidated product evidence
+Owner acceptance: Recorded on 2026-08-27
 Delivery horizon: MVP
 Assurance: Prototype only; security unreviewed; legally unreviewed; production blocked
 Implementation authority: None
@@ -8,46 +8,50 @@ Last updated: 2026-08-27
 
 # Product Documentation
 
-Uppercase normative terms describe the proposed product contract. They become
-binding implementation requirements only after explicit owner acceptance and
-linkage to accepted architecture decisions.
+Uppercase normative terms describe accepted product inputs for AIP-2. They do
+not authorize implementation.
 
 ## Purpose
 
-This corpus organizes the proposed product problem, product promise, target-user
-evidence and hypotheses, MVP boundary, non-goals, terminology, and owner gates.
+This corpus organizes the accepted architecture-level product problem, product
+promise, target-user evidence and hypotheses, MVP boundary, non-goals,
+terminology, and owner gates.
 It is intended to give later architecture work a traceable product input without
 selecting program mechanics or implying product-market validation.
 
 ## Current status
 
-All substantive product documents are proposed. They do not authorize program,
+The product contract, MVP/non-goals, and terminology are accepted inputs for
+AIP-2. The two-layer audience assumption is accepted for architecture use only;
+market validation is absent. No product artifact authorizes program,
 application, adapter, indexer, deployment, or toolchain implementation.
 
-The [owner-decision packet](owner-decision-gates.md) is the current packet for
-project-owner decisions. It presents recommendations and exact response syntax;
-it does not itself record acceptance. Product documents remain proposed until a
-later authorized decision-recording sprint validates and records an explicit
-owner response.
+The [owner-decision packet](owner-decision-gates.md) preserves the complete
+decision analysis and exact response syntax. Its eight gates are resolved by the
+accepted [owner decision record](owner-decision-record-2026-08-27.md).
 
-- ADR-0000 remains proposed.
-- ADR-0021 remains proposed.
-- The initial product-discovery cohort remains unresolved.
+- ADR-0000 is accepted and designed.
+- ADR-0021 is accepted; realization has not started.
+- The two-layer audience assumption is accepted for architecture use, while
+  discovery evidence and market validation remain unresolved.
 - BumpBox is the accepted current project and repository name under
   [ADR-0022](../decisions/ADR-0022-public-branding.md); legal and market name
   clearance remains incomplete.
 - Package Vault remains a provisional component codename.
-- The repository remains unlicensed for public reuse.
+- Apache License 2.0 is selected under ADR-0023, but license realization has not
+  started and the repository remains without a `LICENSE` file or current public
+  reuse grant.
 
 ## Artifact authority
 
 | Artifact | Role | Authority and limitation |
 | --- | --- | --- |
-| [Owner-decision gates](owner-decision-gates.md) | Proposed owner-decision packet | Presents product, backend, audience, boundary, role, license, and AIP-2 authorization options. Recommendations are not acceptance and supply no implementation authority. |
-| [Product contract](product-contract.md) | Proposed normative product-requirement source | Defines the proposed problem, promise, responsibility boundary, requirements, invariants, and owner gates. It does not define implementation mechanics. |
-| [Target users and adoption](target-users-and-adoption.md) | Informative evidence, hypotheses, and discovery planning | Classifies what is known, hypothesized, and unknown. It cannot establish demand or select a cohort. |
-| [MVP and non-goals](mvp-and-non-goals.md) | Proposed scope boundary | Defines proposed MVP outcomes, the first implementation slice boundary, exclusions, stretch work, and future work. |
-| [Terminology](terminology.md) | Proposed vocabulary authority | Defines preferred product meanings and prohibited or misleading alternatives. Architecture may add technical precision without silently changing product meaning. |
+| [Owner decision record — 2026-08-27](owner-decision-record-2026-08-27.md) | Accepted owner decision record | Records the eight exact owner responses and authorizes AIP-2 documentation only. |
+| [Owner-decision gates](owner-decision-gates.md) | Resolved decision analysis | Preserves product, backend, audience, boundary, role, license, and AIP-2 options, consequences, non-authorizations, and response syntax. |
+| [Product contract](product-contract.md) | Accepted normative AIP-2 product input | Defines the accepted problem, promise, responsibility boundary, requirements, and invariants without implementation mechanics. |
+| [Target users and adoption](target-users-and-adoption.md) | Accepted architecture audience plus informative evidence | Records the two-layer architecture assumption while keeping hypotheses, discovery, and market validation unestablished. |
+| [MVP and non-goals](mvp-and-non-goals.md) | Accepted AIP-2 scope boundary | Defines accepted architecture scope, the unchanged and unauthorized first implementation slice, exclusions, stretch work, and future work. |
+| [Terminology](terminology.md) | Accepted AIP-2 vocabulary authority | Defines current product meanings and prohibited or misleading alternatives without accepting implementation. |
 
 ADRs preserve why a major choice is proposed and the evidence required for an
 owner decision. Later architecture specifications will define how owner-accepted
@@ -64,22 +68,26 @@ or package topology.
   — informative comparison against candidate fund-critical criteria.
 - [Differentiation analysis](../research/differentiation-analysis.md) —
   informative scope differentiation and pivot thresholds.
-- [ADR-0000](../decisions/ADR-0000-project-identity-and-positioning.md) — proposed
-  identity and positioning history.
-- [ADR-0021](../decisions/ADR-0021-reference-kernel-strategy.md) — proposed
-  reference-kernel strategy history.
+- [ADR-0000](../decisions/ADR-0000-project-identity-and-positioning.md) — accepted
+  positioning history, designed at product-boundary level.
+- [ADR-0021](../decisions/ADR-0021-reference-kernel-strategy.md) — accepted
+  reference-kernel strategy history; realization not started.
 - [ADR-0022](../decisions/ADR-0022-public-branding.md) — accepted current project
-  and repository branding; it does not accept this product corpus.
-- [Open owner questions](../decisions/open-questions.md) — unresolved decisions
-  that prevent product or architecture acceptance.
+  and repository branding; the product corpus is accepted separately through
+  the owner decision record.
+- [ADR-0023](../decisions/ADR-0023-public-license.md) — accepted Apache-2.0
+  selection; license realization not started.
+- [Open owner questions](../decisions/open-questions.md) — unresolved technical,
+  validation, naming, and implementation decisions plus resolved decisions with
+  their remaining limitations.
 
 ## Source basis and decision dependencies
 
-This authority map is derived from the repository governance model, the
-proposed ADRs, committed AIP-1B.1 research, and the AIP-1B.2 owner directives.
-It depends on owner disposition of ADR-0000, ADR-0021,
-[OQ-PRODUCT-001](../decisions/open-questions.md#oq-product-001-initial-product-discovery-cohort),
-and
-[OQ-VALIDATION-001](../decisions/open-questions.md#oq-validation-001-minimum-discovery-evidence).
-The current BumpBox name is already decided under ADR-0022, while production
-naming diligence remains open under OQ-NAME-003.
+This authority map is derived from repository governance, accepted ADR-0000,
+accepted ADR-0021, accepted branding ADR-0022, the accepted owner decision
+record, committed AIP-1B.1 research, and the AIP-1B.2 owner directives.
+[OQ-PRODUCT-001](../decisions/open-questions.md#oq-product-001-initial-product-discovery-cohort)
+is resolved for AIP-2 architecture only, while
+[OQ-VALIDATION-001](../decisions/open-questions.md#oq-validation-001-minimum-discovery-evidence)
+and production naming diligence remain open. Program implementation remains
+unauthorized.

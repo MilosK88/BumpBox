@@ -1,26 +1,31 @@
-Artifact class: Proposed normative product requirements
-Status: Proposed
-Owner acceptance: Pending
+Artifact class: Normative product requirements
+Status: Accepted for architecture use
+Owner acceptance: Granted on 2026-08-27
 Delivery horizon: MVP
 Assurance: Prototype only; security unreviewed; legally unreviewed; production blocked
 Implementation authority: None
 Last updated: 2026-08-27
 
-# Proposed BumpBox Product Contract
+# BumpBox Product Contract
 
-Uppercase normative terms describe the proposed product contract. They become
-binding implementation requirements only after explicit owner acceptance and
-linkage to accepted architecture decisions.
+Uppercase normative terms describe the accepted product input for AIP-2. They
+constrain architecture documentation but do not authorize or prove an
+implementation.
 
 ## Purpose and status
 
-This document defines a proposed product problem, promise, responsibility
+**Owner response:** `GATE-PRODUCT-001: ACCEPT`.
+
+This document defines the normative product problem, promise, responsibility
 boundary, workflow, requirements, invariants, and architecture-phase success
-criteria for BumpBox. Owner acceptance is pending. It authorizes no program,
-application, adapter, indexer, deployment, manifest, tool installation, or other
-implementation work. BumpBox is the accepted current name under
-[ADR-0022](../decisions/ADR-0022-public-branding.md); that branding decision does
-not accept this contract.
+criteria for AIP-2. Accepted requirements may not be silently weakened; a
+future change requires a reviewed amendment or superseding decision. Product
+hypotheses remain unvalidated, and verification requirements remain
+prospective. This acceptance authorizes no program, application, adapter,
+indexer, deployment, manifest, tool installation, or other implementation work.
+BumpBox is the accepted current name under
+[ADR-0022](../decisions/ADR-0022-public-branding.md), and the acceptance record
+is [owner decision record — 2026-08-27](owner-decision-record-2026-08-27.md).
 
 No product-market validation, market demand, willingness to pay, legal fitness,
 security assurance, or production fitness has been established. Legal and market
@@ -43,7 +48,7 @@ candidate cohort reaches that threshold is `UNKNOWN`.
 
 ## Product promise
 
-The proposed product would enable:
+The accepted product promise would enable:
 
 - a client to prepay a finite package of equally priced service units;
 - a provider or separately authorized claim submitter to propose the number of
@@ -59,14 +64,15 @@ The proposed product would enable:
 - private service records, evidence, identities, and commercial terms to remain
   outside the public settlement program.
 
-The promise remains a proposal. Exact roles, deadlines, timeout outcomes,
-accounts, token behavior, and exits require later architecture decisions.
+The promise is accepted as a product requirement for architecture use. Exact
+roles, deadlines, timeout outcomes, accounts, token behavior, and exits require
+later architecture decisions and remain unauthorized for implementation.
 
 ## Product boundary
 
 ### BumpBox layer
 
-Candidate responsibilities are:
+Accepted product-level responsibilities are:
 
 - claim-policy orchestration;
 - a privacy-minimized public settlement vocabulary;
@@ -80,7 +86,7 @@ movement from application state alone.
 
 ### Settlement backend
 
-Candidate responsibilities are:
+Accepted backend responsibilities are:
 
 - custody of controlled principal;
 - enforcement of settlement authorization and deadlines;
@@ -88,9 +94,10 @@ Candidate responsibilities are:
 - conservation of controlled value; and
 - terminal settlement state.
 
-Package Vault is one proposed reference backend. It is not accepted architecture
-and is not authorized for implementation. A later conforming external backend
-may replace the reference-kernel option.
+Package Vault is the selected minimal reference backend for architecture under
+[ADR-0021](../decisions/ADR-0021-reference-kernel-strategy.md). Its realization
+has not started, it remains provisional, and it is not authorized for
+implementation. A later conforming external backend may supersede it.
 
 ### Source platform
 
@@ -110,19 +117,54 @@ the other's authority.
 
 | Actor | Product-level role | Intended outcome | Deliberately unresolved |
 | --- | --- | --- | --- |
-| Client | Reviews the proposed agreement, supplies controlled principal, and exercises client confirmation rights. | Understand what is reserved, what may release, and what remains refundable. | Address overlap, signing mechanism, deadlines, and recovery paths. |
-| Provider | Proposes an agreement and receives value only through an eligible finalized settlement. | Obtain evidence of reserved principal and predictable claim treatment. | Whether the provider is also the claim submitter. |
-| Claim submitter | Converts an authoritative private delivery fact into a sanitized claim proposal. | Propose units without gaining release authority. | Role overlap and revocation. |
-| Resolver | Decides a challenged claim within later-defined bounded authority. | Produce a terminal result without becoming a general administrator. | Selection, overlap, timeout, rotation, and trust model. |
+| Client | Reviews the proposed agreement, supplies controlled principal, and exercises client confirmation rights. | Understand what is reserved, what may release, and what remains refundable. | Exact signing mechanism, deadlines, recovery paths, and instruction enforcement; `client != provider` is accepted for AIP-2. |
+| Provider | Proposes an agreement and receives value only through an eligible finalized settlement. | Obtain evidence of reserved principal and predictable claim treatment. | Provider may equal claim submitter; exact enforcement remains unresolved. |
+| Claim submitter | Converts an authoritative private delivery fact into a sanitized claim proposal. | Propose units without gaining release authority. | May equal provider; if distinct, accepted address-level limits apply and exact revocation/enforcement remains unresolved. |
+| Resolver | Decides a challenged claim within later-defined bounded authority. | Produce a terminal result without becoming a general administrator. | Address separation is accepted; selection, timeout, rotation, instruction enforcement, and real-world independence remain unresolved. |
 | Integrator or source platform | Maintains private service truth and may submit sanitized asynchronous intent. | Remain independently usable during settlement outages. | Concrete adapter and idempotency contract. |
 | Permissionless finalizer | Submits an eligible finalization transaction. | Advance an already determined transition without choosing amount or destination. | Incentive and fee-payer model. |
 | Protocol operator | Performs only later-authorized configuration and safety operations. | Maintain prototype operability without discretionary access to principal. | Administration, pause, rotation, and upgrade boundaries. |
 | Indexer or read-model operator | Derives searchable status and reconciles it against chain state. | Present explainable status without becoming authoritative for funds. | Provider, storage, cursor, and recovery design. |
 
-No row defines signer-address overlap, real-world identity separation, or
-program call mechanics.
+## Accepted AIP-2 boundary assumptions
 
-## Proposed product workflow
+`GATE-LUKUL-001: ACCEPT` makes LuKul isolation binding: no LuKul access,
+dependency, private data, signing origin, or fund authority is permitted in the
+MVP. Any future integration requires a separately authorized, sanitized,
+asynchronous, idempotent, reversible, reconciliation-based boundary. This
+acceptance does not authorize LuKul access or an adapter.
+
+`GATE-ROLE-001: ACCEPT_RECOMMENDED` establishes these address-level premises for
+AIP-2:
+
+```text
+client != provider
+
+provider may equal claim_submitter
+
+if claim_submitter differs from provider:
+  claim_submitter may propose eligible claims
+  claim_submitter may cancel eligible claims
+  claim_submitter may not approve, reject, challenge, finalize early,
+  resolve, receive agreement principal, redirect principal, or receive
+  administrator powers
+
+resolver != client
+resolver != provider
+resolver != claim_submitter
+resolver != protocol_administrator
+
+protocol_administrator != resolver
+```
+
+Address inequality proves only that public keys differ. It does not prove
+separate beneficial ownership, independent human control, absence of collusion,
+absence of custodial control, or resolver neutrality. Exact signer, account, and
+instruction enforcement remains an AIP-3 decision. Upgrade-authority separation
+remains a later governance and deployment decision. No instruction
+implementation is authorized.
+
+## Product workflow
 
 ```text
 private service agreement
@@ -139,10 +181,11 @@ A delivery event may propose a claim. It cannot directly release funds. Every
 fund-moving transition must remain subject to the selected settlement policy and
 the authoritative settlement state.
 
-## Proposed product requirements
+## Product requirements
 
-Each requirement below is proposed. Its classification identifies its source
-basis, not its acceptance status.
+Each requirement below is accepted as a normative AIP-2 product input. Its
+classification identifies its source basis; it does not claim validation,
+implementation, or verification.
 
 | ID | Requirement | Classification | Horizon | Verification | Blocking decisions |
 | --- | --- | --- | --- | --- | --- |
@@ -195,7 +238,8 @@ basis, not its acceptance status.
 
 ## Product-level invariants
 
-These invariants are proposed product constraints, not implementation proof:
+These invariants are accepted product constraints for architecture use, not
+implementation proof:
 
 - **PI-001:** A finalized claim cannot release controlled principal twice.
 - **PI-002:** No actor can select an arbitrary payout destination.
@@ -234,7 +278,7 @@ These invariants are proposed product constraints, not implementation proof:
 
 AIP product scoping succeeds when:
 
-- the proposed product scope is clear and internally consistent;
+- the accepted product scope is clear and internally consistent;
 - every material product requirement is traceable to a classification and owner
   gate;
 - no unsupported novelty or market claim appears;
@@ -249,25 +293,25 @@ prototype completion.
 
 ## Dependencies and owner gates
 
-The product contract depends on owner disposition of:
+The accepted product contract depends on:
 
-- ADR-0000 for positioning;
-- ADR-0021 for the reference-kernel strategy;
-- OQ-PRODUCT-001 for the initial product-discovery cohort;
-- OQ-VALIDATION-001 for minimum discovery evidence;
-- future role, confirmation, time, resolver, custody, privacy, reconciliation,
-  upgrade, toolchain, and production-gate decisions; and
+- accepted ADR-0000 for positioning;
+- accepted ADR-0021 for the reference-kernel strategy;
+- the two-layer architecture audience recorded through OQ-PRODUCT-001;
+- open OQ-VALIDATION-001 for minimum discovery evidence;
+- future instruction-level role, confirmation, time, resolver, custody, privacy,
+  reconciliation, upgrade, toolchain, and production-gate decisions; and
 - a later bounded implementation authorization.
 
 Accepted ADR-0022 governs only the current branding and historical-name
-treatment; it does not satisfy any product or implementation gate in this list.
+treatment; it does not satisfy any implementation gate in this list.
 
 ## Source basis and decision dependencies
 
 - [ADR-0000](../decisions/ADR-0000-project-identity-and-positioning.md) supplies
-  proposed positioning, privacy, and LuKul boundaries.
+  accepted positioning, privacy, and LuKul boundaries.
 - [ADR-0021](../decisions/ADR-0021-reference-kernel-strategy.md) supplies the
-  proposed build-versus-integrate strategy and genuine exit options.
+  accepted reference-kernel strategy and genuine exit options.
 - [ADR-0022](../decisions/ADR-0022-public-branding.md) supplies the accepted
   current project and repository name without accepting product requirements.
 - [Prior-art register](../research/prior-art-register.md) establishes the
@@ -278,8 +322,9 @@ treatment; it does not satisfy any product or implementation gate in this list.
 - [Differentiation analysis](../research/differentiation-analysis.md) supplies
   the constrained scope differentiation and wallet-friction limitation.
 - [Open owner questions](../decisions/open-questions.md) remain authoritative for
-  unresolved product, license, naming-diligence, backend, toolchain, and
-  security gates.
+  unresolved validation, naming-diligence, toolchain, protocol, and security
+  gates and for realization limitations on resolved questions.
 
 This product contract summarizes those sources in independently written product
-language. It does not promote research inference into an owner-accepted fact.
+language. Only the explicit owner decisions recorded on 2026-08-27 are accepted;
+research inference and product hypotheses retain their classifications.

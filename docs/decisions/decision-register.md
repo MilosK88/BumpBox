@@ -1,13 +1,14 @@
 # Decision Register
 
-This inventory is the review queue for significant BumpBox decisions. ADR-0022
-is owner-accepted for current project and repository branding; every other
-listed ADR remains `proposed`. Planned ADR numbers reserve a stable reference
-but do not imply that an ADR file or implementation exists.
+This inventory is the review queue for significant BumpBox decisions. ADR-0000,
+ADR-0021, ADR-0022, and ADR-0023 are owner-accepted within their recorded
+boundaries; every other listed ADR remains `proposed`. Planned ADR numbers
+reserve a stable reference but do not imply that an ADR file or implementation
+exists.
 
 | ID and topic | Decision question | Decision status | Owner | Dependency | Reversibility | Risk | Evidence required | Delivery horizon |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ADR-0000 Project identity and positioning | Should the narrow claim/policy positioning be approved for public use? | proposed | Project owner | ADR-0022 accepted branding; OQ-NAME-003; prior-art review | Medium before public launch | High: misleading positioning or product claims | Explicit owner approval; naming diligence; reviewed prior-art findings | mvp |
+| ADR-0000 Project identity and positioning | Should the narrow claim/policy positioning be approved for public use? | accepted | Project owner | ADR-0022 accepted branding; OQ-NAME-003; reviewed prior art | Medium before public launch | High: misleading positioning or product claims | Explicit owner approval recorded 2026-08-27; naming diligence remains open | mvp |
 | ADR-0001 Toolchain | Should the exact WSL, Rust, Solana, Anchor, Node, SDK, generation, and test-tool pins become the build baseline? | proposed | Project owner | Compatibility smoke test; ADR-0002 | Medium while no manifests exist | High: unresolved version conflicts can block builds or produce misleading tests | Reproducible version capture; dependency resolution; build, generation, LiteSVM, and Surfpool smoke evidence | mvp |
 | ADR-0002 Program framework | Should the settlement program use Anchor, native Rust, or another approved framework boundary? | proposed | Project owner | ADR-0001; account and upgrade constraints | Medium before implementation | High: framework shapes accounts, IDL, security review, and migration | Option spike; SBF build; account validation review; IDL/client workflow evidence | mvp |
 | ADR-0003 Token model | How will fixed equally priced service units use a standard SPL test token without adding speculative economics? | proposed | Project owner | ADR-0002; ADR-0012 | Medium before state is created | High: token authority or accounting errors can affect settlement | Mint/authority model; decimal and rounding tests; supply and custody invariants | mvp |
@@ -28,9 +29,9 @@ but do not imply that an ADR file or implementation exists.
 | ADR-0018 Web signing origin | Which web origin, wallet standard, transaction preview, and anti-phishing controls govern browser signing? | proposed | Project owner | ADR-0006; ADR-0014; ADR-0022; OQ-NAME-003 | Medium before public origin use | High: users may sign misleading transactions | Origin ownership evidence; wallet compatibility tests; signing threat model and UX review | stretch |
 | ADR-0019 Fee abstraction and Kora | Is any future fee abstraction, including Kora, justified, and what new authority and abuse risks would it create? | proposed | Project owner | Wallet adoption evidence; ADR-0018; production gates | High while excluded | High: sponsored fees add policy, abuse, and operational dependencies | Measured wallet-friction evidence; cost model; threat model; compatibility spike | future |
 | ADR-0020 Production and mainnet gates | What independent security, legal, operational, data, wallet, incident, and owner approvals would be required before reconsidering the current prohibition? | proposed | Project owner | All MVP ADRs; security and legal reviews | High while prototype-only | Critical: premature use could expose funds or users | Explicit gate checklist; independent reviews; rehearsals; owner approval | future |
-| ADR-0021 Reference-kernel strategy | Should BumpBox integrate an existing backend, implement one narrow reference kernel, demonstrate only claim/adapter policy, support multiple backends, or pivot away? | proposed | Project owner | Prerequisites: prior-art register; settlement-backend conformance; ADR-0000 remains proposed; OQ-BACKEND-001; OQ-WORQEN-001. Blocks ADR-0006 concrete backend selection, AIP-2 concrete backend commitment, and all program implementation. | High before program code or deployed accounts; medium after interfaces persist | Critical: selecting a non-conforming backend or unnecessary custody kernel can misallocate or lock principal and expand public data | Complete critical conformance matrix; resolved material evidence conflicts; clean-room record; explicit owner disposition | AIP-1B / mvp |
+| ADR-0021 Reference-kernel strategy | Should BumpBox integrate an existing backend, implement one narrow reference kernel, demonstrate only claim/adapter policy, support multiple backends, or pivot away? | accepted | Project owner | ADR-0000 accepted; OQ-BACKEND-001 resolved for MVP architecture; OQ-WORQEN-001 remains open. Realization not started; implementation authority none. | High before program code or deployed accounts; medium after interfaces persist | Critical: selecting a non-conforming backend or unnecessary custody kernel can misallocate or lock principal and expand public data | Complete critical conformance matrix; clean-room record; explicit owner response `OPTION_2`; reassessment before devnet and production | AIP-1B / mvp |
 | ADR-0022 Public branding | BumpBox is the current project and repository name. | accepted | project owner | Explicit project-owner decision; OQ-NAME-003 remains open | High before public adoption; lower after package, domain, or protocol namespaces depend on the name | Remaining risk: legal and market name clearance remains incomplete | Realization: implemented in local folder, GitHub repository, and documentation | mvp |
-| ADR-0023 Public license | Which public software license, if any, should govern repository source, documentation, future program code, generated clients, SDKs, and adapter contracts? | proposed | project owner | Distribution and contribution intent; blocks license realization, contribution policy, and package publication | Moderate now, costly after third-party contributions | High legal/operational | Official license text and owner/legal review | AIP-1B |
+| ADR-0023 Public license | Which public software license, if any, should govern repository source, documentation, future program code, generated clients, SDKs, and adapter contracts? | accepted | project owner | Apache-2.0 selected; realization not started; license file absent; blocks contribution policy and package publication | Moderate now, costly after third-party contributions | High legal/operational | Official license text; explicit owner response; later compatibility and legal review | AIP-1B |
 
 ## ADR-0022 accepted branding decision
 
@@ -40,6 +41,18 @@ but do not imply that an ADR file or implementation exists.
 - **Realization:** implemented in local folder, GitHub repository, and
   documentation.
 - **Remaining risk:** legal and market name clearance remains incomplete.
+
+## AIP-1B.3D accepted decision realization
+
+- **ADR-0000:** accepted; realization is designed.
+- **ADR-0021:** accepted; realization is not started; implementation authority
+  is none.
+- **ADR-0023:** accepted; realization is not started; the `LICENSE` file is
+  absent.
+- **AIP-2 documentation:** authorized.
+- **Program implementation:** unauthorized.
+- **Authority:** Exact project-owner responses recorded on 2026-08-27 in the
+  [owner decision record](../product/owner-decision-record-2026-08-27.md).
 
 ## Register maintenance
 

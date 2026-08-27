@@ -7,18 +7,24 @@ defaults for review, not silent decisions.
 ## OQ-LICENSE-001: Public license
 
 - **Question:** Should the repository use Apache-2.0 or another public license?
-- **Status:** Open; owner decision required.
+- **Status:** resolved.
 - **Owner:** Project owner.
 - **Decision links:** [ADR-0023](ADR-0023-public-license.md) and
   [GATE-LICENSE-001](../product/owner-decision-gates.md#gate-license-001).
+- **Resolution:** Apache License 2.0 selected through
+  [GATE-LICENSE-001](../product/owner-decision-gates.md#gate-license-001).
+- **Realization:** pending.
+- **LICENSE file:** not yet created.
+- **Resolution date:** 2026-08-27.
 - **Current legal status:** The repository is publicly visible for architecture
-  review. No public software license has yet been selected or granted. Default
-  copyright restrictions apply until an owner-approved license is added.
+  review. Apache License 2.0 is selected but has not been realized or granted
+  through a repository license file. Default copyright restrictions apply until
+  an authorized realization adds the exact approved text.
 - **Future intent:** The project is intended to become open source, but that
   intent grants no current permission to use, copy, modify, or redistribute the
   repository content.
-- **Blocks:** Creation of `LICENSE` and `NOTICE`, public reuse terms, and a
-  complete public release baseline.
+- **Blocks:** License realization, contribution policy, package publication,
+  current public reuse terms, and a complete public release baseline.
 - **Recommended default:** Apache-2.0.
 - **Reason to revisit:** Owner legal preference, dependency obligations, or a
   later legal review may require another license or notices.
@@ -127,12 +133,18 @@ defaults for review, not silent decisions.
 
 - **Question:** Does an existing settlement backend satisfy every fund-critical
   BumpBox conformance criterion without off-chain enforcement?
-- **Status:** open.
+- **Status:** resolved for MVP architecture.
 - **Owner:** Project owner.
 - **Decision gate:**
   [GATE-KERNEL-001](../product/owner-decision-gates.md#gate-kernel-001).
-- **Blocks:** ADR-0021 acceptance, AIP-2 concrete backend commitment, and all
-  program implementation.
+- **Resolution:** One minimal independently authored Package Vault reference
+  kernel is selected for localnet/devnet architecture through
+  `GATE-KERNEL-001: OPTION_2`.
+- **Limitations:** No implementation is authorized. Existing backends remain
+  reassessment candidates.
+- **Resolution date:** 2026-08-27.
+- **Blocks remaining:** Program implementation and any devnet use remain blocked
+  on later protocol, security, toolchain, and deployment decisions.
 - **Recommended resolution method:** Settlement-backend conformance matrix plus
   owner review.
 - **Recommended default:** Do not authorize an external-backend implementation
@@ -165,15 +177,19 @@ defaults for review, not silent decisions.
 - **Question:** Which cohort is the initial product-discovery audience:
   wallet-tolerant service participants, service-platform integrators, or another
   explicitly defined group?
-- **Status:** open.
+- **Status:** resolved for AIP-2 architecture.
 - **Owner:** Project owner.
 - **Decision gate:**
   [GATE-AUDIENCE-001](../product/owner-decision-gates.md#gate-audience-001).
-- **Recommendation:** Use Solana developers and service-platform integrators as
-  the technical and educational audience, and wallet-tolerant prepaid-service
-  providers and clients as the product-discovery cohort.
-- **Blocks:** ADR-0000 acceptance, product-market claims, frontend onboarding
-  strategy, and devnet pilot design.
+- **Resolution:** `TWO_LAYER_AUDIENCE`: Solana developers, architecture
+  reviewers, security reviewers, and service-platform integrators are the
+  technical and educational audience; wallet-tolerant service providers and
+  clients who already use prepaid service packages, credits, blocks, or
+  retainers are the product-discovery audience.
+- **Market validation:** not established.
+- **Resolution date:** 2026-08-27.
+- **Blocks remaining:** Product-validation claims, frontend onboarding
+  strategy, a public pilot, and production-oriented UX investment.
 - **Evidence required:** Owner decision, structured provider and client
   discovery, and wallet-friction observations.
 
@@ -182,27 +198,26 @@ defaults for review, not silent decisions.
 - **Question:** Should no-MVP-access, no-dependency, independent operation, and
   future sanitized asynchronous integration become binding architecture
   requirements?
-- **Status:** open.
+- **Status:** resolved.
 - **Owner:** Project owner.
-- **Recommendation:** Accept
-  [GATE-LUKUL-001](../product/owner-decision-gates.md#gate-lukul-001).
-- **Blocks:** AIP-2 context and trust-boundary acceptance; future adapter
-  boundary; privacy architecture.
-- **Does not authorize:** LuKul access; a LuKul adapter; a production
-  integration.
+- **Resolution:** LuKul isolation accepted as a binding architecture boundary
+  through [GATE-LUKUL-001](../product/owner-decision-gates.md#gate-lukul-001).
+- **Resolution date:** 2026-08-27.
+- **Non-authorization:** No LuKul access or adapter is authorized.
 
 ## OQ-ROLE-001: Address-level role relationships for AIP-2
 
 - **Question:** Which address-level role separations and permitted overlaps
   should the AIP-2 trust and authority model assume?
-- **Status:** open.
+- **Status:** resolved for AIP-2 assumptions.
 - **Owner:** Project owner.
-- **Recommendation:** Accept
-  [GATE-ROLE-001](../product/owner-decision-gates.md#gate-role-001)
-  recommended assumptions.
-- **Blocks:** AIP-2 authority matrix; role-separation ADR; later instruction
-  authorization model.
-- **Limitation:** Address inequality does not establish real-world independence.
+- **Resolution:**
+  [GATE-ROLE-001](../product/owner-decision-gates.md#gate-role-001) accepted the
+  recommended address-level relationships.
+- **Resolution date:** 2026-08-27.
+- **Limitation:** Instruction-level enforcement remains unresolved for AIP-3.
+  Address inequality does not prove independent real-world control, separate
+  beneficial ownership, absence of collusion, or absence of custodial control.
 
 ## OQ-VALIDATION-001: Minimum discovery evidence
 

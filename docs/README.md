@@ -7,12 +7,13 @@ documentation-led phase and how later artifacts will relate to one another.
 
 | Artifact class | Purpose | Current source |
 | --- | --- | --- |
-| Product baseline | Defines the accepted current name and the proposed problem boundary, users, exclusions, and prototype positioning. | [Repository README](../README.md), [ADR-0000](decisions/ADR-0000-project-identity-and-positioning.md), and [ADR-0022](decisions/ADR-0022-public-branding.md) |
-| Owner-decision packet — proposed decision input | Presents explicit owner options, recommendations, consequences, and response syntax without recording acceptance. | [AIP-1B.3 owner-decision gates](product/owner-decision-gates.md) |
+| Product baseline | Defines the accepted current name, positioning, AIP-2 product input, architecture audiences, exclusions, and prototype boundaries. | [Repository README](../README.md), accepted [product contract](product/product-contract.md), [ADR-0000](decisions/ADR-0000-project-identity-and-positioning.md), and [ADR-0022](decisions/ADR-0022-public-branding.md) |
+| Accepted owner decision record | Records the eight exact owner responses, accepted meanings, and documentation-only authorization boundary. | [Owner decision record — 2026-08-27](product/owner-decision-record-2026-08-27.md) |
+| Owner-decision packet — resolved decision analysis | Preserves explicit owner options, recommendations, consequences, non-authorizations, response syntax, and resolution blocks. | [AIP-1B.3 owner-decision gates](product/owner-decision-gates.md) |
 | Architecture specification | States the current system structure, behavior, trust boundaries, data ownership, and quality constraints. | [Architecture documentation standard](architecture/README.md); detailed specifications are future work. |
-| Phase-entry gate — proposed architecture authorization gate | Defines the deterministic pass, block, and scope conditions for later AIP-2 documentation without authorizing it. | [AIP-2 entry gate](architecture/aip-2-entry-gate.md) |
+| Phase-entry gate — passed documentation gate | Records the deterministic `PASS` conditions and authorizes AIP-2 documentation without authorizing implementation. | [AIP-2 entry gate](architecture/aip-2-entry-gate.md) |
 | Architecture Decision Records | Preserve the context, options, decision status, consequences, and owner approval history for significant choices. | [ADR governance](decisions/README.md), [decision register](decisions/decision-register.md), and [open questions](decisions/open-questions.md) |
-| License ADR — proposed decision history | Compares public-license options and records a recommendation for owner review without selecting or realizing a license. | [ADR-0023](decisions/ADR-0023-public-license.md) |
+| License ADR — accepted decision history | Records Apache-2.0 as selected while license realization remains not started and no license file exists. | [ADR-0023](decisions/ADR-0023-public-license.md) |
 | Security and privacy | Defines supported environments, prohibited data, threat assumptions, disclosure boundaries, and reporting expectations. | [Security policy](../SECURITY.md); detailed threat and privacy models are future work. |
 | Integration contracts | Define versioned messages, idempotency, data minimization, ownership, failure handling, and reconciliation at system boundaries. | Designed-not-implemented; the LuKul boundary remains future-only and sanitized. |
 | Operational documentation | Defines approved environments, release controls, observability, recovery, incident handling, and production gates. | Production-blocked and future work. |
@@ -39,34 +40,38 @@ owner decision gate when the resolution would change architecture.
   [ADR template](decisions/template.md) for significant decisions.
 - Review the [decision register](decisions/decision-register.md) before starting
   a bounded phase.
-- Review [open owner questions](decisions/open-questions.md) before selecting a
-  license, positioning, production naming posture, toolchain, filesystem
-  strategy, or reporting channel.
+- Review [open owner questions](decisions/open-questions.md) before acting on a
+  resolved choice or selecting an unresolved production naming posture,
+  toolchain, filesystem strategy, protocol mechanism, or reporting channel.
 - Preserve [clean-room provenance](research/clean-room-provenance.md) in all
   research and implementation phases.
 
-## Proposed product documents
+## Product documents
 
 - [Product index](product/README.md) is the navigation and authority map for the
-  proposed product corpus.
-- [Product contract](product/product-contract.md) is the proposed normative
-  product baseline; it has no implementation authority.
+  product corpus.
+- [Owner decision record — 2026-08-27](product/owner-decision-record-2026-08-27.md)
+  is the accepted owner decision record and documentation-only authorization.
+- [Product contract](product/product-contract.md) is the accepted normative
+  product input for AIP-2; it has no implementation authority.
 - [Target users and adoption](product/target-users-and-adoption.md) records
   informative evidence, product hypotheses, unknowns, and future discovery.
-- [MVP and non-goals](product/mvp-and-non-goals.md) is the proposed product-scope
-  boundary.
-- [Terminology](product/terminology.md) is the proposed vocabulary authority.
+- [MVP and non-goals](product/mvp-and-non-goals.md) is the accepted AIP-2
+  product-scope boundary; its first implementation slice remains unauthorized.
+- [Terminology](product/terminology.md) is the accepted vocabulary authority for
+  AIP-2.
 
-These product artifacts remain proposed. They do not change the classifications
-or authority of architecture specifications, ADRs, research, security guidance,
-or future implementation evidence.
+The contract, MVP/non-goals, and terminology are accepted for AIP-2. The
+target-user document records an accepted architecture audience plus unvalidated
+evidence. None changes the classifications or authority of research, security
+guidance, or future implementation evidence, and none authorizes implementation.
 
 The current BumpBox project and repository name is accepted separately in
-[ADR-0022](decisions/ADR-0022-public-branding.md). That branding decision does
-not accept the proposed product contract, target cohort, positioning, or
-reference-kernel strategy and makes no legal name-clearance claim.
+[ADR-0022](decisions/ADR-0022-public-branding.md). ADR-0000, ADR-0021, and the
+product inputs were accepted through the owner decision record; those decisions
+make no legal name-clearance, market-validation, or implementation claim.
 
-## Current AIP-1B.1 evidence and proposal
+## Current AIP-1B.1 evidence and accepted strategy
 
 - [Prior-art register](research/prior-art-register.md) records public research
   evidence, source conflicts, and evidence gaps.
@@ -75,8 +80,9 @@ reference-kernel strategy and makes no legal name-clearance claim.
 - [Differentiation analysis](research/differentiation-analysis.md) separates
   established implementation prior art from provisional scope differentiation.
 - [ADR-0021: Reference-kernel strategy](decisions/ADR-0021-reference-kernel-strategy.md)
-  preserves proposed decision history and a recommendation for owner review.
+  preserves accepted decision history; realization has not started.
 
-The three research artifacts are informative evidence. ADR-0021 remains
-`proposed`; none of these documents is accepted architecture, a current
-normative protocol specification, or implementation evidence.
+The three research artifacts remain informative evidence. ADR-0021 accepts one
+minimal reference-kernel strategy for architecture only. None of these documents
+is a current normative protocol specification or implementation evidence, and
+AIP-2 architecture artifacts have not yet been created.

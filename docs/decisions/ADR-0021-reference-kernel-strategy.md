@@ -1,7 +1,7 @@
 ---
 id: ADR-0021
 title: Select the reference settlement-kernel strategy
-decision_status: proposed
+decision_status: accepted
 realization_status: not_started
 delivery_horizon: mvp
 assurance_status: prototype_only
@@ -9,8 +9,8 @@ decision_owner: project_owner
 authors: []
 reviewers: []
 date: 2026-08-27
-date_decided: null
-approval_evidence: null
+date_decided: 2026-08-27
+approval_evidence: ../product/owner-decision-record-2026-08-27.md
 supersedes: null
 superseded_by: null
 related_questions:
@@ -22,22 +22,22 @@ related_questions:
 
 ## Decision summary
 
-Recommend one minimal, independently authored Package Vault reference kernel
-for localnet/devnet educational validation, while keeping the settlement-backend
-boundary conceptual and deferring a second backend. This recommendation follows
-the current conformance evidence: every reviewed backend has at least one
-fund-critical failure or unknown.
+The owner selected one minimal, independently authored Package Vault reference
+kernel for localnet/devnet architecture, while keeping the settlement-backend
+boundary conceptual and implementing no second backend in the MVP. The choice
+follows the current conformance evidence: every reviewed backend has at least
+one fund-critical failure or unknown.
 
-The recommendation is **not owner-accepted**. It authorizes no program,
-manifest, tool installation, test execution, deployment, token, wallet, or
-implementation work.
+Realization has not started. The accepted strategy authorizes no program,
+manifest, tool installation, test execution, deployment, token, wallet,
+custody, or implementation work.
 
 ## Context
 
-BumpBox is the accepted current project name and is provisionally positioned as
+BumpBox is the accepted current project name and is positioned as
 a privacy-minimizing service-delivery claim and settlement-policy layer for
 recurring prepaid services. Package Vault is a provisional internal name for a
-possible reference kernel. Generic escrow,
+selected but unrealized reference-kernel strategy. Generic escrow,
 milestone release, optimistic settlement, challenge windows, resolvers,
 permissionless finalization, commitments, generated clients, and adapters all
 have prior art.
@@ -112,7 +112,8 @@ This ADR does not decide:
 - Zero protocol fee, no administrator withdrawal, and no speculative economics.
 - Service descriptions, readable evidence, identities, and source identifiers
   remain off chain.
-- Existing ADRs and this ADR stay proposed until explicit owner disposition.
+- Technical ADRs remain proposed until explicit owner disposition; this ADR is
+  accepted only at the strategy level recorded below.
 
 ## Assumptions
 
@@ -177,15 +178,17 @@ cannot repair a critical failure.
 | Option | Evidence fit | Positive consequences | Negative consequences and failure mode | Assessment |
 | --- | --- | --- | --- | --- |
 | 1. Existing backend | No reviewed backend passes every critical row. | Avoids writing new custody logic; may inherit maintained SDK and deployment. | Valid public instructions can violate unit, authority, binary-resolution, timeout, surplus, or privacy rules; upgrade governance remains external. | Not recommended on current evidence; reassess when a backend passes. |
-| 2. Narrow reference kernel | Can be specified from only owner-selected semantics. | Direct invariant tests; generic vocabulary; no marketplace authority; useful reference oracle. | New custody attack surface, toolchain and maintenance burden, upgrade risk, and eventual independent review cost. | Recommended for localnet/devnet validation, subject to owner disposition and later ADRs. |
+| 2. Narrow reference kernel | Can be specified from only owner-selected semantics. | Direct invariant tests; generic vocabulary; no marketplace authority; useful reference oracle. | New custody attack surface, toolchain and maintenance burden, upgrade risk, and eventual independent review cost. | Selected for architecture; realization remains blocked on later ADRs and authorization. |
 | 3. Immediate multi-backend | No second conforming backend exists. | Could prove portability. | Premature abstraction, duplicate verification, ambiguous authority, and weakest-common-denominator semantics. | Defer. |
 | 4. Adapter-only/no custody | Does not need a settlement backend. | Smallest security surface; proves sanitation, idempotency, and reconciliation concepts. | Cannot validate token conservation, on-chain authority, deadlines, or safe exits. | Credible fallback or first non-custody demonstration. |
 | 5. Pivot/abandon | Always available and ignores sunk cost. | Avoids unjustified custody and product risk. | Ends or narrows the experiment. | Required exit option if evidence or safety gates fail. |
 
 ## Decision
 
-**Recommendation:** Option 2, constrained to one minimal reference kernel for
-localnet/devnet educational validation. The recommendation is derived from the
+**Accepted decision:** Design one minimal, independently authored Package Vault
+reference kernel for localnet/devnet, preserve a conceptual settlement-backend
+boundary, and implement no second settlement backend in the MVP. The decision
+is derived from the
 [conformance matrix](../research/settlement-backend-conformance.md): current
 backends have fund-critical failures or unknowns, so Option 1 cannot satisfy the
 stated decision rule.
@@ -195,17 +198,35 @@ No runtime plugin system, shared backend package, backend selector, second
 implementation, or generic abstraction should be added in the MVP. Those
 structures have no second conforming implementation to validate them.
 
-Option 4 is the fallback if the owner declines the custody/security burden or
-if later role, state, accounting, threat, or toolchain gates do not close.
+Option 4 remains the fallback if the owner revisits the custody/security burden
+or if later role, state, accounting, threat, or toolchain gates do not close.
 Option 5 applies if target-user or safety evidence invalidates the project.
 
-Required owner evidence before changing `decision_status` is an explicit review
-of this ADR, the conformance matrix, critical unknowns, security burden, fallback
-option, and pivot/abandonment thresholds.
+## Decision realization — 2026-08-27
+
+**Owner response:** `GATE-KERNEL-001: OPTION_2`.
+
+**Acceptance date:** 2026-08-27.
+
+**Authority:** Explicit project-owner decision.
+
+Package Vault is the selected reference settlement backend for architecture
+design. It remains a provisional component name, must be independently authored
+under the clean-room policy, and must contain only the minimum accepted
+settlement semantics. It must not become a marketplace, reputation system,
+employment system, arbitration network, or generic milestone engine. No second
+backend is implemented in the MVP.
+
+Realization has not started and no source code is authorized. Reassessment is
+required before devnet and before production. A conforming maintained backend
+may later supersede the kernel through reviewed architecture and migration
+decisions. The complete response is preserved in the
+[owner decision record](../product/owner-decision-record-2026-08-27.md).
 
 ## Normative consequences
 
-Only if the owner later changes this ADR to `decision_status: accepted`:
+Under this accepted strategy, if a later sprint separately authorizes
+realization:
 
 - The reference kernel MUST implement only separately accepted BumpBox
   settlement semantics.
@@ -239,8 +260,8 @@ These conditional requirements are not active implementation authorization.
 
 ## Negative consequences and accepted trade-offs
 
-No trade-off is owner-accepted while this ADR is proposed. If selected, costs
-include:
+The owner accepted the strategy with these costs, but did not authorize their
+implementation:
 
 - creating and maintaining fund-moving program logic;
 - owning deadline, arithmetic, account, token, closure, pause, and upgrade risks;
@@ -301,7 +322,7 @@ settled twice across them.
 
 ## Reversibility and exit strategy
 
-The recommendation is highly reversible before code or deployed accounts exist.
+The accepted strategy is highly reversible before code or deployed accounts exist.
 After implementation, preserve the normative state/accounting model and tests as
 a backend conformance oracle. Package Vault may then be:
 
@@ -316,7 +337,7 @@ backend's public interface.
 
 ## Verification and fitness functions
 
-Before owner disposition:
+Evidence reviewed for owner disposition:
 
 - every conformance row has one of the four allowed statuses and a primary
   source;
@@ -357,8 +378,8 @@ Before devnet:
   generic vocabulary.
 - **Operations owner:** upgrade/RPC/indexer authority may make the reference
   system less independent than intended.
-- **Legal owner:** BumpBox's license and any external integration obligations
-  remain unresolved.
+- **Legal owner:** BumpBox's selected license is not yet realized, and any
+  external integration obligations remain unresolved.
 
 ## Deferred decisions
 
@@ -376,7 +397,7 @@ Before devnet:
   administrator, fee, token, surplus, public-state, license, deployment, or
   upgrade behavior.
 - Any backend reaches all-pass critical conformance.
-- AIP-1B.2 changes the product contract or target-user hypothesis.
+- The accepted product contract or architecture audience changes.
 - The owner changes a critical candidate requirement.
 - Work approaches tool installation, program skeleton creation, devnet, any real
   value, customer data, mainnet, or production.
@@ -394,7 +415,7 @@ and whenever a comparable backend materially changes.
   research evidence, 2026-08-27.
 - [Differentiation analysis](../research/differentiation-analysis.md), research
   evidence, 2026-08-27.
-- [ADR-0000](ADR-0000-project-identity-and-positioning.md), proposed positioning.
+- [ADR-0000](ADR-0000-project-identity-and-positioning.md), accepted positioning.
 - [ADR-0022](ADR-0022-public-branding.md), accepted current branding.
 - [ADR governance](README.md).
 - [Clean-room provenance](../research/clean-room-provenance.md).

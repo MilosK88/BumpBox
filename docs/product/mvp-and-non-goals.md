@@ -1,6 +1,6 @@
-Artifact class: Proposed product scope boundary
-Status: Proposed
-Owner acceptance: Pending
+Artifact class: Product scope boundary
+Status: Accepted for architecture use
+Owner acceptance: Granted on 2026-08-27
 Delivery horizon: MVP
 Assurance: Prototype only; security unreviewed; legally unreviewed; production blocked
 Implementation authority: None
@@ -8,25 +8,27 @@ Last updated: 2026-08-27
 
 # MVP and Non-Goals
 
-Uppercase normative terms describe the proposed product contract. They become
-binding implementation requirements only after explicit owner acceptance and
-linkage to accepted architecture decisions.
+Uppercase normative terms describe the accepted product scope for AIP-2. They
+do not authorize implementation.
 
 ## Purpose and status
 
-This document separates the proposed eventual educational MVP outcome from its
-first bounded implementation slice, explicit non-goals, stretch work, and future
-work. No listed outcome is implemented, owner-accepted, or authorized by this
+This document separates the accepted architecture scope for the eventual
+educational MVP from its first bounded implementation slice, explicit
+non-goals, stretch work, and future work. Acceptance defines AIP-2 product scope;
+no listed outcome is implemented or authorized for implementation by this
 document.
 
 BumpBox is the accepted current project name under
-[ADR-0022](../decisions/ADR-0022-public-branding.md). That branding decision does
-not accept this scope, authorize implementation, complete legal name clearance,
-or finalize the Package Vault component codename.
+[ADR-0022](../decisions/ADR-0022-public-branding.md). Scope acceptance is
+recorded by `GATE-PRODUCT-001: ACCEPT` in the
+[owner decision record](owner-decision-record-2026-08-27.md). Neither decision
+authorizes implementation, completes legal name clearance, or finalizes the
+Package Vault component codename.
 
-## Proposed complete MVP outcome
+## Accepted complete MVP scope for architecture
 
-The eventual educational prototype is proposed to demonstrate, using only
+The eventual educational prototype is scoped to demonstrate, using only
 synthetic data and valueless tokens:
 
 - a provider-created settlement-agreement proposal;
@@ -83,10 +85,11 @@ The first slice explicitly excludes:
 - devnet deployment; and
 - any real-value behavior.
 
-The first slice itself requires later owner acceptance of governing product and
-architecture decisions and a separate bounded implementation authorization.
+The first slice remains unchanged and unauthorized. Claim behavior remains
+excluded. A separate bounded implementation authorization is required after all
+governing architecture decisions close.
 
-## Proposed MVP constraints
+## MVP architecture constraints
 
 | Constraint | Status basis | Product boundary |
 | --- | --- | --- |
@@ -101,9 +104,10 @@ architecture decisions and a separate bounded implementation authorization.
 | No live source-platform integration | `OWNER_DIRECTIVE` | The first adapter is synthetic; LuKul remains inaccessible. |
 | Prototype-only assurance | `REPOSITORY_BASELINE` | No security, legal, audit, production, fairness, or privacy guarantee. |
 
-The architecture-dependent constraints above remain proposed. They must not be
-translated into account, instruction, timing, or custody mechanics until their
-governing ADRs receive owner disposition.
+The product-level constraints above are accepted for architecture use. They must
+not be translated into account, instruction, timing, or custody mechanics until
+their governing ADRs receive owner disposition and implementation is separately
+authorized. Localnet/devnet and valueless-token restrictions remain binding.
 
 ## Non-goals
 
@@ -177,18 +181,20 @@ document exists.
 
 ## Source basis and decision dependencies
 
-- [Product contract](product-contract.md) defines the proposed normative product
-  requirements and invariants.
+- [Product contract](product-contract.md) defines the accepted normative product
+  requirements and invariants for AIP-2.
 - [ADR-0000](../decisions/ADR-0000-project-identity-and-positioning.md) records
-  proposed positioning and the prototype/LuKul boundary.
-- [ADR-0021](../decisions/ADR-0021-reference-kernel-strategy.md) keeps the
-  reference-kernel, adapter-only, integration, and abandonment options open.
+  accepted positioning and the prototype/LuKul boundary.
+- [ADR-0021](../decisions/ADR-0021-reference-kernel-strategy.md) selects the
+  reference-kernel strategy while preserving adapter-only, integration, and
+  abandonment paths for reassessment.
 - [ADR-0022](../decisions/ADR-0022-public-branding.md) records BumpBox as the
-  accepted current name without accepting the MVP scope.
+  accepted current name; the owner decision record separately accepts this MVP
+  scope for architecture use.
 - [Prior-art register](../research/prior-art-register.md),
   [settlement-backend conformance](../research/settlement-backend-conformance.md),
   and [differentiation analysis](../research/differentiation-analysis.md) provide
   linked research context without being restated as product fact.
-- [Open owner questions](../decisions/open-questions.md) tracks the unresolved
-  cohort, validation, backend, naming-diligence, license, toolchain, and security
-  gates.
+- [Open owner questions](../decisions/open-questions.md) tracks unresolved
+  validation, naming-diligence, toolchain, protocol, and security gates and the
+  realization limits of resolved choices.

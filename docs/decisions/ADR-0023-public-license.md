@@ -1,11 +1,13 @@
 ---
 id: ADR-0023
 title: Select the public repository license
-decision_status: proposed
+decision_status: accepted
 realization_status: not_started
 delivery_horizon: mvp
 assurance_status: legally_unreviewed
 date: 2026-08-27
+date_decided: 2026-08-27
+approval_evidence: ../product/owner-decision-record-2026-08-27.md
 deciders:
   - project-owner
 ---
@@ -14,18 +16,19 @@ deciders:
 
 ## Decision summary
 
-Recommend Apache License 2.0 for BumpBox's future public repository materials,
-subject to explicit project-owner acceptance and any appropriate legal review.
-The recommendation is not accepted, is not legal advice, and creates no reuse
-permission. `LICENSE` and `NOTICE` remain absent during AIP-1B.3.
+Apache License 2.0 is selected for BumpBox's future public repository
+licensing. The decision remains legally unreviewed, is not legal advice, and
+creates no current reuse permission because realization has not started.
+`LICENSE` and `NOTICE` remain absent during AIP-1B.3D.
 
 ## Context
 
-BumpBox is publicly visible but has no selected public license. The repository
-currently contains documentation and is intended to contain future program,
-client, SDK, generated-client, and adapter artifacts only after their separate
-gates. Public visibility, future open-source intent, and a proposed license are
-not substitutes for an actual owner-approved license realization.
+BumpBox is publicly visible and Apache License 2.0 is selected, but the
+repository has no realized public license. The repository currently contains
+documentation and is intended to contain future program, client, SDK,
+generated-client, and adapter artifacts only after their separate gates. Public
+visibility, future open-source intent, and an accepted but unrealized license
+decision are not substitutes for adding the exact approved license text.
 
 A license choice should precede outside contributions and substantial reusable
 code so contributors and consumers can understand permissions and conditions.
@@ -82,7 +85,8 @@ structure, package-publication policy, or production distribution plan.
 
 ## Binding constraints
 
-- Only the project owner may accept the license decision.
+- The project owner accepted the license decision; only a separately authorized
+  sprint may realize it.
 - No license permission exists until a later authorized realization adds the
   exact accepted license text and updates repository guidance.
 - A BumpBox license cannot relicense private LuKul material or third-party work.
@@ -93,8 +97,8 @@ structure, package-publication policy, or production distribution plan.
 
 ## Assumptions
 
-- The owner intends future public reuse and contributions, but has not yet
-  granted them.
+- The owner selected terms for future public reuse and contributions, but has
+  not yet realized or granted them through a repository license file.
 - No outside contribution has been accepted under a public repository license.
 - No package, SDK, generated client, program, or adapter has been published from
   this repository.
@@ -168,22 +172,42 @@ consent, provenance, and reliance may need review.
 
 ## Decision
 
-**Recommendation:** Apache License 2.0.
+**Accepted decision:** Apache License 2.0.
 
-The recommendation is based on BumpBox's intended mix of protocol, SDK,
+The decision is based on BumpBox's intended mix of protocol, SDK,
 generated-client, and integration infrastructure; the desirability of explicit
 patent-license language; intended future public reuse; and the benefit of
 selecting terms before external contributions or substantial reusable code.
 
-This is an architectural and legal-operations recommendation, not legal advice.
-Owner acceptance is required. `decision_status` remains `proposed`,
-`realization_status` remains `not_started`, and no `LICENSE` or `NOTICE` file is
-created in this sprint.
+This is an accepted architectural and legal-operations decision, not legal
+advice. `decision_status` is `accepted`, `realization_status` remains
+`not_started`, and no `LICENSE` or `NOTICE` file is created in this sprint.
+
+## Decision realization — 2026-08-27
+
+**Owner response:** `GATE-LICENSE-001: APACHE_2_0`.
+
+**Acceptance date:** 2026-08-27.
+
+**Authority:** Explicit project-owner decision.
+
+Apache License 2.0 is selected for future repository licensing of source,
+documentation, future program code, generated clients, SDKs, and generic
+adapter contracts, subject to dependency and generated-artifact review.
+Trademark rights, product naming, hosted services, private materials, and
+third-party dependencies remain separate.
+
+No `LICENSE` or `NOTICE` file currently exists. License realization has not
+started, current repository content must not claim that reuse permission is
+already realized, dependency compatibility remains unverified, and generated-
+artifact licensing remains to be reviewed. A separate bounded realization
+sprint is required. The decision remains legally unreviewed and is not legal
+advice. The complete response is preserved in the
+[owner decision record](../product/owner-decision-record-2026-08-27.md).
 
 ## Normative consequences
 
-Only if the owner later accepts Apache License 2.0 and a separate realization
-sprint completes:
+When a separate authorized realization sprint completes:
 
 - the repository MUST include the exact approved license text;
 - distribution and contribution guidance MUST identify applicable permissions,
@@ -208,8 +232,8 @@ These conditional consequences do not authorize realization now.
 
 ## Negative consequences and accepted trade-offs
 
-No trade-off is owner-accepted while this ADR is proposed. If Apache-2.0 is
-selected:
+The owner accepted Apache-2.0 with these trade-offs, while realization remains
+not started:
 
 - compliance is more detailed than under MIT;
 - redistribution and notice handling require deliberate guidance;
@@ -234,7 +258,7 @@ privacy controls independent of the license text.
 License realization will affect repository headers or notices where
 appropriate, README language, contribution guidance, dependency review,
 package metadata, generated-artifact handling, release checklists, and external
-distribution. No such operational change occurs in AIP-1B.3.
+distribution. No such operational change occurs in AIP-1B.3D.
 
 ## Compatibility and migration
 
@@ -251,12 +275,12 @@ The decision is moderately reversible while the repository contains only
 owner-authored documentation and no external contribution or published package.
 Reversibility decreases after contributions, releases, or downstream reliance.
 If evidence changes before realization, retain the repository's current
-unlicensed state and amend this proposed ADR rather than adding provisional
-license text.
+unlicensed state and amend or supersede this accepted ADR rather than adding
+provisional license text.
 
 ## Verification and fitness functions
 
-A later realization sprint must, only after owner acceptance:
+A later realization sprint must, under separate authorization:
 
 - create the exact approved `LICENSE`;
 - create `NOTICE` only if required by the accepted policy;
@@ -283,10 +307,12 @@ private or third-party material is silently relicensed.
 - **Brand owner:** Neither Apache-2.0 nor MIT supplies trademark or naming
   clearance.
 
-## Deferred decisions
+## Remaining realization decisions
 
-- [OQ-LICENSE-001](open-questions.md#oq-license-001-public-license)
-- [GATE-LICENSE-001](../product/owner-decision-gates.md#gate-license-001)
+- [OQ-LICENSE-001](open-questions.md#oq-license-001-public-license), resolved as
+  a selection with realization pending.
+- [GATE-LICENSE-001](../product/owner-decision-gates.md#gate-license-001),
+  resolved through the owner response.
 - Exact copyright-holder statement.
 - Contribution agreement or developer certificate policy, if any.
 - Artifact-specific headers and package metadata.

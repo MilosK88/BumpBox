@@ -1,23 +1,40 @@
 Artifact class: Owner decision packet
-Status: Proposed
-Owner acceptance: Pending
+Status: Resolved
+Owner acceptance: Recorded on 2026-08-27
 Delivery horizon: MVP architecture
 Assurance: Prototype only; security unreviewed; legally unreviewed; production blocked
-Implementation authority: None
+Implementation authority: AIP-2 documentation only
 Last updated: 2026-08-27
 
 # Owner Decision Gates
 
-This document presents recommendations and decision options. It does not record acceptance. Only an explicit project-owner response using the response syntax below may resolve a gate.
+This document preserves the recommendations, decision options, and response
+syntax reviewed by the project owner. The exact accepted responses and their
+authorization boundary are recorded in the
+[owner decision record](owner-decision-record-2026-08-27.md).
+
+## Resolution summary
+
+```text
+All eight gates:
+Resolved
+
+AIP-2 documentation:
+Authorized
+
+Program implementation:
+Not authorized
+```
 
 ## Decision-packet rules
 
 Each gate is independent unless its dependency text says otherwise. `ACCEPT`,
 `REJECT`, `DEFER`, and `AMEND: <precise replacement>` are the general response
 values; option-selection gates use the exact enumerated values shown for that
-gate. A recommendation is an `ARCHITECTURAL_RECOMMENDATION`, not an
-`OWNER_DECISION`. Silence, implementation, or an omitted response cannot be
-treated as acceptance.
+gate. A recommendation remains an `ARCHITECTURAL_RECOMMENDATION`, not an
+`OWNER_DECISION`. The resolution blocks below identify the explicit owner
+responses; silence, implementation, or an omitted response cannot be treated as
+acceptance.
 
 Acceptance for architecture use is not product-market validation. Acceptance
 of a reference kernel is not production or implementation authorization.
@@ -38,9 +55,20 @@ privacy-minimizing service-delivery claim and settlement-policy layer
 for recurring prepaid services?
 ```
 
-**Current status:** Pending owner response.
+**Current status:** Resolved.
 
-**Source basis:** `REPOSITORY_BASELINE` in
+**Resolution status:** Resolved.
+
+**Owner response:** `GATE-POSITION-001: ACCEPT`.
+
+**Resolution date:** 2026-08-27.
+
+**Authority:** Explicit project-owner decision.
+
+**Decision record:**
+[owner-decision-record-2026-08-27.md](owner-decision-record-2026-08-27.md).
+
+**Source basis:** `REPOSITORY_BASELINE` in accepted
 [ADR-0000](../decisions/ADR-0000-project-identity-and-positioning.md), accepted
 branding in [ADR-0022](../decisions/ADR-0022-public-branding.md), and the
 `ARCHITECTURAL_RECOMMENDATION` in the
@@ -82,8 +110,9 @@ than claimed novelty.
 **Reversibility:** High before public adoption; a later positioning change must
 amend or supersede ADR-0000 and update dependent specifications.
 
-**What the decision blocks:** Acceptance of the AIP-2 product boundary and
-public positioning remains blocked until this gate is resolved.
+**What the decision blocks:** Before resolution, this gate blocked acceptance of
+the AIP-2 product boundary and public positioning. The recorded response removes
+that architecture-input blocker only.
 
 **What the decision does not authorize:** It does not prove product-market fit,
 authorize a settlement program, finalize Package Vault branding, authorize
@@ -107,10 +136,21 @@ Should the proposed product contract be accepted as the normative
 product input for AIP-2?
 ```
 
-**Current status:** Pending owner response.
+**Current status:** Resolved.
 
-**Source basis:** The proposed
-[product contract](product-contract.md), proposed
+**Resolution status:** Resolved.
+
+**Owner response:** `GATE-PRODUCT-001: ACCEPT`.
+
+**Resolution date:** 2026-08-27.
+
+**Authority:** Explicit project-owner decision.
+
+**Decision record:**
+[owner-decision-record-2026-08-27.md](owner-decision-record-2026-08-27.md).
+
+**Source basis:** The accepted
+[product contract](product-contract.md), accepted
 [MVP boundary](mvp-and-non-goals.md), and repository decision governance are
 `REPOSITORY_BASELINE`; product assumptions remain `PRODUCT_HYPOTHESIS` or
 `UNKNOWN` where labelled.
@@ -148,8 +188,9 @@ token mechanics.
 **Reversibility:** The contract can be amended through a later owner decision;
 accepted architecture must record affected requirements and migration cost.
 
-**What the decision blocks:** AIP-2 lacks an accepted normative product input
-until this gate is resolved.
+**What the decision blocks:** Before resolution, AIP-2 lacked an accepted
+normative product input. The recorded response removes that architecture-input
+blocker only.
 
 **What the decision does not authorize:** It does not validate a market, accept
 every architectural recommendation, select implementation mechanics, or permit
@@ -171,7 +212,18 @@ GATE-PRODUCT-001: ACCEPT
 Which reference-settlement strategy should AIP-2 assume?
 ```
 
-**Current status:** Pending owner response.
+**Current status:** Resolved.
+
+**Resolution status:** Resolved.
+
+**Owner response:** `GATE-KERNEL-001: OPTION_2`.
+
+**Resolution date:** 2026-08-27.
+
+**Authority:** Explicit project-owner decision.
+
+**Decision record:**
+[owner-decision-record-2026-08-27.md](owner-decision-record-2026-08-27.md).
 
 **Source basis:** The `ARCHITECTURAL_RECOMMENDATION` in
 [ADR-0021](../decisions/ADR-0021-reference-kernel-strategy.md) and the
@@ -238,8 +290,9 @@ PDAs, instructions, token CPIs, framework, or program ID.
 **Reversibility:** High before code or deployed accounts. Reassessment is
 mandatory before devnet and before any production consideration.
 
-**What the decision blocks:** AIP-2 cannot assign settlement-backend scope or
-authority until one option or an explicit amended strategy is selected.
+**What the decision blocks:** Before resolution, AIP-2 could not assign
+settlement-backend scope or authority. The recorded response removes that
+architecture-input blocker only.
 
 **What the decision does not authorize:** No option authorizes a program,
 custody implementation, toolchain, tests, deployment, a second backend, or real
@@ -261,9 +314,20 @@ GATE-KERNEL-001: OPTION_2
 Which audiences should architecture and prototype design assume?
 ```
 
-**Current status:** Pending owner response.
+**Current status:** Resolved.
 
-**Source basis:** The proposed
+**Resolution status:** Resolved.
+
+**Owner response:** `GATE-AUDIENCE-001: TWO_LAYER_AUDIENCE`.
+
+**Resolution date:** 2026-08-27.
+
+**Authority:** Explicit project-owner decision.
+
+**Decision record:**
+[owner-decision-record-2026-08-27.md](owner-decision-record-2026-08-27.md).
+
+**Source basis:** The accepted architecture-audience and unvalidated
 [target-users and adoption](target-users-and-adoption.md) evidence separates
 `FOUNDER_SUPPLIED_EVIDENCE`, `ARCHITECTURAL_RECOMMENDATION`,
 `PRODUCT_HYPOTHESIS`, and `UNKNOWN`.
@@ -309,8 +373,10 @@ review while preserving network, fee, finality, and signing-friction concerns.
 **Reversibility:** High before a pilot; later evidence may narrow, replace, or
 invalidate either audience.
 
-**What the decision blocks:** AIP-2 stakeholder concerns, terminology choices,
-and prototype-oriented quality scenarios remain ambiguous without this gate.
+**What the decision blocks:** Before resolution, AIP-2 stakeholder concerns,
+terminology choices, and prototype-oriented quality scenarios lacked an
+accepted audience premise. The recorded response removes that premise blocker
+only.
 
 **What the decision does not authorize:** It does not validate demand, select a
 market, authorize interviews or a pilot, make current LuKul users the cohort,
@@ -332,7 +398,18 @@ GATE-AUDIENCE-001: TWO_LAYER_AUDIENCE
 Should LuKul isolation become a binding architecture boundary?
 ```
 
-**Current status:** Pending owner response.
+**Current status:** Resolved.
+
+**Resolution status:** Resolved.
+
+**Owner response:** `GATE-LUKUL-001: ACCEPT`.
+
+**Resolution date:** 2026-08-27.
+
+**Authority:** Explicit project-owner decision.
+
+**Decision record:**
+[owner-decision-record-2026-08-27.md](owner-decision-record-2026-08-27.md).
 
 **Source basis:** `OWNER_DIRECTIVE` and `REPOSITORY_BASELINE` boundaries in the
 [product contract](product-contract.md), repository agent rules, and
@@ -378,8 +455,9 @@ fund authority, or prerequisite for authoritative chain settlement.
 owner-authorized integration phase with separate security review; current MVP
 work remains independent.
 
-**What the decision blocks:** AIP-2 context, trust-boundary, source-of-truth,
-and privacy models cannot be accepted until this relationship is explicit.
+**What the decision blocks:** Before resolution, AIP-2 context, trust-boundary,
+source-of-truth, and privacy models lacked an accepted LuKul boundary. The
+recorded response removes that boundary blocker only.
 
 **What the decision does not authorize:** Acceptance does not authorize LuKul
 access, a LuKul adapter, a signing surface, or production integration.
@@ -401,9 +479,20 @@ Which address-level role relationships may AIP-2 assume when producing
 the trust and authority model?
 ```
 
-**Current status:** Pending owner response.
+**Current status:** Resolved.
 
-**Source basis:** Actor definitions in the proposed
+**Resolution status:** Resolved.
+
+**Owner response:** `GATE-ROLE-001: ACCEPT_RECOMMENDED`.
+
+**Resolution date:** 2026-08-27.
+
+**Authority:** Explicit project-owner decision.
+
+**Decision record:**
+[owner-decision-record-2026-08-27.md](owner-decision-record-2026-08-27.md).
+
+**Source basis:** Actor definitions in the accepted
 [product contract](product-contract.md), open role decisions in the
 [decision register](../decisions/decision-register.md), and the
 `ARCHITECTURAL_RECOMMENDATION` below. Exact instruction enforcement remains
@@ -460,9 +549,10 @@ authorization remain for AIP-3.
 **Reversibility:** Moderate before account and instruction design; low after
 roles are persisted or deployment authorities are established.
 
-**What the decision blocks:** The AIP-2 authority matrix, role-separation ADR,
-and later instruction-authorization model lack an approved premise without this
-gate.
+**What the decision blocks:** Before resolution, the AIP-2 authority matrix,
+role-separation ADR, and later instruction-authorization model lacked an
+approved address-level premise. The response removes the AIP-2 premise blocker,
+not the later instruction-enforcement gate.
 
 **What the decision does not authorize:** It does not define instruction
 account lists, signer checks, PDA authorities, resolver transitions, principal
@@ -485,10 +575,21 @@ GATE-ROLE-001: ACCEPT_RECOMMENDED
 Which public license should BumpBox use?
 ```
 
-**Current status:** Pending owner response.
+**Current status:** Resolved.
+
+**Resolution status:** Resolved.
+
+**Owner response:** `GATE-LICENSE-001: APACHE_2_0`.
+
+**Resolution date:** 2026-08-27.
+
+**Authority:** Explicit project-owner decision.
+
+**Decision record:**
+[owner-decision-record-2026-08-27.md](owner-decision-record-2026-08-27.md).
 
 **Source basis:** `EXTERNAL_PRIMARY_SOURCE` evidence and limitations recorded
-in proposed
+in accepted but unrealized
 [ADR-0023](../decisions/ADR-0023-public-license.md), plus the repository's
 current unlicensed `REPOSITORY_BASELINE`.
 
@@ -554,11 +655,23 @@ After mandatory prerequisite gates are resolved, may the project begin
 AIP-2 architecture documentation?
 ```
 
-**Current status:** Pending owner response.
+**Current status:** Resolved.
 
-**Source basis:** This packet and the proposed
-[AIP-2 entry gate](../architecture/aip-2-entry-gate.md) are
-`ARCHITECTURAL_RECOMMENDATION` artifacts. They are not owner authorization.
+**Resolution status:** Resolved.
+
+**Owner response:** `GATE-AIP2-001: AUTHORIZE_AFTER_GATE_PASS`.
+
+**Resolution date:** 2026-08-27.
+
+**Authority:** Explicit project-owner decision.
+
+**Decision record:**
+[owner-decision-record-2026-08-27.md](owner-decision-record-2026-08-27.md).
+
+**Source basis:** This packet and the now-passed
+[AIP-2 entry gate](../architecture/aip-2-entry-gate.md) preserve the original
+`ARCHITECTURAL_RECOMMENDATION`. The owner decision record supplies the explicit
+documentation authorization.
 
 **Recommended response:** `AUTHORIZE_AFTER_GATE_PASS`.
 
@@ -599,8 +712,9 @@ design.
 **Reversibility:** The owner may withhold or narrow authorization; later scope
 expansion requires another explicit gate.
 
-**What the decision blocks:** AIP-2 remains unauthorized until the six
-prerequisites pass and this gate is explicitly authorized and recorded.
+**What the decision blocks:** Before resolution, AIP-2 was unauthorized until
+the six prerequisites passed and this response was explicitly recorded. Those
+documentation blockers are now removed; implementation remains blocked.
 
 **What the decision does not authorize:** It does not authorize toolchain
 installation, Anchor initialization, account design, state-machine design,
@@ -627,8 +741,10 @@ GATE-AIP2-001: AUTHORIZE_AFTER_GATE_PASS
 
 ## Copy-paste owner response template
 
-Omitted gates remain unresolved. A later authorized decision-recording sprint
-must validate and record every supplied response before any status changes.
+This template is preserved as the exact response syntax reviewed by the owner.
+The eight responses are now recorded above. In any future packet, an omitted
+gate remains unresolved until an authorized decision-recording sprint validates
+and records it.
 
 ```text
 GATE-POSITION-001: ACCEPT | REJECT | DEFER | AMEND: <replacement>

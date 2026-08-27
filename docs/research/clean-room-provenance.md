@@ -9,9 +9,10 @@ implementation, and tests.
 
 ## License status
 
-The repository is publicly visible for architecture review. No public software
-license has yet been selected or granted. Default copyright restrictions apply
-until an owner-approved license is added.
+The repository is publicly visible for architecture review. Apache License 2.0
+has been selected, but no public software license has yet been realized or
+granted through a `LICENSE` file. Default copyright restrictions apply until a
+separately authorized realization adds the exact approved text.
 
 The project is intended to become open source in a later owner-authorized phase.
 That future intent does not currently grant reuse or redistribution permission.
@@ -211,3 +212,49 @@ itself.
   source evidence; no external prose or implementation expression was copied.
 - **Phase boundary:** AIP-2 remains unauthorized pending an explicit owner
   response and a later authorized decision-recording and realization sprint.
+
+## AIP-1B.3D owner-decision realization record — 2026-08-27
+
+- **Sprint:** AIP-1B.3D.
+- **Date:** 2026-08-27.
+- **Exact owner responses:**
+
+  ```text
+  GATE-POSITION-001: ACCEPT
+  GATE-PRODUCT-001: ACCEPT
+  GATE-KERNEL-001: OPTION_2
+  GATE-AUDIENCE-001: TWO_LAYER_AUDIENCE
+  GATE-LUKUL-001: ACCEPT
+  GATE-ROLE-001: ACCEPT_RECOMMENDED
+  GATE-LICENSE-001: APACHE_2_0
+  GATE-AIP2-001: AUTHORIZE_AFTER_GATE_PASS
+  ```
+
+- **Positioning decision:** ADR-0000 was accepted and is designed at the product-
+  positioning level.
+- **Reference-kernel decision:** ADR-0021 was accepted; realization has not
+  started, Package Vault remains provisional, and no implementation is
+  authorized.
+- **License decision:** ADR-0023 was accepted with Apache License 2.0 selected;
+  realization has not started and no `LICENSE` or `NOTICE` file was created.
+- **Product decision:** The product contract, MVP/non-goals, and terminology
+  were accepted as normative inputs for AIP-2.
+- **Audience decision:** The two-layer audience was accepted for architecture
+  use only; market validation remains not established.
+- **LuKul decision:** LuKul isolation was accepted as a binding architecture
+  boundary. No LuKul access or adapter was authorized or performed.
+- **Role decision:** The recommended role relationships were accepted at
+  address level for AIP-2. Instruction enforcement remains unresolved.
+- **Phase decision:** AIP-2 documentation was authorized. AIP-2 content was not
+  created, AIP-3 remains unauthorized, and program implementation remains
+  unauthorized.
+- **Implementation boundary:** No source code, manifest, lockfile, test,
+  workflow, deployment artifact, account design, state-machine rule, deadline,
+  token-custody design, or implementation authorization was created.
+- **Tool and network boundary:** No tool was installed and no Solana command,
+  deployment, wallet, token, or transaction was run or created.
+- **Research boundary:** No new prior-art research was performed, no competitor
+  implementation was inspected, and no external repository was cloned.
+- **Private-material boundary:** No LuKul material, customer data, private
+  identifier, credential, or secret was accessed.
+- **History preservation:** No Git history was rewritten.
