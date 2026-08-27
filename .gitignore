@@ -1,0 +1,94 @@
+# Rust and Anchor build output
+target/
+**/target/
+.anchor/
+**/.anchor/
+*.so
+
+# Node dependencies and generated build output
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+build/
+**/build/
+.next/
+.turbo/
+.vite/
+.parcel-cache/
+
+# Coverage and test reports
+coverage/
+**/coverage/
+.nyc_output/
+lcov.info
+test-results/
+playwright-report/
+
+# Local caches and logs
+.cache/
+**/.cache/
+.npm/
+.pnpm-store/
+.eslintcache
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE-local state
+.idea/
+.vscode/
+*.code-workspace
+*.suo
+*.user
+*.userosscache
+
+# Environment files; a reviewed example may be added in a later phase.
+.env
+.env.*
+!.env.example
+
+# Solana keypairs, wallets, and secret-bearing material
+**/*keypair*.json
+**/wallet*.json
+**/id.json
+keypairs/
+wallets/
+.wallet/
+.solana/
+.config/solana/
+*.pem
+*.p12
+*.pfx
+*.keystore
+*.seed
+
+# Local validator, simulator, and Surfpool state
+test-ledger/
+**/test-ledger/
+validator-ledger/
+**/validator-ledger/
+.ledger/
+**/.ledger/
+.surfpool/
+.litesvm/
+
+# Generated deployment artifacts
+deployments/
+**/deployments/
+target/deploy/
+**/target/deploy/
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary and editor backup files
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+*~
