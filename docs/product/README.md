@@ -24,6 +24,12 @@ selecting program mechanics or implying product-market validation.
 All substantive product documents are proposed. They do not authorize program,
 application, adapter, indexer, deployment, or toolchain implementation.
 
+The [owner-decision packet](owner-decision-gates.md) is the current packet for
+project-owner decisions. It presents recommendations and exact response syntax;
+it does not itself record acceptance. Product documents remain proposed until a
+later authorized decision-recording sprint validates and records an explicit
+owner response.
+
 - ADR-0000 remains proposed.
 - ADR-0021 remains proposed.
 - The initial product-discovery cohort remains unresolved.
@@ -37,6 +43,7 @@ application, adapter, indexer, deployment, or toolchain implementation.
 
 | Artifact | Role | Authority and limitation |
 | --- | --- | --- |
+| [Owner-decision gates](owner-decision-gates.md) | Proposed owner-decision packet | Presents product, backend, audience, boundary, role, license, and AIP-2 authorization options. Recommendations are not acceptance and supply no implementation authority. |
 | [Product contract](product-contract.md) | Proposed normative product-requirement source | Defines the proposed problem, promise, responsibility boundary, requirements, invariants, and owner gates. It does not define implementation mechanics. |
 | [Target users and adoption](target-users-and-adoption.md) | Informative evidence, hypotheses, and discovery planning | Classifies what is known, hypothesized, and unknown. It cannot establish demand or select a cohort. |
 | [MVP and non-goals](mvp-and-non-goals.md) | Proposed scope boundary | Defines proposed MVP outcomes, the first implementation slice boundary, exclusions, stretch work, and future work. |

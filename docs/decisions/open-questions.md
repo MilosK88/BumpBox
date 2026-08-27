@@ -9,6 +9,8 @@ defaults for review, not silent decisions.
 - **Question:** Should the repository use Apache-2.0 or another public license?
 - **Status:** Open; owner decision required.
 - **Owner:** Project owner.
+- **Decision links:** [ADR-0023](ADR-0023-public-license.md) and
+  [GATE-LICENSE-001](../product/owner-decision-gates.md#gate-license-001).
 - **Current legal status:** The repository is publicly visible for architecture
   review. No public software license has yet been selected or granted. Default
   copyright restrictions apply until an owner-approved license is added.
@@ -127,6 +129,8 @@ defaults for review, not silent decisions.
   BumpBox conformance criterion without off-chain enforcement?
 - **Status:** open.
 - **Owner:** Project owner.
+- **Decision gate:**
+  [GATE-KERNEL-001](../product/owner-decision-gates.md#gate-kernel-001).
 - **Blocks:** ADR-0021 acceptance, AIP-2 concrete backend commitment, and all
   program implementation.
 - **Recommended resolution method:** Settlement-backend conformance matrix plus
@@ -163,6 +167,8 @@ defaults for review, not silent decisions.
   explicitly defined group?
 - **Status:** open.
 - **Owner:** Project owner.
+- **Decision gate:**
+  [GATE-AUDIENCE-001](../product/owner-decision-gates.md#gate-audience-001).
 - **Recommendation:** Use Solana developers and service-platform integrators as
   the technical and educational audience, and wallet-tolerant prepaid-service
   providers and clients as the product-discovery cohort.
@@ -170,6 +176,33 @@ defaults for review, not silent decisions.
   strategy, and devnet pilot design.
 - **Evidence required:** Owner decision, structured provider and client
   discovery, and wallet-friction observations.
+
+## OQ-LUKUL-001: Binding LuKul isolation boundary
+
+- **Question:** Should no-MVP-access, no-dependency, independent operation, and
+  future sanitized asynchronous integration become binding architecture
+  requirements?
+- **Status:** open.
+- **Owner:** Project owner.
+- **Recommendation:** Accept
+  [GATE-LUKUL-001](../product/owner-decision-gates.md#gate-lukul-001).
+- **Blocks:** AIP-2 context and trust-boundary acceptance; future adapter
+  boundary; privacy architecture.
+- **Does not authorize:** LuKul access; a LuKul adapter; a production
+  integration.
+
+## OQ-ROLE-001: Address-level role relationships for AIP-2
+
+- **Question:** Which address-level role separations and permitted overlaps
+  should the AIP-2 trust and authority model assume?
+- **Status:** open.
+- **Owner:** Project owner.
+- **Recommendation:** Accept
+  [GATE-ROLE-001](../product/owner-decision-gates.md#gate-role-001)
+  recommended assumptions.
+- **Blocks:** AIP-2 authority matrix; role-separation ADR; later instruction
+  authorization model.
+- **Limitation:** Address inequality does not establish real-world independence.
 
 ## OQ-VALIDATION-001: Minimum discovery evidence
 

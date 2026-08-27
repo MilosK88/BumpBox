@@ -181,3 +181,33 @@ itself.
 - **Naming limitation:** No legal, trademark, package-registry, domain,
   social-handle, exclusivity, or market name-clearance claim was made.
 - **Component naming:** Package Vault remains a provisional component codename.
+
+## AIP-1B.3 owner-decision and entry-gate record — 2026-08-27
+
+- **Sprint:** AIP-1B.3.
+- **Date:** 2026-08-27.
+- **Repository evidence used:** All 25 tracked files at source commit
+  `197224b9f6e439bd459b5ef0d302fd395b03eccc`, including governance, proposed
+  product documents, ADR history, open questions, prior-art evidence,
+  settlement-backend conformance, differentiation analysis, and clean-room
+  provenance.
+- **Limited official license evidence used:** The Apache Software Foundation's
+  Apache License 2.0 text, the Open Source Initiative's Apache-2.0 and MIT
+  license pages, and GitHub's repository-licensing guidance, all accessed
+  2026-08-27. Supported conclusions and limitations are recorded in ADR-0023.
+- **Research boundary:** No new prior-art or competitor research was performed.
+- **Implementation-source boundary:** No competitor implementation was
+  inspected.
+- **Repository access:** No external repository was cloned or downloaded.
+- **Private-material boundary:** No LuKul material was accessed.
+- **Discovery integrity:** No product interview was conducted, simulated, or
+  fabricated.
+- **Decision boundary:** No owner decision was accepted. Every new owner gate
+  remains pending, and ADR-0023 remains proposed.
+- **Implementation boundary:** No code or manifest was created and no
+  implementation was authorized.
+- **Independent authorship:** The decision packet, AIP-2 entry gate, and license
+  ADR were independently written from the permitted repository and official
+  source evidence; no external prose or implementation expression was copied.
+- **Phase boundary:** AIP-2 remains unauthorized pending an explicit owner
+  response and a later authorized decision-recording and realization sprint.

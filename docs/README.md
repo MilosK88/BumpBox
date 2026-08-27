@@ -8,8 +8,11 @@ documentation-led phase and how later artifacts will relate to one another.
 | Artifact class | Purpose | Current source |
 | --- | --- | --- |
 | Product baseline | Defines the accepted current name and the proposed problem boundary, users, exclusions, and prototype positioning. | [Repository README](../README.md), [ADR-0000](decisions/ADR-0000-project-identity-and-positioning.md), and [ADR-0022](decisions/ADR-0022-public-branding.md) |
+| Owner-decision packet — proposed decision input | Presents explicit owner options, recommendations, consequences, and response syntax without recording acceptance. | [AIP-1B.3 owner-decision gates](product/owner-decision-gates.md) |
 | Architecture specification | States the current system structure, behavior, trust boundaries, data ownership, and quality constraints. | [Architecture documentation standard](architecture/README.md); detailed specifications are future work. |
+| Phase-entry gate — proposed architecture authorization gate | Defines the deterministic pass, block, and scope conditions for later AIP-2 documentation without authorizing it. | [AIP-2 entry gate](architecture/aip-2-entry-gate.md) |
 | Architecture Decision Records | Preserve the context, options, decision status, consequences, and owner approval history for significant choices. | [ADR governance](decisions/README.md), [decision register](decisions/decision-register.md), and [open questions](decisions/open-questions.md) |
+| License ADR — proposed decision history | Compares public-license options and records a recommendation for owner review without selecting or realizing a license. | [ADR-0023](decisions/ADR-0023-public-license.md) |
 | Security and privacy | Defines supported environments, prohibited data, threat assumptions, disclosure boundaries, and reporting expectations. | [Security policy](../SECURITY.md); detailed threat and privacy models are future work. |
 | Integration contracts | Define versioned messages, idempotency, data minimization, ownership, failure handling, and reconciliation at system boundaries. | Designed-not-implemented; the LuKul boundary remains future-only and sanitized. |
 | Operational documentation | Defines approved environments, release controls, observability, recovery, incident handling, and production gates. | Production-blocked and future work. |
