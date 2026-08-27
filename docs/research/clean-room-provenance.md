@@ -55,3 +55,54 @@ Each prior-art or interoperability research artifact MUST record:
 Research MUST separate observed facts from inference and recommendation. Novelty
 or differentiation language remains blocked until the relevant prior-art review
 and owner decision are complete.
+
+## AIP-1B.1 research record — 2026-08-27
+
+- **Sprint:** AIP-1B.1 — Reference-Kernel Conformance and Prior-Art Gate.
+- **Research date:** 2026-08-27.
+- **Comparables examined:** Trustless Work, Covenant, AgenC, Nebulon, Solana
+  Foundation Escrow, Solana Subscriptions and Allowances, and Worqen.
+- **Evidence types examined:** Official product pages; repository metadata;
+  immutable README, architecture, state-machine, security, audit-status,
+  license, deployment, release, and published IDL/interface artifacts; and
+  bounded finalized public Solana account lookups.
+- **Implementation-source boundary:** No external Rust handler, account-
+  validation implementation, test source, or application source was inspected.
+- **Repository access:** No external repository was cloned and no repository
+  archive was downloaded.
+- **Copying boundary:** No external code, prose, diagram, schema, test, or
+  branding was copied. Research conclusions and tables were independently
+  written. Exact field/account/instruction names were reproduced only where
+  necessary to compare a public interface.
+- **Exact technical identifiers reproduced:** Public program and ProgramData
+  addresses; transaction/deployment slots where relevant; version numbers;
+  license identifiers; immutable commit and release identifiers; published
+  binary hashes; and interface identifiers such as `create_job`,
+  `finalize_payment`, `platform_authority`, `HourlyInvoice`, `JobEscrow`, and
+  `SubscriptionAuthority`.
+- **Private-material boundary:** No LuKul access occurred and no private source
+  data, identifier, service record, customer information, or credential entered
+  the research.
+- **Clean-room reviewer statement:** The AIP-1B.1 artifacts distinguish source-
+  supported fact, source claim, conflicting source claim, chain observation,
+  inference, recommendation, and unknown. Similarity is used only to test scope
+  and backend fit; it is not used as an implementation blueprint or novelty
+  claim.
+- **Unresolved evidence gaps:** Worqen's immutable current interface/source-to-
+  mainnet mapping and authority custody; Covenant's license and dispute-liveness
+  status; Trustless Work's current Solana deployment; Nebulon's public
+  interface/license/deployment; and several comparables' surplus and resolver
+  limits.
+
+Independent implementation of an abstract concept is permitted only after all
+of the following occur:
+
+1. BumpEnclave requirements are independently documented in authoritative
+   specifications.
+2. The project owner changes the governing ADR to an accepting disposition.
+3. A later bounded implementation prompt is derived from those BumpEnclave
+   specifications.
+4. Comparable implementation source is not used as a coding reference.
+
+AIP-1B.1 satisfies none of the implementation-authorization conditions by
+itself.

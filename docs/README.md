@@ -40,3 +40,18 @@ owner decision gate when the resolution would change architecture.
   license, identity, name, toolchain, filesystem strategy, or reporting channel.
 - Preserve [clean-room provenance](research/clean-room-provenance.md) in all
   research and implementation phases.
+
+## Current AIP-1B.1 evidence and proposal
+
+- [Prior-art register](research/prior-art-register.md) records public research
+  evidence, source conflicts, and evidence gaps.
+- [Settlement-backend conformance](research/settlement-backend-conformance.md)
+  compares public interfaces with candidate fund-critical requirements.
+- [Differentiation analysis](research/differentiation-analysis.md) separates
+  established implementation prior art from provisional scope differentiation.
+- [ADR-0021: Reference-kernel strategy](decisions/ADR-0021-reference-kernel-strategy.md)
+  preserves proposed decision history and a recommendation for owner review.
+
+The three research artifacts are informative evidence. ADR-0021 remains
+`proposed`; none of these documents is accepted architecture, a current
+normative protocol specification, or implementation evidence.

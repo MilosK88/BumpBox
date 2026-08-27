@@ -102,3 +102,38 @@ defaults for review, not silent decisions.
   channel without inventing an address in repository text.
 - **Interim rule:** Public issues may contain only non-sensitive reports or a
   minimal request for a private channel, never secrets or exploit details.
+
+## OQ-BACKEND-001: Existing backend conformance
+
+- **Question:** Does an existing settlement backend satisfy every fund-critical
+  BumpEnclave conformance criterion without off-chain enforcement?
+- **Status:** open.
+- **Owner:** Project owner.
+- **Blocks:** ADR-0021 acceptance, AIP-2 concrete backend commitment, and all
+  program implementation.
+- **Recommended resolution method:** Settlement-backend conformance matrix plus
+  owner review.
+- **Recommended default:** Do not authorize an external-backend implementation
+  while any critical criterion is `FAIL` or `UNKNOWN`. Consider one minimal
+  reference kernel only after ADR-0021 and its prerequisite protocol decisions
+  receive explicit owner disposition.
+- **Required evidence:** Published program-interface enforcement for every
+  critical criterion, current deployment/upgrade evidence, integration rights,
+  and black-box verification where documentation is insufficient.
+
+## OQ-WORQEN-001: Official evidence conflicts
+
+- **Question:** How should conflicting official Worqen deployment, audit,
+  test-count, and platform-authority claims be interpreted for integration risk?
+- **Status:** open.
+- **Owner:** Project owner.
+- **Blocks:** Treating Worqen as a verified production backend and relying on
+  its assurance or deployment status.
+- **Recommended resolution method:** Obtain an immutable current release/IDL,
+  source-to-deployed-byte mapping, independent assessment evidence, and explicit
+  authority documentation; then repeat the conformance review.
+- **Recommended default:** Treat executable program-account existence as proof
+  of deployment only. Treat external assessment, current interface identity,
+  reproducibility, and authority custody as unresolved.
+- **Required evidence:** Version-pinned interface and source, reproducible
+  deployed artifact, current authority policy, and reconciled public statements.
