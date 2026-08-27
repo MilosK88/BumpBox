@@ -30,34 +30,52 @@ defaults for review, not silent decisions.
 - **Resolution:** Repository-local GitHub ID-based noreply identity.
 - **Author name:** `MilosK88`.
 - **Author email:** `130242739+MilosK88@users.noreply.github.com`.
-- **Scope:** `C:\dev\Projects\BumpEnclave` only.
+- **Scope:** `C:\dev\Projects\BumpBox` only.
 - **Resolution date:** 2026-08-27.
 - **Authority:** Explicit owner authorization through AIP-0C.
 - **Blocks:** Nothing for the initial commit. Any later identity change requires
   new owner authorization.
 
-## OQ-NAME-001: Final public branding
+## OQ-NAME-001: Current project and repository name
 
-- **Question:** Does BumpEnclave become the final public brand?
-- **Status:** Open; BumpEnclave is a working name only.
+- **Question:** What name should the project and repository use during the
+  prototype and architecture phase?
+- **Status:** Resolved.
 - **Owner:** Project owner.
-- **Blocks:** Final public positioning, domains, package names, and durable
-  branding.
-- **Recommended default:** Continue using BumpEnclave only as the documented
-  working name until owner acceptance and basic naming diligence are complete.
+- **Resolution:** BumpBox is the accepted current project and repository name.
+- **Resolution date:** 2026-08-27.
+- **Authority:** Explicit project-owner decision.
+- **Scope:** Prototype and architecture phase.
+- **Remaining limitation:** Legal and market name clearance remains open under
+  [OQ-NAME-003](#oq-name-003-bumpbox-legal-and-market-name-clearance).
 
 ## OQ-NAME-002: Meaning of "Enclave"
 
 - **Question:** Is the semantic risk acceptable that "Enclave" may imply a
   trusted execution environment or confidential execution?
-- **Status:** Open; owner decision required.
+- **Status:** Resolved.
 - **Owner:** Project owner.
-- **Blocks:** Unqualified public use of the name.
-- **Recommended default:** Retain the working name only with an explicit
-  documentation disclaimer that the system is not a TEE, hardware enclave, or
-  confidential-execution system.
-- **Required mitigation:** The disclaimer must remain prominent anywhere the
-  architecture or product is summarized.
+- **Resolution:** The semantic-confusion risk was removed by retiring
+  BumpEnclave as the current name; BumpEnclave is now a historical working name
+  only.
+- **Resolution date:** 2026-08-27.
+- **Authority:** Explicit project-owner decision recorded in
+  [ADR-0022](ADR-0022-public-branding.md).
+
+## OQ-NAME-003: BumpBox legal and market name clearance
+
+- **Question:** What legal, trademark, package-registry, domain, social-handle,
+  and market-confusion diligence is required before a public pilot or production
+  launch?
+- **Status:** open.
+- **Owner:** Project owner.
+- **Recommendation:** Treat BumpBox as the accepted current project name but
+  obtain appropriate jurisdiction-specific naming diligence before public
+  commercial launch.
+- **Blocks:** Trademark registration claims; production brand investment; paid
+  public launch; assurance that the name is exclusive.
+- **Does not block:** Architecture documentation; local development;
+  educational localnet/devnet prototype.
 
 ## OQ-TOOLCHAIN-001: Exact toolchain acceptance
 
@@ -106,7 +124,7 @@ defaults for review, not silent decisions.
 ## OQ-BACKEND-001: Existing backend conformance
 
 - **Question:** Does an existing settlement backend satisfy every fund-critical
-  BumpEnclave conformance criterion without off-chain enforcement?
+  BumpBox conformance criterion without off-chain enforcement?
 - **Status:** open.
 - **Owner:** Project owner.
 - **Blocks:** ADR-0021 acceptance, AIP-2 concrete backend commitment, and all
@@ -137,3 +155,31 @@ defaults for review, not silent decisions.
   reproducibility, and authority custody as unresolved.
 - **Required evidence:** Version-pinned interface and source, reproducible
   deployed artifact, current authority policy, and reconciled public statements.
+
+## OQ-PRODUCT-001: Initial product-discovery cohort
+
+- **Question:** Which cohort is the initial product-discovery audience:
+  wallet-tolerant service participants, service-platform integrators, or another
+  explicitly defined group?
+- **Status:** open.
+- **Owner:** Project owner.
+- **Recommendation:** Use Solana developers and service-platform integrators as
+  the technical and educational audience, and wallet-tolerant prepaid-service
+  providers and clients as the product-discovery cohort.
+- **Blocks:** ADR-0000 acceptance, product-market claims, frontend onboarding
+  strategy, and devnet pilot design.
+- **Evidence required:** Owner decision, structured provider and client
+  discovery, and wallet-friction observations.
+
+## OQ-VALIDATION-001: Minimum discovery evidence
+
+- **Question:** What minimum user-discovery evidence is required before
+  describing the prototype as product-validated or planning a public pilot?
+- **Status:** open.
+- **Owner:** Project owner.
+- **Recommendation:** At least five relevant providers and five relevant clients,
+  with findings reported by segment and with no invented validation.
+- **Blocks:** Product-validation claims, a public pilot, and production-oriented
+  UX investment.
+- **Evidence required:** Documented interview method, segment-specific findings,
+  and wallet-friction and resolver-trust observations.

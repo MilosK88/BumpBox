@@ -1,13 +1,13 @@
 # Documentation Map
 
-This index defines how BumpEnclave documentation is organized during the
+This index defines how BumpBox documentation is organized during the
 documentation-led phase and how later artifacts will relate to one another.
 
 ## Artifact classes
 
 | Artifact class | Purpose | Current source |
 | --- | --- | --- |
-| Product baseline | Defines the working identity, problem boundary, users, exclusions, and prototype positioning. | [Repository README](../README.md) and [ADR-0000](decisions/ADR-0000-project-identity-and-positioning.md) |
+| Product baseline | Defines the accepted current name and the proposed problem boundary, users, exclusions, and prototype positioning. | [Repository README](../README.md), [ADR-0000](decisions/ADR-0000-project-identity-and-positioning.md), and [ADR-0022](decisions/ADR-0022-public-branding.md) |
 | Architecture specification | States the current system structure, behavior, trust boundaries, data ownership, and quality constraints. | [Architecture documentation standard](architecture/README.md); detailed specifications are future work. |
 | Architecture Decision Records | Preserve the context, options, decision status, consequences, and owner approval history for significant choices. | [ADR governance](decisions/README.md), [decision register](decisions/decision-register.md), and [open questions](decisions/open-questions.md) |
 | Security and privacy | Defines supported environments, prohibited data, threat assumptions, disclosure boundaries, and reporting expectations. | [Security policy](../SECURITY.md); detailed threat and privacy models are future work. |
@@ -37,9 +37,31 @@ owner decision gate when the resolution would change architecture.
 - Review the [decision register](decisions/decision-register.md) before starting
   a bounded phase.
 - Review [open owner questions](decisions/open-questions.md) before selecting a
-  license, identity, name, toolchain, filesystem strategy, or reporting channel.
+  license, positioning, production naming posture, toolchain, filesystem
+  strategy, or reporting channel.
 - Preserve [clean-room provenance](research/clean-room-provenance.md) in all
   research and implementation phases.
+
+## Proposed product documents
+
+- [Product index](product/README.md) is the navigation and authority map for the
+  proposed product corpus.
+- [Product contract](product/product-contract.md) is the proposed normative
+  product baseline; it has no implementation authority.
+- [Target users and adoption](product/target-users-and-adoption.md) records
+  informative evidence, product hypotheses, unknowns, and future discovery.
+- [MVP and non-goals](product/mvp-and-non-goals.md) is the proposed product-scope
+  boundary.
+- [Terminology](product/terminology.md) is the proposed vocabulary authority.
+
+These product artifacts remain proposed. They do not change the classifications
+or authority of architecture specifications, ADRs, research, security guidance,
+or future implementation evidence.
+
+The current BumpBox project and repository name is accepted separately in
+[ADR-0022](decisions/ADR-0022-public-branding.md). That branding decision does
+not accept the proposed product contract, target cohort, positioning, or
+reference-kernel strategy and makes no legal name-clearance claim.
 
 ## Current AIP-1B.1 evidence and proposal
 

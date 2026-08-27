@@ -1,10 +1,14 @@
-# BumpEnclave
+# BumpBox
 
-**BumpEnclave is a working name.** The public name remains provisional pending
-owner approval and basic naming diligence.
+**BumpBox is the accepted current project and repository name for the prototype
+and architecture phase.** The decision is recorded in
+[ADR-0022](docs/decisions/ADR-0022-public-branding.md). Legal, trademark,
+package-registry, domain, social-handle, and market-confusion diligence remains
+incomplete.
 
-BumpEnclave is a privacy-minimizing service-delivery claim orchestration and
-settlement-policy layer for Solana prototypes. Package Vault is its independent
+BumpBox is the current name for a proposed privacy-minimizing service-delivery
+claim orchestration and settlement-policy layer for Solana prototypes. Package
+Vault remains the provisional component codename for its proposed independent
 Solana reference settlement kernel. The project is deliberately positioned
 around delivery claims and policy rather than as a new generic escrow protocol;
 generic escrow, milestone settlement, and optimistic work settlement already
@@ -33,7 +37,7 @@ This is an educational localnet/devnet prototype. It MUST NOT be used with real
 money, mainnet, production wallets, production systems, or real customer data.
 It makes no claim to be legal escrow, and no security audit has been completed.
 
-BumpEnclave is not a trusted execution environment, a secure hardware enclave,
+BumpBox is not a trusted execution environment, a secure hardware enclave,
 or a confidential on-chain execution system. Wallet addresses, token amounts,
 transaction timing, and chain relationships remain public and may be linkable.
 The design minimizes unnecessary disclosure; it does not make participants or
@@ -55,8 +59,11 @@ differentiation language is approved.
 ## Documentation
 
 - [Documentation map](docs/README.md)
+- [Proposed product documentation](docs/product/README.md)
+- [Proposed product contract](docs/product/product-contract.md)
 - [Architecture documentation standard](docs/architecture/README.md)
 - [Decision governance and ADR index](docs/decisions/README.md)
+- [ADR-0022: Current public branding](docs/decisions/ADR-0022-public-branding.md)
 - [Decision register](docs/decisions/decision-register.md)
 - [Open owner questions](docs/decisions/open-questions.md)
 - [Clean-room provenance](docs/research/clean-room-provenance.md)

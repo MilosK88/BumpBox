@@ -1,6 +1,6 @@
 # Repository Agent Rules
 
-These rules apply to the entire BumpEnclave repository. A more specific future
+These rules apply to the entire BumpBox repository. A more specific future
 `AGENTS.md` may add constraints for its subtree but MUST NOT weaken these rules.
 
 ## Phase protocol

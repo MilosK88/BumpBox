@@ -14,17 +14,18 @@ superseded_by: null
 related_questions:
   - OQ-NAME-001
   - OQ-NAME-002
+  - OQ-NAME-003
 ---
 
 # ADR-0000: Project Identity and Positioning
 
 ## Decision summary
 
-Recommend BumpEnclave as the provisional working name for a narrow
-service-delivery claim orchestration and settlement-policy layer, paired with
-Package Vault as an independent Solana reference settlement kernel. This is a
-recommendation only; the project owner has not accepted the public name or
-positioning.
+Recommend a narrow service-delivery claim orchestration and settlement-policy
+positioning for BumpBox, paired with Package Vault as an independent Solana
+reference settlement kernel. BumpBox is accepted separately as the current name
+under ADR-0022; the positioning and Package Vault recommendations in this ADR
+remain proposed and are not owner-accepted.
 
 ## Context
 
@@ -35,10 +36,14 @@ unsupported differentiation language.
 ServiceProof is retained only as a historical architecture codename and source
 context. It is not the current repository or product name.
 
-BumpEnclave aims to minimize unnecessary service-delivery disclosure while
+BumpEnclave was the first repository working name and is retained here only as
+historical decision context. The owner superseded that working name with
+BumpBox through accepted [ADR-0022](ADR-0022-public-branding.md).
+
+BumpBox aims to minimize unnecessary service-delivery disclosure while
 coordinating claims and settlement policy. On-chain addresses, amounts, timing,
-and relationships remain public and potentially linkable. The name must not
-suggest a trusted execution environment, secure hardware enclave, or
+and relationships remain public and potentially linkable. Product communication
+must not imply a trusted execution environment, secure hardware enclave, or
 confidential on-chain execution.
 
 Current LuKul users are not the MVP adoption cohort because fewer than 10% are
@@ -49,19 +54,20 @@ LuKul remains independent and outside this repository.
 
 ## Decision question
 
-What product and architecture boundary should BumpEnclave use while preserving
+What product and architecture boundary should BumpBox use while preserving
 independent settlement evidence and avoiding unsupported public claims?
 
 ## Scope
 
-This ADR covers the working name, public positioning, relationship to Package
-Vault, MVP adoption boundary, LuKul boundary, and novelty language.
+This ADR covers public positioning, the relationship to Package Vault, the MVP
+adoption boundary, the LuKul boundary, and novelty language. ADR-0022 separately
+governs the accepted current project and repository name.
 
 ## Out of scope
 
-This ADR does not select a license, final brand, program framework, token
-authority, account layout, resolver powers, deployment model, or production
-posture.
+This ADR does not select a license, complete legal or market name clearance,
+finalize Package Vault branding, select a program framework, token authority,
+account layout, resolver powers, deployment model, or production posture.
 
 ## Architectural drivers
 
@@ -97,7 +103,7 @@ posture.
   settlement kernel.
 - Future adopters, if any, can interact through wallet-native flows without
   using current LuKul systems.
-- Public naming diligence and prior-art review remain outstanding.
+- Production naming diligence and prior-art review remain outstanding.
 
 ## Credible options
 
@@ -125,26 +131,27 @@ posture.
 
 ## Decision
 
-Recommend option 3. BumpEnclave should be the provisional name of the
-delivery-claim orchestration and settlement-policy layer. Package Vault should
-be the independent Solana reference settlement kernel, not a claim that the
-project invented generic escrow.
+Recommend option 3. BumpBox is the accepted current name under ADR-0022. This
+ADR recommends that the BumpBox product layer use the delivery-claim
+orchestration and settlement-policy positioning and that Package Vault remain a
+provisional independent Solana reference settlement kernel, not a claim that
+the project invented generic escrow.
 
-The recommendation is not accepted. The public name remains provisional until
-the owner resolves OQ-NAME-001 and OQ-NAME-002 and completes basic naming
-diligence. Public differentiation language remains blocked until the prior-art
-sprint is reviewed.
+The positioning and reference-kernel recommendation is not accepted. Accepting
+BumpBox as the current name does not accept this ADR. Legal and market name
+clearance remains open under OQ-NAME-003, and public differentiation language
+remains blocked until the prior-art sprint is reviewed.
 
 ## Normative consequences
 
 If accepted:
 
-- BumpEnclave specifications MUST distinguish claim/policy responsibilities
+- BumpBox specifications MUST distinguish claim/policy responsibilities
   from settlement-backend responsibilities.
 - Package Vault MUST remain independently testable and MUST NOT absorb private
   adapter or product data.
-- Product text MUST NOT describe BumpEnclave as a new generic escrow primitive.
-- Product text MUST state that BumpEnclave is not a TEE, hardware-isolated
+- Product text MUST NOT describe BumpBox as a new generic escrow primitive.
+- Product text MUST NOT imply that BumpBox is a TEE, hardware-isolated
   execution environment, or confidential-execution system.
 - Privacy text MUST disclose public and potentially linkable chain metadata.
 - LuKul integration MUST remain future, sanitized, asynchronous, and read-only
@@ -164,7 +171,8 @@ If accepted:
 ## Negative consequences and accepted trade-offs
 
 - Two named architectural responsibilities require careful boundary governance.
-- The working name creates semantic risk around confidential computation.
+- The public name still requires legal and market diligence, and “Box” may be
+  misunderstood as a custody or storage assurance.
 - The project does not inherit adoption from current LuKul users.
 - Avoiding broad claims may make early positioning less dramatic but more
   supportable.
@@ -203,7 +211,7 @@ be replaced, or be used only for conformance without changing claim semantics.
 - Every product summary includes prototype, confidentiality, and public-metadata
   limitations.
 - A future context/container model assigns each responsibility to exactly one of
-  BumpEnclave, Package Vault, an adapter, a client, or an external actor.
+  BumpBox, Package Vault, an adapter, a client, or an external actor.
 - Package Vault conformance tests run without LuKul or private inputs.
 - Repository scans find no unsupported novelty language or copied comparable
   expression.
@@ -211,21 +219,23 @@ be replaced, or be used only for conformance without changing claim semantics.
 
 ## Residual risks
 
-- The working name may continue to be misunderstood despite disclaimers.
+- “Box” may be misunderstood as insured, private, or regulated custody despite
+  explicit limitations.
 - The Package Vault boundary may leak policy concerns without ADR-0006.
 - Prior-art review may require different positioning.
 - Wallet friction may constrain adoption beyond the MVP assumptions.
 
 ## Deferred decisions
 
-- [OQ-NAME-001](open-questions.md#oq-name-001-final-public-branding)
-- [OQ-NAME-002](open-questions.md#oq-name-002-meaning-of-enclave)
+- [ADR-0022](ADR-0022-public-branding.md), accepted current branding and
+  historical-name treatment.
+- [OQ-NAME-003](open-questions.md#oq-name-003-bumpbox-legal-and-market-name-clearance)
 - ADR-0006 protocol versus settlement-backend boundary
 - ADR-0015 adapter and idempotency contract
 
 ## Review triggers
 
-- Owner naming or positioning decision.
+- Owner positioning decision or a change to the accepted branding decision.
 - Completed prior-art sprint.
 - Selection of an external settlement backend.
 - Any proposal for confidential computation, attestation, current LuKul access,
@@ -235,6 +245,7 @@ be replaced, or be used only for conformance without changing claim semantics.
 ## References
 
 - [Repository baseline](../../README.md)
+- [ADR-0022: Current project and repository name](ADR-0022-public-branding.md)
 - [Clean-room provenance](../research/clean-room-provenance.md)
 - [Decision register](decision-register.md)
 - [Open questions](open-questions.md)

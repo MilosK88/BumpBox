@@ -2,10 +2,10 @@
 
 ## Purpose
 
-This document identifies which BumpEnclave scope choices remain distinguishable
+This document identifies which BumpBox scope choices remain distinguishable
 after the AIP-1B.1 prior-art and conformance review. It does not claim novelty,
-select a target market, accept Package Vault, finalize either working name, or
-authorize implementation.
+select a target market, accept Package Vault, complete legal or market name
+clearance, or authorize implementation.
 
 ## Evidence boundary
 
@@ -35,9 +35,9 @@ The reviewed systems establish public prior art for:
 
 These findings make a broad “new escrow protocol” position unsupported.
 
-## What BumpEnclave must not claim
+## What BumpBox must not claim
 
-BumpEnclave must not claim invention of escrow, PDA custody, milestone
+BumpBox must not claim invention of escrow, PDA custody, milestone
 settlement, partial release, optimistic settlement, challenge windows,
 resolver-backed disputes, permissionless finalization, commitments, generated
 clients, or adapters.
@@ -72,7 +72,7 @@ The candidate differentiation is a deliberate combination of restrictions:
    claim from a versioned, data-minimized event without making that event or the
    source platform authoritative for funds.
 5. **Source-system independence.** A service-record platform remains usable when
-   Solana, BumpEnclave, an adapter, an indexer, or a backend is unavailable.
+   Solana, BumpBox, an adapter, an indexer, or a backend is unavailable.
 6. **Explicit finalized reconciliation.** Off-chain status must distinguish
    submitted, landed, confirmed, finalized, indexed, and reconciled states; an
    indexer or webhook is never authoritative for principal.
@@ -136,7 +136,7 @@ Consequences for the candidate MVP remain:
 - any future bridge requires a separately authorized phase, sanitized
   asynchronous interface, separate security review, and read-only status
   consumption; and
-- LuKul must remain independently usable when BumpEnclave or Solana is
+- LuKul must remain independently usable when BumpBox or Solana is
   unavailable.
 
 ## Reference-kernel rationale
@@ -152,10 +152,10 @@ units, privacy-compatible state, and clear licensing/deployment governance.
 An independently authored kernel is therefore a credible **reference** option
 only if it remains:
 
-- limited to the owner-accepted BumpEnclave semantics;
+- limited to the owner-accepted BumpBox semantics;
 - localnet/devnet and valueless-token only;
 - independently specified before code;
-- derived solely from BumpEnclave requirements;
+- derived solely from BumpBox requirements;
 - small enough for complete state, authority, accounting, and threat review;
 - replaceable through a conceptual backend boundary; and
 - prohibited from becoming a generic marketplace or escrow platform.

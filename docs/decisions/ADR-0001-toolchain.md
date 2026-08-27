@@ -206,7 +206,7 @@ conclusions are deliberately narrower than the source.
   Anchor 1.1.x candidate/known-working combination.
 - **Uncertainty:** The matrix is maintained guidance, its live branch can move,
   and its LiteSVM entry notes the Agave 4.1 base. It does not replace a resolved
-  dependency graph or an executed BumpEnclave compatibility test.
+  dependency graph or an executed BumpBox compatibility test.
 
 | Source title | Official URL | Access date | Supported conclusion | Uncertainty or compatibility risk |
 | --- | --- | --- | --- | --- |
@@ -220,9 +220,9 @@ conclusions are deliberately narrower than the source.
 | Agave v3.1.10 release | https://github.com/anza-xyz/agave/releases/tag/v3.1.10 | 2026-08-27 | Anza published the exact v3.1.10 release. | Later Agave lines exist; this pin is a compatibility choice, not a claim that it is universally current. |
 | Node.js 24.20.0 LTS release | https://nodejs.org/en/blog/release/v24.20.0 | 2026-08-27 | Node 24.20.0 is an official LTS release dated 2026-08-26 and includes npm 11.19.0. | The release is recent and does not establish engine compatibility for all proposed packages. |
 | Anchor.toml configuration | https://www.anchor-lang.com/docs/references/anchor-toml | 2026-08-27 | Anchor supports `npm` as an explicit package-manager selection. | Anchor defaults may differ, and npm-workspace behavior still needs a project smoke test. |
-| Kit v7.1.1 release | https://github.com/anza-xyz/kit/releases/tag/v7.1.1 | 2026-08-27 | Anza published Kit 7.1.1; its notes include APIs deprecated for removal in v8. | The exact BumpEnclave API surface and Codama output have not been typechecked together. |
+| Kit v7.1.1 release | https://github.com/anza-xyz/kit/releases/tag/v7.1.1 | 2026-08-27 | Anza published Kit 7.1.1; its notes include APIs deprecated for removal in v8. | The exact BumpBox API surface and Codama output have not been typechecked together. |
 | Solana transaction-v1 examples | https://github.com/solana-foundation/transaction-v1-examples | 2026-08-27 | The official example documents additional Agave and Kit 8 requirements for complete transaction-v1 construction. | Transaction v1 is outside MVP; this is future migration evidence, not a dependency authorization. |
-| Codama 1.10.2 release | https://github.com/codama-idl/codama/releases/tag/codama%401.10.2 | 2026-08-27 | Codama 1.10.2 is an official patch release with its related 1.10.2 node packages. | No BumpEnclave IDL exists, so generation has not been exercised. |
+| Codama 1.10.2 release | https://github.com/codama-idl/codama/releases/tag/codama%401.10.2 | 2026-08-27 | Codama 1.10.2 is an official patch release with its related 1.10.2 node packages. | No BumpBox IDL exists, so generation has not been exercised. |
 | Codama JavaScript renderer v2.3.1 release | https://github.com/codama-idl/renderers-js/releases/tag/v2.3.1 | 2026-08-27 | Renderer 2.3.1 adds support for the Codama 1.10 node model. | Unsupported node kinds and exact Kit 7.1.1 output still require generation and typecheck evidence. |
 | LiteSVM v0.14.0 release | https://github.com/LiteSVM/litesvm/releases/tag/v0.14.0 | 2026-08-27 | LiteSVM 0.14.0 exists and reports a move to Agave 4.1. | The different Agave version line is a material compatibility risk requiring a smoke test, but it is not evidence that the candidate combination is incompatible. |
 | Surfpool v1.5.0 release | https://github.com/solana-foundation/surfpool/releases/tag/v1.5.0 | 2026-08-27 | The Solana Foundation published Surfpool 1.5.0. | Its release notes are sparse and do not alone prove Anchor 1.1.2 scenario compatibility. |
@@ -319,7 +319,7 @@ In a later explicitly authorized smoke-test sprint, acceptance requires all of:
    `rustc`, Cargo, Solana, Anchor, Node, and npm versions. Prove that Node and npm
    resolve to WSL-local paths.
 2. Initialize only a disposable minimal compatibility project or an explicitly
-   approved repository skeleton. It MUST contain no BumpEnclave business logic.
+   approved repository skeleton. It MUST contain no BumpBox business logic.
 3. Resolve exact Cargo and npm graphs without version ranges, cross-platform
    imports, or an unreviewed second package manager.
 4. Compile a minimal Anchor 1.1.2 program using Solana CLI 3.1.10, with

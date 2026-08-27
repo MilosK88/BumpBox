@@ -2,7 +2,7 @@
 
 ## Supported status
 
-BumpEnclave is a prototype and is not supported for production or mainnet use.
+BumpBox is a prototype and is not supported for production or mainnet use.
 No security audit has been completed. Do not use real funds, production wallets,
 real customer data, or production credentials with this repository.
 

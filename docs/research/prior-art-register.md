@@ -2,15 +2,16 @@
 
 ## Purpose and limits
 
-This register records public evidence relevant to BumpEnclave's settlement-
+This register records public evidence relevant to BumpBox's settlement-
 backend decision. It is research evidence, not a current architecture
 specification, an assurance report, a legal opinion, or implementation
 authorization. Similarity establishes prior art; it does not prove that two
 systems have identical semantics or that integration is safe.
 
-BumpEnclave and Package Vault are provisional names. This repository has no
-public software license. The external licenses recorded below govern the cited
-external projects only.
+BumpBox is the accepted current project name, subject to incomplete legal and
+market name clearance. Package Vault remains a provisional component codename.
+This repository has no public software license. The external licenses recorded
+below govern the cited external projects only.
 
 ## Research date
 
@@ -28,7 +29,7 @@ use immutable commits or tags where practical.
 - **Chain observation**: a read-only `getAccountInfo` result at `finalized`
   commitment from an official public Solana RPC endpoint.
 - **Inference**: a conclusion drawn from cited facts, with the reasoning stated.
-- **Recommendation**: a proposed BumpEnclave response requiring owner review.
+- **Recommendation**: a proposed BumpBox response requiring owner review.
 - **Unknown**: allowed evidence is insufficient; implementation source was not
   opened to force an answer.
 
@@ -77,13 +78,13 @@ needed to identify evidence or an interface.
   named; exact cancellation, surplus, and closure semantics are unknown.
 - **Privacy/public-state behavior:** The Solana design explicitly places KYC
   verification, compliance requirements, risk information, and travel-rule
-  records on chain. That is incompatible with BumpEnclave's data-minimizing
+  records on chain. That is incompatible with BumpBox's data-minimizing
   candidate boundary.
 - **SDK/IDL/interface status:** A REST API and generated program types are
   described. No immutable Solana release or independently verified deployed IDL
   was found.
 - **Upgrade status:** Unknown.
-- **Relevance to BumpEnclave:** Strong prior art for milestone escrow and
+- **Relevance to BumpBox:** Strong prior art for milestone escrow and
   embeddable API access; weak fit for equal recurring units, optimistic
   settlement, privacy minimization, and deployment assurance.
 - **Source conflicts:** Official current product documentation is Stellar-based,
@@ -125,21 +126,21 @@ needed to identify evidence or an interface.
   uses a two-approval threshold. Resolution includes an arbitrary taker amount.
 - **Timeout/liveness behavior:** Current disputes have no timeout. The
   architecture mentions a future worker-favoring fallback, which is not current
-  interface behavior and would not match BumpEnclave's candidate no-payout exit.
+  interface behavior and would not match BumpBox's candidate no-payout exit.
 - **Refund/cancellation behavior:** Poster cancellation while open and
   post-deadline cancellation after acceptance are documented. The latter
   refunds the poster.
 - **Privacy/public-state behavior:** `spec_hash`, `work_hash`, and a public
   `delivery_uri` are in the described job state. The mandatory evidence locator
-  conflicts with BumpEnclave's private-evidence boundary.
+  conflicts with BumpBox's private-evidence boundary.
 - **SDK/IDL/interface status:** A TypeScript SDK and current committed IDL are
   public.
 - **Upgrade status:** Program uses the upgradeable loader; public documentation
   does not establish the present devnet upgrade-authority identity.
-- **Relevance to BumpEnclave:** This is a close example of optimistic work
+- **Relevance to BumpBox:** This is a close example of optimistic work
   settlement, challenge boundaries, permissionless finalization, and bonded
   disputes. Its job, global arbitration, evidence URI, split, factoring, and
-  reputation semantics differ materially from the candidate BumpEnclave model.
+  reputation semantics differ materially from the candidate BumpBox model.
 - **Source conflicts:** License classification conflicts with the README.
 - **Evidence gaps:** Current upgrade authority, unsolicited-token treatment,
   account closure details, event/version guarantees, and a dispute-liveness exit.
@@ -173,7 +174,7 @@ needed to identify evidence or an interface.
 - **Dispute/resolver model:** An assignable resolver drawn from a managed roster;
   exact binary-versus-split limits require deeper interface review.
 - **Timeout/liveness behavior:** Permissionless exit mechanisms are claimed, but
-  their exact compatibility with BumpEnclave was not established in this sprint.
+  their exact compatibility with BumpBox was not established in this sprint.
 - **Refund/cancellation behavior:** Cancel, reject, expire, close, and reclaim
   concepts are described; exact controlled-liability equations are unknown.
 - **Privacy/public-state behavior:** Marketplace task identifiers, job-spec
@@ -184,7 +185,7 @@ needed to identify evidence or an interface.
   SDK packages are documented.
 - **Upgrade status:** Upgradeable; official documentation reports a Squads
   two-of-three authority and notes residual same-host key risk.
-- **Relevance to BumpEnclave:** Strong prior art for agent-marketplace work
+- **Relevance to BumpBox:** Strong prior art for agent-marketplace work
   settlement and adapter/client surfaces. The marketplace, fee, reputation,
   moderation, bonds, and broad task semantics are deliberate mismatches.
 - **Source conflicts:** The older AgenC overview says 99 instructions/revision 4;
@@ -225,7 +226,7 @@ needed to identify evidence or an interface.
   access-control implementation, persistence, or threat model.
 - **SDK/IDL/interface status:** Unknown.
 - **Upgrade status:** Unknown.
-- **Relevance to BumpEnclave:** Prior art for private milestone negotiation and
+- **Relevance to BumpBox:** Prior art for private milestone negotiation and
   settlement claims, but insufficient public interface and deployment evidence
   for backend consideration.
 - **Source conflicts:** None could be compared because only one mutable product
@@ -264,8 +265,8 @@ needed to identify evidence or an interface.
 - **SDK/IDL/interface status:** Codama IDL and clients are public.
 - **Upgrade status:** Current authority details were not established in this
   sprint. Configured hooks can become permanent if an escrow is made immutable.
-- **Relevance to BumpEnclave:** Useful custody and extension prior art, but not a
-  service-claim settlement backend. Implementing BumpEnclave semantics in a hook
+- **Relevance to BumpBox:** Useful custody and extension prior art, but not a
+  service-claim settlement backend. Implementing BumpBox semantics in a hook
   would relocate rather than remove the required fund-critical program logic.
 - **Source conflicts:** No material conflict found; audit scope and current head
   are explicitly separated.
@@ -310,7 +311,7 @@ needed to identify evidence or an interface.
   and Kit clients.
 - **Upgrade status:** A separate architecture document describes governed
   upgrades; release and migration records are public.
-- **Relevance to BumpEnclave:** Important prior art for recurring billing and
+- **Relevance to BumpBox:** Important prior art for recurring billing and
   wallet-delegation friction. It cannot judge or escrow service-delivery claims,
   guarantee collectability, or replace prepaid liability accounting.
 - **Source conflicts:** Release notes state the deployed binary/IDL reported a
@@ -364,7 +365,7 @@ needed to identify evidence or an interface.
   into each escrow/period. It may resolve an arbitrary split. It can rotate an
   escrow's operational authority subject to stated state restrictions.
 - **Timeout/liveness behavior:** Resolver inactivity pays the worker/provider in
-  full after the dispute deadline; this differs from BumpEnclave's candidate
+  full after the dispute deadline; this differs from BumpBox's candidate
   bounded no-payout exit.
 - **Refund/cancellation behavior:** The platform may cancel after funding and
   direct principal back to the employer; product/legal fee-refund language and
@@ -380,7 +381,7 @@ needed to identify evidence or an interface.
   are observable; official text claims multisig mainnet custody, but this sprint
   did not independently identify the authority account as a particular multisig
   configuration.
-- **Relevance to BumpEnclave:** Strongest Solana overlap found: job custody,
+- **Relevance to BumpBox:** Strongest Solana overlap found: job custody,
   milestones, hourly invoices, optimistic finalization, dispute resolution,
   and permissionless liveness. It nevertheless fails core equal-unit,
   client-only approval, resolver-boundary, binary resolution, no-admin-
@@ -410,14 +411,14 @@ needed to identify evidence or an interface.
 
 ## Unsupported conclusions
 
-The evidence does **not** support any statement that BumpEnclave invented
+The evidence does **not** support any statement that BumpBox invented
 escrow, PDA custody, milestone settlement, partial release, optimistic
 settlement, challenge windows, resolver disputes, permissionless finalization,
 commitments, generated clients, or adapters.
 
 It also does not support the conclusions that:
 
-- any comparable is safe for BumpEnclave funds merely because it is deployed;
+- any comparable is safe for BumpBox funds merely because it is deployed;
 - tests constitute an independent assessment;
 - a hash or opaque identifier prevents chain correlation;
 - a mainnet program has reproducible source merely because its byte hash is
@@ -439,5 +440,5 @@ Re-run the affected entry and conformance rows when:
   resolution, or dispute timeout;
 - a backend demonstrates every critical criterion through a published program
   interface;
-- BumpEnclave's candidate requirements change through owner disposition; or
+- BumpBox's candidate requirements change through owner disposition; or
 - work approaches devnet or any later production consideration.

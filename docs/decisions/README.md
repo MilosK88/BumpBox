@@ -89,3 +89,4 @@ and resolve authority before changing behavior.
 - [Open questions](open-questions.md)
 - [ADR-0000: Project identity and positioning](ADR-0000-project-identity-and-positioning.md)
 - [ADR-0001: Toolchain](ADR-0001-toolchain.md)
+- [ADR-0022: Adopt BumpBox as the current project and repository name](ADR-0022-public-branding.md)

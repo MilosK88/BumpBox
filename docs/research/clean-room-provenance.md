@@ -2,7 +2,7 @@
 
 ## Policy
 
-BumpEnclave requirements are independently derived from BumpEnclave's product
+BumpBox requirements are independently derived from BumpBox's product
 model, stated constraints, and owner decisions. This repository must preserve a
 clear chain from those requirements to original architecture, specifications,
 implementation, and tests.
@@ -47,14 +47,21 @@ Each prior-art or interoperability research artifact MUST record:
 | --- | --- |
 | Source | Title, public URL, publisher or maintainer, and access date |
 | Observation | A concise factual observation in original wording |
-| Adopted concept | The abstract concept adopted, attribution, and why it fits BumpEnclave |
+| Adopted concept | The abstract concept adopted, attribution, and why it fits BumpBox |
 | Rejected concept | What was rejected and the independent reason |
-| Independent decision | The BumpEnclave-specific conclusion and governing ADR or open question |
+| Independent decision | The BumpBox-specific conclusion and governing ADR or open question |
 | Provenance check | Confirmation that no protected expression or private material was copied |
 
 Research MUST separate observed facts from inference and recommendation. Novelty
 or differentiation language remains blocked until the relevant prior-art review
 and owner decision are complete.
+
+## Historical-name scope for earlier dated records
+
+The AIP-1B.1 and AIP-1B.2 records below preserve BumpEnclave only as the
+historical working name used when those records were written. BumpBox is the
+current project and repository name under accepted ADR-0022. The historical
+wording does not make BumpEnclave a current product reference.
 
 ## AIP-1B.1 research record — 2026-08-27
 
@@ -106,3 +113,71 @@ of the following occur:
 
 AIP-1B.1 satisfies none of the implementation-authorization conditions by
 itself.
+
+## AIP-1B.2 product-contract record — 2026-08-27
+
+- **Sprint:** AIP-1B.2 — Proposed Product Contract and Target-Cohort Baseline.
+- **Date:** 2026-08-27.
+- **Repository evidence used:** Repository and documentation governance;
+  ADR-0000, ADR-0001, and ADR-0021; the decision register and open questions;
+  the clean-room policy; and the committed prior-art, settlement-backend
+  conformance, and differentiation research.
+- **Owner directives used:** Independent utility without LuKul; the strict LuKul
+  boundary; provisional positioning; candidate scope differentiation; proposed
+  MVP constraints; and the bounded first implementation slice.
+- **Founder-supplied evidence used:** The estimate that fewer than 10% of current
+  LuKul users would accept wallet friction, perhaps approximately two users. It
+  remains classified as founder-supplied evidence rather than representative
+  market validation.
+- **External research boundary:** No new competitor, product, Solana, legal,
+  branding, or market research was performed. Prior-art conclusions link to the
+  committed research record rather than repeating external sources.
+- **Implementation-source boundary:** No competitor implementation source was
+  inspected.
+- **Repository access:** No external repository was cloned or downloaded.
+- **Copying boundary:** No external prose, code, diagram, schema, test, or
+  branding was copied. The product documents were independently written from
+  BumpEnclave classifications, owner directives, and committed repository
+  conclusions.
+- **Private-material boundary:** No LuKul material, private source-system data,
+  customer record, identity, service content, or credential was accessed.
+- **Discovery integrity:** No interview was conducted, simulated, inferred, or
+  fabricated. Proposed participant counts, questions, and adoption thresholds
+  are future discovery recommendations, not results.
+- **Decision status:** All product requirements, target-cohort recommendations,
+  and reference-kernel choices remain proposed or open. This record grants no
+  implementation authority.
+- **Unresolved product-evidence gaps:** Initial product-discovery cohort; problem
+  frequency; wallet comprehension and completion; resolver-trust acceptance;
+  challenge-window usability; comparative value against conventional payment
+  methods; repeat-use intent; willingness to pay; legal and security review; and
+  minimum evidence required for any future validation language.
+
+## AIP-1B.2R branding-alignment record - 2026-08-27
+
+- **Sprint:** AIP-1B.2R.
+- **Date:** 2026-08-27.
+- **Owner decision:** The project owner explicitly adopted BumpBox as the
+  current project and repository name for the prototype and architecture phase.
+- **Local folder:** The local folder was renamed to
+  `C:\dev\Projects\BumpBox`.
+- **GitHub repository:** The GitHub repository was renamed to
+  `MilosK88/BumpBox`.
+- **Origin URL:** The repository origin was updated to
+  `https://github.com/MilosK88/BumpBox.git`.
+- **History preservation:** No Git history was rewritten.
+- **Historical names:** BumpEnclave is retained only as the explicitly labelled
+  former repository working name. ServiceProof is retained only as the
+  explicitly labelled original architecture codename and historical source
+  context.
+- **Research boundary:** No competitor research was performed during this
+  sprint.
+- **Private-material boundary:** No LuKul material was accessed.
+- **Implementation boundary:** No source code was created and no implementation
+  was authorized.
+- **Decision boundary:** No protocol decision was accepted. ADR-0000, ADR-0001,
+  and ADR-0021 remain proposed; the product contract and target cohort remain
+  unaccepted.
+- **Naming limitation:** No legal, trademark, package-registry, domain,
+  social-handle, exclusivity, or market name-clearance claim was made.
+- **Component naming:** Package Vault remains a provisional component codename.

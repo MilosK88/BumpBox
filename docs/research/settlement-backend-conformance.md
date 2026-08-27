@@ -3,14 +3,14 @@
 ## Scope
 
 This research artifact asks whether a public settlement backend can enforce the
-candidate BumpEnclave fund semantics without a fork, hidden application policy,
+candidate BumpBox fund semantics without a fork, hidden application policy,
 or marketplace coupling. It does not accept those candidate semantics, select a
 backend, authorize implementation, or assess production safety.
 
 Source IDs below resolve through the [prior-art register](prior-art-register.md).
 All mutable evidence was accessed on 2026-08-27.
 
-## Candidate BumpEnclave conformance requirements
+## Candidate BumpBox conformance requirements
 
 The gate applies to one agreement containing fixed, equally priced service
 units; exact integer base-unit accounting; one unresolved claim; client-only
@@ -56,16 +56,16 @@ protocol ADRs.
 
 ## Full Worqen matrix
 
-| Criterion | Severity | BumpEnclave requirement | Comparable evidence | Status | Reason | Distortion needed | Risk | Source |
+| Criterion | Severity | BumpBox requirement | Comparable evidence | Status | Reason | Distortion needed | Risk | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | C-01 Fixed equal-unit enforcement | Critical | Enforce `claim_amount = unit_price × claimed_units` inside one agreement. | Worqen accepts arbitrary milestone amounts and arbitrary hourly invoice net amounts. Period caps limit totals but do not derive invoices from one fixed unit price. | FAIL | An amount cap is not equal-unit multiplication. | Maintain units and compute/validate every claim off chain, or fork the program. | Accounting; product | WOR-001, WOR-003 |
-| C-02 Exact controlled funding | Critical | Record deterministic principal and reject instruction-level accidental overfunding. | Fixed escrow deposits the recorded amount plus commission once. Hourly funding transfers the exact gap to the gross cap and applies caller `max_fund_amount`. | PASS | The published token-path interfaces bind accepted funding to recorded values. | None for this criterion; BumpEnclave would still remove the fee leg. | Security; accounting | WOR-001 |
+| C-02 Exact controlled funding | Critical | Record deterministic principal and reject instruction-level accidental overfunding. | Fixed escrow deposits the recorded amount plus commission once. Hourly funding transfers the exact gap to the gross cap and applies caller `max_fund_amount`. | PASS | The published token-path interfaces bind accepted funding to recorded values. | None for this criterion; BumpBox would still remove the fee leg. | Security; accounting | WOR-001 |
 | C-03 One unresolved claim | Critical | Enforce at most one unresolved service claim per agreement. | Milestones are separate escrow accounts. An hourly period supports many concurrently live invoice PDAs. | FAIL | No agreement-wide single-unresolved-claim guard exists. | Serialize invoices in an off-chain coordinator or fork state/guards. | Double settlement; denial of service | WOR-001, WOR-003 |
 | C-04 Bilateral authority | Critical | Only the client may approve a bilateral claim. | Fixed release permits platform authority; hourly early approval permits employer or platform. | FAIL | A platform key can act before the client's exclusive approval boundary. | Trust the operator not to call a valid instruction, or fork authorization. | Unauthorized payout | WOR-001 |
 | C-05 Optimistic challenge semantics | Critical | Client challenge before a deadline and permissionless finalization at the complementary boundary. | Hourly invoice dispute requires `now < release_at`; finalization requires `now >= release_at` and is permissionless. | PASS | The published interface provides complementary enforced boundaries for the hourly engine. | None for this criterion. | Timing; liveness | WOR-001 |
 | C-06 Dedicated resolver boundary | Critical | Resolver is explicitly agreed for an agreement and is not a global marketplace operations key. | A canonical `Config.platform_authority` is globally selected and pinned into each escrow/period; callers do not choose it. | FAIL | The stored per-account key is a snapshot of a global marketplace authority, not an agreement-selected resolver. | Accept Worqen operations as resolver or fork configuration/creation. | Authority concentration | WOR-001, WOR-008 |
 | C-07 Resolver amount immutability | Critical | Resolver only accepts or rejects the exact submitted claim amount. | Dispute instructions accept an `employee_share` and can divide principal. | FAIL | Resolver discretion changes the amount rather than selecting a binary outcome. | Encode binary behavior as an unenforced operator promise or fork. | Principal allocation | WOR-001, WOR-008 |
-| C-08 Resolver-liveness compatibility | Critical | A bounded resolver failure follows the candidate no-payout/client-safe exit. | After the dispute deadline, any caller releases the full remaining worker amount. | FAIL | Inactivity favors the provider rather than producing no payout. | Change the BumpEnclave policy or fork the timeout transition. | Liveness; wrongful payout | WOR-001 |
+| C-08 Resolver-liveness compatibility | Critical | A bounded resolver failure follows the candidate no-payout/client-safe exit. | After the dispute deadline, any caller releases the full remaining worker amount. | FAIL | Inactivity favors the provider rather than producing no payout. | Change the BumpBox policy or fork the timeout transition. | Liveness; wrongful payout | WOR-001 |
 | C-09 No administrator principal discretion | Critical | No administrator/operator may release, cancel, split, withdraw, or redirect funded principal outside the selected policy. | Platform authority can release, approve hourly invoices, cancel funded escrows, and choose dispute shares. It cannot name itself as principal recipient, but it chooses between predetermined parties. | FAIL | Predetermined destinations do not remove settlement discretion. | Trust the platform's operational procedure or fork the authority surface. | Privilege abuse | WOR-001, WOR-007, WOR-008 |
 | C-10 Controlled-liability accounting | Critical | Payout/refund derives from recorded program liability, not raw vault balance. | Token flows record escrow amounts, remaining value, funded gross, and outstanding invoice liabilities. | PASS | For the standard SPL paths in scope, primary obligations are represented by state rather than inferred solely from the token-account balance. | None for liability calculation; surplus disposition still fails C-11. | Accounting | WOR-001, WOR-003 |
 | C-11 Surplus isolation | Critical | Unsolicited same-mint tokens affect neither provider earnings nor controlled client refund liability. | Closing/settlement documentation sweeps vault residue to the employer; no separate surplus ledger or neutral recovery rule is published. | FAIL | Unknown deposits become an employer/client windfall rather than separate surplus. | Add a wrapper convention that cannot stop the program sweep, or fork accounting. | Misallocated tokens | WOR-001 |
@@ -73,13 +73,13 @@ protocol ADRs.
 | C-13 Zero-fee prototype | Critical | A zero protocol fee is valid with no unavoidable fee transfer. | Published creation/opening guards require basis points no greater than 1000 and state no positive minimum. | PASS | Zero lies within the documented enforced range, although Worqen product policy charges fees. | Configure zero and avoid product defaults; verify against a current IDL before use. | Operational; version risk | WOR-001, WOR-007 |
 | C-14 Standard SPL Token compatibility | Critical | Support the original SPL Token Program and a valueless test mint without requiring Token-2022, SOL, or stablecoins. | Token variants use allowlisted SPL mints; native SOL is optional. | PASS | The program supports standard SPL token accounts. A configuration authority would still need to allowlist the test mint. | Obtain operator allowlisting and use token paths only. | Integration; governance | WOR-001, WOR-003 |
 | C-15 Generic integration boundary | Critical | Integrate without importing marketplace, employment, reputation, or source-platform semantics. | Accounts and flows use employer/employee/platform roles, hire-derived hashes, milestone groups, invoice references, global allowlists, and a platform treasury/authority. | FAIL | A generic adapter would have to impersonate Worqen marketplace facts and authority. | Adopt the marketplace model, or fork/remove those fields and roles. | Product coupling; privacy | WOR-001 |
-| C-16 License and integration rights | Critical | Public license permits independent client integration. | Repository license is Apache-2.0 at immutable commit `187909df8ba31d4cb9760c61bd73c86e4b044b3b`. | PASS | The license grants public software rights subject to its terms; BumpEnclave's own license remains unresolved. | Comply with attribution/notice obligations if integrating. | Legal | WOR-002 |
+| C-16 License and integration rights | Critical | Public license permits independent client integration. | Repository license is Apache-2.0 at immutable commit `187909df8ba31d4cb9760c61bd73c86e4b044b3b`. | PASS | The license grants public software rights subject to its terms; BumpBox's own license remains unresolved. | Comply with attribution/notice obligations if integrating. | Legal | WOR-002 |
 | C-17 Deployment and upgrade evidence | Critical | Program ID, network, version, authority, and current deployment/source status are sufficiently established. | Mainnet/devnet accounts and mainnet byte hash are verified; official sources disagree in presentation, no v1.5 release/IDL is pinned, and README states SBPFv3 source verification remains open. | UNKNOWN | Deployment existence is established, but current source/interface reproducibility and authority custody are not. | Integrate against an unverified interface/version mapping. | Supply chain; upgrade; operations | WOR-001, WOR-003, WOR-004, WOR-005, WOR-006, WOR-009 |
 | C-18 Source-platform independence | Critical | The authoritative service-record system remains usable when the settlement backend is unavailable. | Worqen documents direct program paths, but its marketplace backend is the canonical operational authority and dispute evidence is reviewed on the Service. No external-platform availability contract is published. | UNKNOWN | The source system's independent availability is an off-chain property not established for third-party adopters. | Build and prove an independent source system plus degraded-mode contract. | Availability; authority | WOR-001, WOR-007, WOR-008 |
 
 ### Worqen important criteria
 
-| Criterion | Severity | BumpEnclave requirement | Comparable evidence | Status | Reason | Distortion needed | Risk | Source |
+| Criterion | Severity | BumpBox requirement | Comparable evidence | Status | Reason | Distortion needed | Risk | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | I-01 Generated client | Important | Current generated client usable without application serialization ownership. | Repository mentions a Codama client, but no current public generated artifact is pinned. | UNKNOWN | First-party copies are referenced, not released as the current public contract. | Generate independently from a verified current IDL. | Compatibility | WOR-003 |
 | I-02 IDL availability | Important | Immutable current IDL. | v1.0 release IDL is stale; v1.5 on-chain publication was described as incomplete. | FAIL | No immutable current interface artifact was found. | Derive from documentation or fetch an uncertain account. | Interface drift | WOR-003, WOR-005 |
@@ -100,7 +100,7 @@ protocol ADRs.
 
 ## Secondary Covenant matrix
 
-| Criterion | Severity | BumpEnclave requirement | Comparable evidence | Status | Reason | Distortion needed | Risk | Source |
+| Criterion | Severity | BumpBox requirement | Comparable evidence | Status | Reason | Distortion needed | Risk | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | C-01 Fixed equal-unit enforcement | Critical | Derive claim value from one unit price and integer unit count. | A job stores one arbitrary `amount`; no unit fields or multiplication rule exist. | FAIL | One arbitrary job amount is not a recurring equal-unit agreement. | Split the agreement into off-chain jobs or fork the program. | Accounting; product | COV-002, COV-003, COV-004 |
 | C-02 Exact controlled funding | Critical | Lock exactly recorded controlled principal. | `create_job` records and transfers the job `amount` into a per-job PDA. | PASS | Published state and transition tables bind funding to the recorded amount. | None for this criterion. | Accounting | COV-002, COV-003 |
@@ -116,14 +116,14 @@ protocol ADRs.
 | C-12 Privacy-compatible public state | Critical | No readable evidence locator or source identifiers. | Job state includes a fixed-size `delivery_uri` plus work/spec hashes and timestamps. | FAIL | A public evidence locator is mandatory in the published layout. | Publish an opaque URL anyway or fork the account schema. | Privacy; retention | COV-002, COV-003 |
 | C-13 Zero-fee prototype | Critical | No unavoidable protocol-fee leg. | Current published program state and IDL contain no protocol-fee field or fee instruction. | PASS | Official repository interface supports principal settlement without a protocol fee. | Avoid optional off-chain/product charges. | Product | COV-002, COV-004 |
 | C-14 Standard SPL Token compatibility | Critical | Standard SPL test mint without Token-2022 or real stablecoin requirement. | Program uses SPL token accounts and a devnet USDC-like test mint; token mint is stored/validated. | PASS | Original SPL token mechanics are documented and mainnet is not required. | Configure an approved valueless mint and verify mint gates. | Token compatibility | COV-001, COV-004, COV-005 |
-| C-15 Generic integration boundary | Critical | No job-marketplace, agent, reputation, evidence, or factoring semantics. | Job, taker, delivery URI, agent reputation, dispute bond, and claim factoring are first-class accounts/flows. | FAIL | BumpEnclave would inherit an agent-job and receivables market. | Ignore persistent public fields or fork. | Product coupling; privacy | COV-002, COV-003, COV-004 |
+| C-15 Generic integration boundary | Critical | No job-marketplace, agent, reputation, evidence, or factoring semantics. | Job, taker, delivery URI, agent reputation, dispute bond, and claim factoring are first-class accounts/flows. | FAIL | BumpBox would inherit an agent-job and receivables market. | Ignore persistent public fields or fork. | Product coupling; privacy | COV-002, COV-003, COV-004 |
 | C-16 License and integration rights | Critical | Unambiguous public integration license. | README says Apache-2.0; root `LICENSE` is classified as LGPL-2.1. | UNKNOWN | Official licensing statements conflict. | Obtain maintainer clarification/legal review. | Legal | COV-001, COV-006 |
 | C-17 Deployment and upgrade evidence | Critical | Current network, interface, version, authority, and source mapping. | Devnet account and committed IDL are established; present upgrade-authority identity is not. Mainnet is explicitly blocked. | UNKNOWN | Adequate devnet existence is shown, but governance status is incomplete. | Accept an unidentified upgrade controller. | Upgrade; operations | COV-004, COV-005, COV-008 |
 | C-18 Source-platform independence | Critical | Source platform remains usable through backend outage. | Chain is documented as source of settlement truth and SDK use is possible, but the external-platform degraded-mode contract is not specified. | UNKNOWN | Independence is plausible, not program-interface evidence. | Design and test a separate source system contract. | Availability | COV-001, COV-002 |
 
 ### Covenant important criteria
 
-| Criterion | Severity | BumpEnclave requirement | Comparable evidence | Status | Reason | Distortion needed | Risk | Source |
+| Criterion | Severity | BumpBox requirement | Comparable evidence | Status | Reason | Distortion needed | Risk | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | I-01 Generated client | Important | Public typed client. | Published TypeScript SDK bundles the IDL. | PASS | Current interface and SDK are available. | Wrap Covenant job semantics. | Compatibility | COV-001, COV-004 |
 | I-02 IDL availability | Important | Immutable current IDL. | Version `0.2.0` IDL is committed at the pinned head. | PASS | Interface artifact is immutable by commit. | None. | Compatibility | COV-004 |
@@ -136,7 +136,7 @@ protocol ADRs.
 | I-09 RPC neutrality | Important | No provider requirement. | Architecture depends operationally on Helius enhanced RPC/webhooks, although direct standard RPC is possible. | UNKNOWN | Program is neutral; reference operations are not. | Replace webhook/priority-fee dependencies. | Operations | COV-002 |
 | I-10 Refund/closure behavior | Important | Terminal refunds and closure. | Open/expired accepted cancellation and rent return are documented. | PASS | Core job cancellation is explicit. | Add agreement-level unused-liability logic. | Accounting | COV-003 |
 | I-11 Rent recipient | Important | Deterministic recipient. | Cancel documentation returns escrow-account rent to poster; other terminal paths need deeper confirmation. | UNKNOWN | Not all paths are documented at the same detail. | Test every terminal path. | Operations | COV-003 |
-| I-12 Wallet UX | Important | Clear signer model. | Browser wallets and server-owned bot wallets are documented. | PASS | Signer modes exist, with different custody risks. | Exclude server custody for BumpEnclave users. | Security; usability | COV-002 |
+| I-12 Wallet UX | Important | Clear signer model. | Browser wallets and server-owned bot wallets are documented. | PASS | Signer modes exist, with different custody risks. | Exclude server custody for BumpBox users. | Security; usability | COV-002 |
 | I-13 Fee sponsorship | Important | Neutral optional sponsor. | Permissionless crank pays its own SOL fee; no general user-fee sponsor contract is documented. | UNKNOWN | Crank sponsorship does not cover all user actions. | Add separate sponsor policy. | Abuse; operations | COV-002 |
 | I-14 Stablecoin assumptions | Important | Valueless prototype mint. | Devnet test USDC is the default. | PASS | Prototype use does not require real stablecoin value. | Verify exact mint configuration. | Token | COV-001, COV-005 |
 | I-15 External assessment | Important | Independent report and scope. | Mainnet runbook requires one; none was found. | FAIL | Internal documents are not independent assurance. | Remain prototype-only. | Security | COV-005 |
@@ -225,7 +225,7 @@ An `UNKNOWN` blocks implementation against that backend; it is not a weak pass.
 
 ### Worqen
 
-Using Worqen would require BumpEnclave to represent equal service units as
+Using Worqen would require BumpBox to represent equal service units as
 arbitrary marketplace milestones or invoices; accept a global Worqen operations
 key; allow that key to approve, cancel, and split principal; publish hashes
 derived from marketplace identifiers; accept provider-favoring dispute timeout;
@@ -246,11 +246,11 @@ enforce one unresolved claim within the fund-controlling program.
 Using Foundation Escrow with a custom hook would require the hook to implement
 the full claim state machine and authority model. Using Subscriptions would
 replace prepaid controlled liability with revocable pull authority. Neither
-choice removes the need for a BumpEnclave-specific fund-critical program.
+choice removes the need for a BumpBox-specific fund-critical program.
 
 ## Integration risks
 
-- External upgrade authorities can change semantics after BumpEnclave review.
+- External upgrade authorities can change semantics after BumpBox review.
 - Mutable or conflicting interface evidence can cause builders to sign the
   wrong accounts or rely on a superseded state machine.
 - Marketplace identifiers and evidence locators expand public linkage.
@@ -265,7 +265,7 @@ choice removes the need for a BumpEnclave-specific fund-critical program.
 An independent kernel adds its own severe risks: authorization mistakes,
 deadline errors, double release, trapped principal, token-account substitution,
 surplus misallocation, upgrade compromise, and incomplete tests. The conformance
-failures justify evaluating a kernel; they do not prove that BumpEnclave can
+failures justify evaluating a kernel; they do not prove that BumpBox can
 implement one safely.
 
 ## Recommendation
@@ -282,7 +282,7 @@ prototype remains the lower-risk alternative if the owner does not accept the
 maintenance and security burden of a kernel.
 
 Off-chain convention is insufficient wherever a public instruction can move
-principal contrary to BumpEnclave's candidate policy. Educational value is not
+principal contrary to BumpBox's candidate policy. Educational value is not
 part of the pass rule.
 
 ## Reassessment triggers
@@ -298,7 +298,7 @@ consideration, and when:
 - Covenant resolves its license and liveness gaps;
 - a Foundation program adds service-claim semantics rather than requiring a
   custom policy hook;
-- the owner removes or changes a critical BumpEnclave requirement; or
+- the owner removes or changes a critical BumpBox requirement; or
 - black-box conformance evidence contradicts any row.
 
 If a maintained backend later passes every critical row, has sufficiently

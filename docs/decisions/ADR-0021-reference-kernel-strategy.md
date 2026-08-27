@@ -34,9 +34,10 @@ implementation work.
 
 ## Context
 
-BumpEnclave is provisionally a privacy-minimizing service-delivery claim and
-settlement-policy layer for recurring prepaid services. Package Vault is a
-provisional internal name for a possible reference kernel. Generic escrow,
+BumpBox is the accepted current project name and is provisionally positioned as
+a privacy-minimizing service-delivery claim and settlement-policy layer for
+recurring prepaid services. Package Vault is a provisional internal name for a
+possible reference kernel. Generic escrow,
 milestone release, optimistic settlement, challenge windows, resolvers,
 permissionless finalization, commitments, generated clients, and adapters all
 have prior art.
@@ -50,18 +51,18 @@ service-claim settlement.
 Implementation similarity does not prevent independently implementing abstract
 requirements that the owner selects. It does prohibit copying protected
 expression and does not support a novelty claim. Requirements, architecture,
-tests, and later code must originate from BumpEnclave specifications.
+tests, and later code must originate from BumpBox specifications.
 
 ## Decision question
 
-Should BumpEnclave integrate an existing backend, implement one narrow
+Should BumpBox integrate an existing backend, implement one narrow
 independent reference kernel, ship multiple backends, demonstrate only
 off-chain claim orchestration, or pivot away from the kernel/project?
 
 ## Scope
 
 This ADR governs the strategy for proving candidate settlement semantics and
-the intended relationship between BumpEnclave and a reference backend.
+the intended relationship between BumpBox and a reference backend.
 
 It covers:
 
@@ -77,7 +78,7 @@ It covers:
 This ADR does not decide:
 
 - the product target cohort, MVP product contract, or public positioning;
-- final BumpEnclave or Package Vault branding;
+- legal and market name clearance for BumpBox or final Package Vault branding;
 - public license;
 - exact role combinations, state transitions, deadline inequalities, resolver
   powers, timeout outcome, pause behavior, or terminal paths;
@@ -130,13 +131,13 @@ This ADR does not decide:
 
 ### Option 1 — Integrate an existing backend
 
-BumpEnclave implements only off-chain claim policy and adapters, relying on a
+BumpBox implements only off-chain claim policy and adapters, relying on a
 maintained public settlement program for custody and release.
 
 ### Option 2 — Implement a narrow independent reference kernel
 
 A clean-room Package Vault kernel implements only the owner-accepted
-BumpEnclave settlement semantics for educational localnet/devnet validation.
+BumpBox settlement semantics for educational localnet/devnet validation.
 
 ### Option 3 — Implement a multi-backend architecture immediately
 
@@ -150,7 +151,7 @@ and reconciliation without moving tokens through a new settlement program.
 
 ### Option 5 — Pivot or abandon the project
 
-No independent kernel proceeds. BumpEnclave may narrow to research, integrate a
+No independent kernel proceeds. BumpBox may narrow to research, integrate a
 future backend, or stop if the product/safety thesis is unsupported.
 
 ## Evaluation criteria
@@ -206,9 +207,9 @@ option, and pivot/abandonment thresholds.
 
 Only if the owner later changes this ADR to `decision_status: accepted`:
 
-- The reference kernel MUST implement only separately accepted BumpEnclave
+- The reference kernel MUST implement only separately accepted BumpBox
   settlement semantics.
-- Requirements and tests MUST be derived from BumpEnclave normative
+- Requirements and tests MUST be derived from BumpBox normative
   specifications, not comparable implementations.
 - The kernel MUST NOT contain marketplace, employment, reputation, LuKul,
   coaching, service-content, evidence, or private-source vocabulary.
@@ -216,7 +217,7 @@ Only if the owner later changes this ADR to `decision_status: accepted`:
   positive, authorization-negative, boundary, replay, and property tests.
 - The kernel MUST remain localnet/devnet and valueless-token only unless later
   gates explicitly change that boundary.
-- BumpEnclave MUST NOT describe the kernel as novel generic escrow.
+- BumpBox MUST NOT describe the kernel as novel generic escrow.
 - A second backend MUST NOT be implemented until it passes the same conformance
   gate and a later ADR defines the concrete boundary.
 - No source-platform adapter MAY become authoritative for principal or chain
@@ -263,7 +264,7 @@ service content and source identifiers out of its vocabulary reduces direct
 disclosure but not correlation.
 
 If an external backend later replaces the kernel, that backend's authority and
-upgrade boundary becomes part of BumpEnclave's threat model.
+upgrade boundary becomes part of BumpBox's threat model.
 
 ## Operational impact
 
@@ -310,7 +311,7 @@ a backend conformance oracle. Package Vault may then be:
 - abandoned before devnet if safety or product evidence fails.
 
 No migration should copy competitor implementation. A replacement adapter must
-be independently written against the accepted BumpEnclave contract and the
+be independently written against the accepted BumpBox contract and the
 backend's public interface.
 
 ## Verification and fitness functions
@@ -333,7 +334,7 @@ Before any future implementation authorization:
    safe-exit invariants have planned tests.
 4. ADR-0001's compatibility spike succeeds or is revised through governance.
 5. A clean-room reviewer confirms that the implementation prompt derives only
-   from BumpEnclave specifications and that competitor source was not used.
+   from BumpBox specifications and that competitor source was not used.
 6. Repository scans find no comparable branding, source-specific fields,
    copied prose/schema/test expression, or unsupported novelty language.
 
@@ -356,7 +357,7 @@ Before devnet:
   generic vocabulary.
 - **Operations owner:** upgrade/RPC/indexer authority may make the reference
   system less independent than intended.
-- **Legal owner:** BumpEnclave's license and any external integration obligations
+- **Legal owner:** BumpBox's license and any external integration obligations
   remain unresolved.
 
 ## Deferred decisions
@@ -364,7 +365,7 @@ Before devnet:
 - [OQ-BACKEND-001](open-questions.md#oq-backend-001-existing-backend-conformance)
 - [OQ-WORQEN-001](open-questions.md#oq-worqen-001-official-evidence-conflicts)
 - [OQ-LICENSE-001](open-questions.md#oq-license-001-public-license)
-- [OQ-NAME-001](open-questions.md#oq-name-001-final-public-branding)
+- [OQ-NAME-003](open-questions.md#oq-name-003-bumpbox-legal-and-market-name-clearance)
 - [OQ-TOOLCHAIN-001](open-questions.md#oq-toolchain-001-exact-toolchain-acceptance)
 - ADR-0002 through ADR-0020 as applicable in the
   [decision register](decision-register.md)
@@ -394,6 +395,7 @@ and whenever a comparable backend materially changes.
 - [Differentiation analysis](../research/differentiation-analysis.md), research
   evidence, 2026-08-27.
 - [ADR-0000](ADR-0000-project-identity-and-positioning.md), proposed positioning.
+- [ADR-0022](ADR-0022-public-branding.md), accepted current branding.
 - [ADR governance](README.md).
 - [Clean-room provenance](../research/clean-room-provenance.md).
 - [Worqen README at `8049d89e07d2a6c4c23fa7917d8637ddb8d08c9e`](https://github.com/Worqen-Labs/Worqen-Solana/blob/8049d89e07d2a6c4c23fa7917d8637ddb8d08c9e/README.md), Worqen Labs, accessed 2026-08-27; supports the closest interface comparison, with conflicts recorded in the research register.
