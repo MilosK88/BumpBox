@@ -123,3 +123,17 @@ separate dimensions defined by the [decision governance model](../decisions/READ
 - Review triggers MUST include changed assumptions, dependency incompatibility,
   new trust boundaries, security findings, legal review, and movement toward
   devnet, mainnet, real value, or production.
+
+## AIP-2 artifact inventory
+
+| Artifact | Current status | Proposed authority and limitation |
+| --- | --- | --- |
+| [System context](system-context.md) | Proposed; owner acceptance pending AIP-2C | Proposed authority for the logical system boundary, C4 context, high-level responsibility allocation, context relationships, failure independence, and candidate-container disposition. It does not authorize implementation. |
+| [Stakeholders and concerns](stakeholders-and-concerns.md) | Proposed; owner acceptance pending AIP-2C | Proposed authority for stakeholder identities, objectives, assets, concerns, trust assumptions, and required architecture views. It does not define instruction authorization or authorize implementation. |
+
+Later AIP-2 artifacts MUST link to these proposed authorities rather than
+restating their complete content as independent sources. Detailed trust,
+authority, source-of-truth, data-field, quality-scenario, state, custody, and
+technology decisions remain assigned to later bounded work. No architecture
+document becomes accepted, and no accepted architecture status changes, during
+AIP-2B.1.

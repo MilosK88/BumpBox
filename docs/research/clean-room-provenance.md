@@ -293,3 +293,51 @@ itself.
 - **History preservation:** No Git history was rewritten.
 - **Phase boundary:** AIP-1 closeout was prepared, AIP-2 documentation remains
   authorized, and program implementation remains blocked.
+
+## AIP-2B.1 system-context and stakeholder record — 2026-08-28
+
+- **Sprint:** AIP-2B.1.
+- **Date:** 2026-08-28.
+- **Integrated baseline:** Work began from integrated `main` commit
+  `8cb9c9543e36de4531c25d58f8bd4ca02d7ba92f` after the complete repository
+  preflight passed.
+- **Architecture artifacts:** Proposed system-context and stakeholder-and-
+  concern specifications were independently created from accepted repository
+  inputs. Neither artifact is owner-accepted and neither authorizes
+  implementation.
+- **Repository evidence used:** The accepted product contract, MVP/non-goals,
+  terminology, owner decision record, accepted ADR-0000, accepted ADR-0021,
+  accepted ADR-0022, passed AIP-2 entry gate, architecture standard, and the
+  complete integrated repository were read before writing. Dated prior-art,
+  differentiation, and backend-conformance documents were used only as
+  informative evidence, not as current decision-status authority.
+- **External-source boundary:** No new external source was accessed because no
+  additional platform fact was required for this context-level sprint.
+- **Research boundary:** No competitor research was performed, no competitor
+  implementation was inspected, and no external repository was cloned or
+  downloaded.
+- **Independent-authorship boundary:** No external prose, diagram, schema,
+  source code, or test was copied. The Mermaid context view and architecture
+  tables were independently authored from BumpBox requirements.
+- **Private-material boundary:** No LuKul access occurred and no private LuKul,
+  customer, source-system, service, identity, credential, or secret material
+  entered the work.
+- **Traceability correction:** PRD-027 received the authorized non-substantive
+  correction removing resolved OQ-LICENSE-001 as a blocker. ADR-0023 and the
+  Apache-2.0 realization are recorded accurately; no product requirement
+  semantics changed and no other PRD changed.
+- **Decision boundary:** No ADR was created or accepted. ADR-0006 and ADR-0007
+  remain uncreated, and both new architecture specifications remain proposed
+  pending AIP-2C owner review.
+- **Design boundary:** No exact state, deadline, resolver timeout, account, PDA,
+  token, custody, commitment, instruction, or implementation specification was
+  created.
+- **Implementation boundary:** No source code, manifest, lockfile, test,
+  workflow, deployment artifact, build, or implementation authorization was
+  created.
+- **Tool and network boundary:** No tool was installed and no Solana command,
+  wallet, keypair, mint, deployment, or transaction was run or created.
+- **Git boundary:** The one authorized local documentation branch was created.
+  No commit or push occurred.
+- **Phase boundary:** AIP-2B.2 did not begin and program implementation remains
+  unauthorized.

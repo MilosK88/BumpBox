@@ -4,7 +4,7 @@ Owner acceptance: Granted on 2026-08-27
 Delivery horizon: MVP
 Assurance: Prototype only; security unreviewed; legally unreviewed; production blocked
 Implementation authority: None
-Last updated: 2026-08-27
+Last updated: 2026-08-28
 
 # BumpBox Product Contract
 
@@ -215,7 +215,7 @@ implementation, or verification.
 | PRD-024 | The prototype MUST NOT use real funds, real stablecoins, production wallets, or customer assets. | OWNER_DIRECTIVE | MVP | Environment configuration scan and demo-data review. | ADR-0003; ADR-0020 |
 | PRD-025 | The prototype MUST NOT connect to or deploy on mainnet. | OWNER_DIRECTIVE | MVP | Fail-closed environment guard and CI fitness check. | ADR-0020 |
 | PRD-026 | Product communication MUST state that the prototype is security unreviewed, legally unreviewed, and production blocked. | REPOSITORY_BASELINE | MVP | Documentation and UI copy review. | Security review; legal review; ADR-0020 |
-| PRD-027 | Product communication MUST NOT describe BumpBox as legally regulated escrow or make an unqualified legal-escrow claim. | REPOSITORY_BASELINE | MVP | Terminology and public-copy scan. | Legal review; OQ-LICENSE-001 |
+| PRD-027 | Product communication MUST NOT describe BumpBox as legally regulated escrow or make an unqualified legal-escrow claim. | REPOSITORY_BASELINE | MVP | Terminology and public-copy scan. | Legal review; ADR-0023 is accepted and implemented. Dependency-license and generated-artifact license verification remain later operational obligations, not AIP-2 blockers. |
 | PRD-028 | Product communication MUST NOT claim anonymity, confidential execution, amount privacy, unlinkability, or protection through a TEE. | REPOSITORY_BASELINE | MVP | Privacy-copy review against public metadata disclosures. | ADR-0000; privacy architecture |
 | PRD-029 | Product communication MUST NOT promise a walletless or frictionless wallet experience. | REPOSITORY_BASELINE | MVP | UX-copy review and user comprehension study. | OQ-PRODUCT-001; ADR-0018; ADR-0019 |
 | PRD-030 | Every signing surface MUST explain the human-readable intent of the requested action. | ARCHITECTURAL_RECOMMENDATION | MVP | Signing comprehension scenario and accessibility review. | ADR-0018 |
@@ -235,6 +235,12 @@ implementation, or verification.
 | PRD-044 | Human-readable service terms MUST NOT be required or stored on chain. | OWNER_DIRECTIVE | MVP | Account/event field review and prohibited-payload tests. | ADR-0013; privacy architecture |
 | PRD-045 | Private evidence MUST remain off chain and MUST NOT be required for an on-chain transition. | OWNER_DIRECTIVE | MVP | Interface review and negative payload tests. | ADR-0005; ADR-0013; privacy architecture |
 | PRD-046 | The source platform MUST NOT become authoritative for funds, and the settlement backend MUST NOT become authoritative for service content. | ARCHITECTURAL_RECOMMENDATION | MVP | Trust and source-of-truth matrices with conflict scenarios. | ADR-0006; ADR-0015; ADR-0016 |
+
+### Traceability corrections
+
+- **2026-08-28 — Non-substantive traceability correction:**
+  OQ-LICENSE-001 was removed from PRD-027 because ADR-0023 and the Apache-2.0
+  license realization are complete. No product requirement semantics changed.
 
 ## Product-level invariants
 
