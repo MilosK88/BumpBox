@@ -201,3 +201,14 @@ AIP-1B.3D work order. AIP-2 content has not begun.
 - [ADR-0021: Reference-kernel strategy](../decisions/ADR-0021-reference-kernel-strategy.md)
 - [ADR-0022: Public branding](../decisions/ADR-0022-public-branding.md)
 - [Open owner questions](../decisions/open-questions.md)
+
+## AIP-2 progress clarification — 2026-08-28
+
+- **Date:** 2026-08-28.
+- **Current progress:** AIP-2 proposed documentation is now in progress.
+  AIP-2B.1 is committed on its documentation branch. AIP-2B.2 proposed
+  responsibility and data-boundary documents are being drafted. No AIP-2
+  document is owner-accepted yet, and program implementation remains blocked.
+
+This dated clarification does not rewrite the historical `PASS` decision or
+expand its documentation-only authorization.

@@ -319,8 +319,9 @@ Solana, RPC, or indexer failure.
 
 ## 12. Context-level data classification
 
-This section sets only context-level boundaries. The full field-by-field
-classification belongs to AIP-2B.2.
+This section sets only context-level boundaries. The proposed detailed
+classification and data-flow authority is the
+[on-chain/off-chain boundary](onchain-offchain-boundary.md).
 
 | Context class | Examples | Boundary rule |
 | --- | --- | --- |
@@ -355,8 +356,10 @@ financial service, audit assurance, or product-market validation.
 
 ## 14. Deferred decisions
 
-- **AIP-2B.2:** authoritative source matrix, full field classification,
-  reconciliation ownership, and proposed ADR-0006.
+- **AIP-2B.2:** proposed [source-of-truth matrix](source-of-truth-matrix.md),
+  [on-chain/off-chain boundary](onchain-offchain-boundary.md), and
+  [ADR-0006 boundary decision](../decisions/ADR-0006-protocol-and-backend-boundary.md),
+  all pending AIP-2C owner review.
 - **AIP-2B.3:** detailed trust boundaries, actor authority matrix, and proposed
   ADR-0007.
 - **AIP-2B.4:** measurable quality-attribute scenarios.
@@ -402,6 +405,9 @@ stop acceptance until a reviewed amendment identifies the authoritative source.
 - [Differentiation analysis](../research/differentiation-analysis.md)
 - [Settlement-backend conformance](../research/settlement-backend-conformance.md)
 - [AIP-2 entry gate](aip-2-entry-gate.md)
+- [Source-of-truth matrix](source-of-truth-matrix.md)
+- [On-chain/off-chain boundary](onchain-offchain-boundary.md)
+- [ADR-0006: Protocol and backend boundary](../decisions/ADR-0006-protocol-and-backend-boundary.md)
 
 No new external source was required or accessed for this document. Platform
 facts are stated only at the context level accepted by repository inputs; later

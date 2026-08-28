@@ -23,9 +23,11 @@ installation procedure.
 The product contract, MVP/non-goals, and terminology are accepted inputs for
 AIP-2 architecture. The two-layer audience is accepted for architecture use but
 is not market-validated. LuKul isolation is a binding architecture boundary.
-AIP-2 documentation is authorized; AIP-2 content has not begun, AIP-3 is not
-authorized, and program implementation remains unauthorized. The toolchain
-remains proposed.
+AIP-2 proposed architecture documentation is in progress on bounded
+documentation branches. The current context, stakeholder, source-of-truth,
+data-boundary, and ADR artifacts remain proposed pending AIP-2C owner review.
+AIP-3 is not authorized, program implementation remains unauthorized, and the
+toolchain remains proposed.
 
 ## License status
 

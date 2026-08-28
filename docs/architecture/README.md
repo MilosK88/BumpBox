@@ -130,10 +130,18 @@ separate dimensions defined by the [decision governance model](../decisions/READ
 | --- | --- | --- |
 | [System context](system-context.md) | Proposed; owner acceptance pending AIP-2C | Proposed authority for the logical system boundary, C4 context, high-level responsibility allocation, context relationships, failure independence, and candidate-container disposition. It does not authorize implementation. |
 | [Stakeholders and concerns](stakeholders-and-concerns.md) | Proposed; owner acceptance pending AIP-2C | Proposed authority for stakeholder identities, objectives, assets, concerns, trust assumptions, and required architecture views. It does not define instruction authorization or authorize implementation. |
+| [Source-of-truth matrix](source-of-truth-matrix.md) | Proposed; owner acceptance pending AIP-2C | Proposed authority for material facts, lifecycle authority, responsibility ownership, status vocabulary, conflict/reconciliation principles, and failure independence. It does not define implementation mechanisms or authorize implementation. |
+| [On-chain/off-chain boundary](onchain-offchain-boundary.md) | Proposed; owner acceptance pending AIP-2C | Proposed authority for field classifications, data flows, public exposure, logging/telemetry, fixtures, and retention/deletion limitations. It does not select serialization, technology, or authorize implementation. |
+| [ADR-0006](../decisions/ADR-0006-protocol-and-backend-boundary.md) | Proposed; owner response pending AIP-2C | Proposed decision history explaining why the layered BumpBox, Package Vault, private-source, adapter, and derived-system boundary is recommended. It does not accept the option or authorize implementation. |
 
-Later AIP-2 artifacts MUST link to these proposed authorities rather than
-restating their complete content as independent sources. Detailed trust,
-authority, source-of-truth, data-field, quality-scenario, state, custody, and
-technology decisions remain assigned to later bounded work. No architecture
-document becomes accepted, and no accepted architecture status changes, during
-AIP-2B.1.
+Authority routing is one-source-per-scope: `system-context.md` remains the
+proposed context boundary; `stakeholders-and-concerns.md` remains the proposed
+stakeholder authority; `source-of-truth-matrix.md` is the proposed material-
+fact and responsibility authority; `onchain-offchain-boundary.md` is the
+proposed field-classification and data-flow authority; and ADR-0006 records why
+the boundary option is recommended. Later AIP-2 artifacts MUST link to these
+proposed authorities rather than restating their complete matrices or content.
+Detailed trust/actor authority, quality scenarios, states, custody,
+commitments, and technology remain assigned to later bounded work. None of
+these artifacts is accepted before AIP-2C, and no accepted architecture status
+changes during AIP-2B.2B.

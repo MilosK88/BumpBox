@@ -233,3 +233,28 @@ defaults for review, not silent decisions.
   UX investment.
 - **Evidence required:** Documented interview method, segment-specific findings,
   and wallet-friction and resolver-trust observations.
+
+## OQ-BOUNDARY-001: Layered BumpBox, Package Vault, and private-source responsibility boundary
+
+- **Question:** Should ADR-0006 accept OPTION_2, assigning claim-policy
+  orchestration to BumpBox, constrained settlement authority to Package Vault,
+  private service truth to source platforms, and derived non-financial status
+  to supporting systems?
+- **Status:** open.
+- **Owner:** Project owner.
+- **Recommendation:** Accept ADR-0006 OPTION_2 after AIP-2C reviews the proposed
+  source-of-truth matrix, on-chain/off-chain boundary, conflict cases, and
+  failure independence.
+- **Blocks:** ADR-0006 acceptance; AIP-2 completion; AIP-3 entry; later adapter,
+  SDK, and reconciliation boundaries.
+- **Does not authorize:** Program implementation; Package Vault code; a LuKul
+  adapter; a second backend; state machines; accounts; token custody; or
+  commitment implementation.
+- **Owner response syntax:**
+
+  ```text
+  GATE-ADR0006-001: ACCEPT_OPTION_2
+  GATE-ADR0006-001: REJECT
+  GATE-ADR0006-001: DEFER
+  GATE-ADR0006-001: AMEND: <complete replacement boundary>
+  ```

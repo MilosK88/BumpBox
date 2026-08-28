@@ -341,3 +341,70 @@ itself.
   No commit or push occurred.
 - **Phase boundary:** AIP-2B.2 did not begin and program implementation remains
   unauthorized.
+
+## AIP-2B.2B responsibility and data-boundary record — 2026-08-28
+
+- **Sprint:** AIP-2B.2B.
+- **Date:** 2026-08-28.
+- **Source baseline:** Work began from branch
+  `docs/aip-2b1-system-context` at
+  `488feb314aa565329221f7ef46e592fbc95b8487` after the complete preflight
+  passed.
+- **Artifacts created:** Proposed source-of-truth, on-chain/off-chain, and
+  ADR-0006 documents were independently authored. ADR-0006 remains proposed,
+  its realization is not started, and AIP-2C owner review remains pending.
+- **Bounded alignment:** Exactly nine existing documentation files were updated
+  for current-phase wording, indexes, authority-routing links, the historical
+  entry-gate progress note, the ADR-0006 register row, OQ-BOUNDARY-001, and this
+  append-only provenance record.
+- **Repository evidence used:** Accepted product and owner inputs, accepted
+  ADRs, governance documents, and all 32 starting repository files were read.
+  The AIP-2B.1 context and stakeholder specifications were used only as
+  proposed architecture. Dated research remained informative.
+- **Official-source boundary:** No external source was re-accessed during this
+  sprint. Platform facts were limited to the official EXT-001 through EXT-017
+  registry established by the strict read-only AIP-2B.2A discovery; each new
+  document states the affected conclusions and limitations.
+- **Research boundary:** No competitor research or competitor implementation
+  inspection occurred. No external repository was cloned and no archive was
+  downloaded.
+- **Independent-authorship boundary:** No external prose, diagram, schema,
+  source code, or test was copied.
+- **Private-material boundary:** No LuKul access occurred, and no private,
+  customer, service, identity, credential, or secret data entered the work.
+- **Design boundary:** No state machine, deadline, resolver timeout, signer or
+  instruction constraint, account, PDA, token-custody or accounting design,
+  commitment encoding, adapter schema, idempotency algorithm, or technology
+  selection was created.
+- **Decision boundary:** ADR-0006 is proposed and unanswered. No owner response
+  was inferred. ADR-0007 was not created, AIP-2B.3 did not begin, and no later
+  decision was accepted.
+- **Implementation boundary:** No source code, manifest, lockfile, test,
+  workflow, deployment artifact, build, or implementation authorization was
+  created.
+- **Tool and network boundary:** No tool was installed and no Solana command,
+  wallet, keypair, mint, deployment, or transaction was run or created.
+- **Git boundary:** The one authorized local documentation branch was created.
+  No commit or push occurred.
+- **Phase boundary:** Program implementation remains unauthorized.
+
+## AIP-2B.2C-R2 ADR-metadata governance normalization record — 2026-08-28
+
+- **Sprint:** AIP-2B.2C-R2.
+- **Date:** 2026-08-28.
+- **Metadata finding:** A review discovered a mixed ADR metadata convention.
+  Accepted ADR-0023 and staged ADR-0006 used the list-valued `deciders` key,
+  while the ADR template used the deprecated `decision_owner` key.
+- **Owner governance decision:** The project owner explicitly selected `id`
+  and list-valued `deciders` as the canonical schema for new ADRs, with
+  `project-owner` as the current canonical owner identifier.
+- **Governance normalization:** The ADR template and governance guide were
+  normalized to the canonical schema.
+- **ADR-0006 boundary:** ADR-0006 content and status were not changed by the
+  metadata normalization; it remains proposed and not started.
+- **Historical boundary:** No historical ADR was rewritten.
+- **Decision boundary:** No architecture decision was accepted.
+- **Private-material boundary:** No private data or LuKul access occurred.
+- **Implementation boundary:** No source code, manifest, test, tool
+  installation, or Solana operation occurred.
+- **Phase boundary:** Program implementation remained unauthorized.

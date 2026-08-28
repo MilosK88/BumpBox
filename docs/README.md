@@ -13,6 +13,9 @@ documentation-led phase and how later artifacts will relate to one another.
 | Architecture specification | States the current system structure, behavior, trust boundaries, data ownership, and quality constraints. | [Architecture documentation standard](architecture/README.md); detailed specifications are future work. |
 | System-context specification — proposed architecture specification for the logical system boundary and C4 context | Defines the proposed system of interest, context relationships, boundary inventory, candidate-container disposition, and failure independence. It is not owner-accepted and authorizes no implementation. | [System context](architecture/system-context.md) |
 | Stakeholder specification — proposed architecture specification for stakeholders and their concerns | Defines the proposed stakeholder catalogue, concerns, context-level powers and prohibitions, trust limitations, and required views. It is not owner-accepted and authorizes no implementation. | [Stakeholders and concerns](architecture/stakeholders-and-concerns.md) |
+| Source-of-truth specification — proposed architecture specification and proposed authority for material facts, responsibility ownership, status vocabulary, and reconciliation principles | Assigns lifecycle-specific authority, separates authoritative and derived state, and defines context-level conflict and failure handling. It is not owner-accepted and authorizes no implementation. | [Source-of-truth matrix](architecture/source-of-truth-matrix.md) |
+| On-chain/off-chain specification — proposed architecture specification and proposed authority for field classifications, data flows, public exposure, logging, fixtures, and retention | Defines the proposed public, private, secret, opaque, commitment-only, and prohibited data boundary. It is not owner-accepted and authorizes no implementation. | [On-chain/off-chain boundary](architecture/onchain-offchain-boundary.md) |
+| ADR-0006 — proposed decision history for the BumpBox, Package Vault, private-source, adapter, and derived-system boundary | Records five boundary options, recommends the layered option, and leaves the AIP-2C owner gate pending. It does not accept the recommendation or authorize implementation. | [ADR-0006](decisions/ADR-0006-protocol-and-backend-boundary.md) |
 | Phase-entry gate — passed documentation gate | Records the deterministic `PASS` conditions and authorizes AIP-2 documentation without authorizing implementation. | [AIP-2 entry gate](architecture/aip-2-entry-gate.md) |
 | Architecture Decision Records | Preserve the context, options, decision status, consequences, and owner approval history for significant choices. | [ADR governance](decisions/README.md), [decision register](decisions/decision-register.md), and [open questions](decisions/open-questions.md) |
 | Realized repository license | Provides the current Apache License 2.0 legal artifact; it does not imply project-specific legal review or license third-party material or BumpBox branding. | [LICENSE](../LICENSE) |
@@ -88,8 +91,11 @@ make no legal name-clearance, market-validation, or implementation claim.
 The three research artifacts remain informative evidence. ADR-0021 accepts one
 minimal reference-kernel strategy for architecture only. None of these documents
 is a current normative protocol specification or implementation evidence. The
-[system context](architecture/system-context.md) and
-[stakeholder specification](architecture/stakeholders-and-concerns.md) are
-proposed AIP-2 architecture documents awaiting AIP-2C owner acceptance. They
-authorize no implementation; detailed trust, source, authority, state, custody,
-and technology decisions remain later work.
+[system context](architecture/system-context.md),
+[stakeholder specification](architecture/stakeholders-and-concerns.md),
+[source-of-truth matrix](architecture/source-of-truth-matrix.md),
+[on-chain/off-chain boundary](architecture/onchain-offchain-boundary.md), and
+[ADR-0006](decisions/ADR-0006-protocol-and-backend-boundary.md) are proposed
+AIP-2 artifacts awaiting AIP-2C owner acceptance. None authorizes
+implementation; detailed trust and actor authority, state, custody,
+commitment, quality-scenario, and technology decisions remain later work.

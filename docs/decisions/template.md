@@ -1,20 +1,21 @@
 ---
-adr_id: ADR-NNNN
-title: Short decision title
+id: ADR-NNNN
+title: <decision title>
 decision_status: proposed
 realization_status: not_started
 delivery_horizon: mvp
 assurance_status: prototype_only
-decision_owner: project_owner
+date: YYYY-MM-DD
+deciders:
+  - project-owner
 authors: []
 reviewers: []
-date_proposed: YYYY-MM-DD
-date_decided: null
-approval_evidence: null
-supersedes: null
-superseded_by: null
-related_questions: []
 ---
+
+`deciders` is always list-valued and may name one or more decision
+authorities. `decision_status` and `realization_status` remain separate
+dimensions. Authoring or review does not imply decision authority, and
+metadata normalization does not alter decision history.
 
 # ADR-NNNN: Short Decision Title
 

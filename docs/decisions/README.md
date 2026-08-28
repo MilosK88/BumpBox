@@ -37,6 +37,38 @@ assurance_status: prototype_only | security_unreviewed | legally_unreviewed | pr
 No value in one dimension implies a value in another. In particular,
 `implemented` does not mean `accepted`, `verified`, or `production_approved`.
 
+## Canonical ADR metadata
+
+New ADRs MUST use this canonical schema:
+
+```yaml
+---
+id: ADR-NNNN
+title: <decision title>
+decision_status: proposed
+realization_status: not_started
+delivery_horizon: mvp
+assurance_status: prototype_only
+date: YYYY-MM-DD
+deciders:
+  - project-owner
+authors: []
+reviewers: []
+---
+```
+
+Mandatory fields are `id`, `title`, `decision_status`,
+`realization_status`, `delivery_horizon`, `assurance_status`, `date`, and
+`deciders`. Optional list-valued fields are `authors` and `reviewers`.
+
+`deciders` MUST be a list even when it contains one entry, and
+`project-owner` is the current canonical owner identifier. `authors` and
+`reviewers` do not confer decision authority. The older `adr_id` and
+`decision_owner` keys are deprecated for new ADRs. Historical ADRs are not
+rewritten solely for formatting; a future bounded migration may normalize
+their metadata if useful. Accepted decision history remains append-only, and
+metadata normalization MUST NOT change decision meaning or status.
+
 ## Authoring and approval rules
 
 1. Use [one significant decision per ADR](template.md).
