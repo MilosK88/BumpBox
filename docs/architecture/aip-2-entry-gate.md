@@ -69,7 +69,7 @@ gate-status table. No amendment or deferred mandatory response was used.
 
 The following do not block AIP-2:
 
-- license-file realization;
+- later license, `NOTICE`, dependency, and distribution compliance review;
 - exact toolchain;
 - program framework;
 - package manager;
@@ -82,9 +82,10 @@ The following do not block AIP-2:
 - Kora; and
 - Package Vault final public component name.
 
-They remain required at their later gates. Apache License 2.0 is selected, but
-that decision does not authorize license realization, and the absence of a
-license file does not authorize public reuse.
+They remain required at their later gates. Apache License 2.0 is selected and
+realized in the repository [LICENSE](../../LICENSE). That realization remains
+legally unreviewed, licenses no third-party material or BumpBox branding, and
+does not change the documentation-only AIP-2 authorization.
 
 ## What AIP-2 may produce
 
@@ -141,7 +142,7 @@ non-blocking for AIP-2.
 | `GATE-AUDIENCE-001` | Yes | `GATE-AUDIENCE-001: TWO_LAYER_AUDIENCE` | [Owner record](../product/owner-decision-record-2026-08-27.md); accepted architecture [audience assumption](../product/target-users-and-adoption.md) | PASS |
 | `GATE-LUKUL-001` | Yes | `GATE-LUKUL-001: ACCEPT` | [Owner record](../product/owner-decision-record-2026-08-27.md); binding boundary in the accepted [product contract](../product/product-contract.md) | PASS |
 | `GATE-ROLE-001` | Yes | `GATE-ROLE-001: ACCEPT_RECOMMENDED` | [Owner record](../product/owner-decision-record-2026-08-27.md); address-level assumptions reflected in the accepted [product contract](../product/product-contract.md) | PASS |
-| `GATE-LICENSE-001` | No | `GATE-LICENSE-001: APACHE_2_0` | [Owner record](../product/owner-decision-record-2026-08-27.md); accepted [ADR-0023](../decisions/ADR-0023-public-license.md) | PASS (non-blocking; realization pending) |
+| `GATE-LICENSE-001` | No | `GATE-LICENSE-001: APACHE_2_0` | [Owner record](../product/owner-decision-record-2026-08-27.md); accepted and implemented [ADR-0023](../decisions/ADR-0023-public-license.md); [LICENSE](../../LICENSE) | PASS (non-blocking; realization implemented) |
 | `GATE-AIP2-001` | Yes | `GATE-AIP2-001: AUTHORIZE_AFTER_GATE_PASS` | [Owner record](../product/owner-decision-record-2026-08-27.md); this entry gate | PASS |
 
 ## Contradiction review

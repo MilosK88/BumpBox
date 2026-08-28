@@ -9,13 +9,11 @@ implementation, and tests.
 
 ## License status
 
-The repository is publicly visible for architecture review. Apache License 2.0
-has been selected, but no public software license has yet been realized or
-granted through a `LICENSE` file. Default copyright restrictions apply until a
-separately authorized realization adds the exact approved text.
-
-The project is intended to become open source in a later owner-authorized phase.
-That future intent does not currently grant reuse or redistribution permission.
+The repository is publicly visible and licensed under Apache License 2.0
+through the root [`LICENSE`](../../LICENSE), following accepted and implemented
+ADR-0023. Project-specific legal review remains absent. Third-party material,
+BumpBox branding, and private material remain outside that repository license
+scope unless separately and lawfully stated.
 
 Comparable projects may be studied only through public material and only for:
 
@@ -258,3 +256,40 @@ itself.
 - **Private-material boundary:** No LuKul material, customer data, private
   identifier, credential, or secret was accessed.
 - **History preservation:** No Git history was rewritten.
+
+## AIP-1B.4A Apache-2.0 realization record — 2026-08-27
+
+- **Sprint:** AIP-1B.4A.
+- **Date:** 2026-08-27.
+- **License realization:** The accepted Apache License 2.0 decision was realized
+  through the root [`LICENSE`](../../LICENSE).
+- **Official source:**
+  https://www.apache.org/licenses/LICENSE-2.0.txt
+- **License SHA-256:**
+  `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`.
+- **Exact-text verification:** The repository artifact was compared byte for
+  byte with the official source after LF normalization and ensuring exactly one
+  final newline.
+- **Wording boundary:** No custom license wording, project preamble, copyright
+  line, trademark statement, or notice section was inserted into `LICENSE`.
+- **NOTICE decision:** No root `NOTICE` was created. The current repository
+  contains project-authored documentation and no incorporated third-party
+  source or existing upstream `NOTICE` file known to require preservation in a
+  root `NOTICE` artifact. This present-state conclusion must be reassessed when
+  dependencies, generated artifacts, copied assets, or external contributions
+  are introduced.
+- **Third-party boundary:** No third-party source was added and no third-party
+  material was relicensed.
+- **Contribution boundary:** No contribution policy was added and no outside
+  contribution invitation was made.
+- **Implementation boundary:** No source code, manifest, lockfile, test,
+  workflow, deployment artifact, or implementation authorization was created.
+- **Tool and network boundary:** No tool was installed and no Solana command,
+  deployment, wallet, token, or transaction was run or created.
+- **Private-material boundary:** No LuKul material, customer data, private
+  identifier, credential, or secret was accessed.
+- **Research boundary:** No competitor implementation was accessed and no new
+  prior-art research was performed.
+- **History preservation:** No Git history was rewritten.
+- **Phase boundary:** AIP-1 closeout was prepared, AIP-2 documentation remains
+  authorized, and program implementation remains blocked.

@@ -7,27 +7,29 @@ defaults for review, not silent decisions.
 ## OQ-LICENSE-001: Public license
 
 - **Question:** Should the repository use Apache-2.0 or another public license?
-- **Status:** resolved.
+- **Status:** resolved and realized.
 - **Owner:** Project owner.
 - **Decision links:** [ADR-0023](ADR-0023-public-license.md) and
   [GATE-LICENSE-001](../product/owner-decision-gates.md#gate-license-001).
-- **Resolution:** Apache License 2.0 selected through
+- **Decision:** Apache License 2.0 selected through
   [GATE-LICENSE-001](../product/owner-decision-gates.md#gate-license-001).
-- **Realization:** pending.
-- **LICENSE file:** not yet created.
+- **License artifact:** [../../LICENSE](../../LICENSE).
+- **Realization:** implemented.
+- **Realization date:** 2026-08-27.
 - **Resolution date:** 2026-08-27.
-- **Current legal status:** The repository is publicly visible for architecture
-  review. Apache License 2.0 is selected but has not been realized or granted
-  through a repository license file. Default copyright restrictions apply until
-  an authorized realization adds the exact approved text.
-- **Future intent:** The project is intended to become open source, but that
-  intent grants no current permission to use, copy, modify, or redistribute the
-  repository content.
-- **Blocks:** License realization, contribution policy, package publication,
-  current public reuse terms, and a complete public release baseline.
+- **Current legal status:** The repository is publicly visible and the accepted
+  Apache License 2.0 text is realized through the root license artifact.
+  Project-specific legal review remains absent, and third-party material and
+  BumpBox branding remain outside the repository license grant.
+- **Remaining limitations:** Legally unreviewed; dependency and generated-
+  artifact compatibility not yet assessed; `NOTICE` obligations must be
+  reassessed as repository content evolves.
+- **Blocks remaining:** Contribution policy, package publication, dependency
+  review, and a complete public release baseline.
 - **Recommended default:** Apache-2.0.
-- **Reason to revisit:** Owner legal preference, dependency obligations, or a
-  later legal review may require another license or notices.
+- **Reason to revisit:** Owner legal preference, dependency obligations,
+  notice-bearing material, or a later legal review may require another license
+  or additional artifacts.
 
 ## OQ-GIT-001: Public commit identity
 

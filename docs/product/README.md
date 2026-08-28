@@ -38,9 +38,10 @@ accepted [owner decision record](owner-decision-record-2026-08-27.md).
   [ADR-0022](../decisions/ADR-0022-public-branding.md); legal and market name
   clearance remains incomplete.
 - Package Vault remains a provisional component codename.
-- Apache License 2.0 is selected under ADR-0023, but license realization has not
-  started and the repository remains without a `LICENSE` file or current public
-  reuse grant.
+- Apache License 2.0 is selected and realized through the repository
+  [LICENSE](../../LICENSE) under ADR-0023. Project-specific legal review,
+  third-party licensing, trademark rights, and contribution governance remain
+  separate.
 
 ## Artifact authority
 
@@ -76,7 +77,7 @@ or package topology.
   and repository branding; the product corpus is accepted separately through
   the owner decision record.
 - [ADR-0023](../decisions/ADR-0023-public-license.md) — accepted Apache-2.0
-  selection; license realization not started.
+  selection and implemented repository-license realization.
 - [Open owner questions](../decisions/open-questions.md) — unresolved technical,
   validation, naming, and implementation decisions plus resolved decisions with
   their remaining limitations.

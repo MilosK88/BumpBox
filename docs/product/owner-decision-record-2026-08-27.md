@@ -37,7 +37,7 @@ deployment model, or production posture is accepted by implication.
 | `GATE-AUDIENCE-001` | `TWO_LAYER_AUDIENCE` | Accepted for architecture use | Assumption recorded | AIP-2 audience premise | Market validation, interviews, pilot, and production UX |
 | `GATE-LUKUL-001` | `ACCEPT` | Accepted boundary | Architecture input recorded | AIP-2 dependency and privacy premise | LuKul access, adapter, bridge, signing, and customer testing |
 | `GATE-ROLE-001` | `ACCEPT_RECOMMENDED` | Accepted for AIP-2 | Address-level assumptions recorded | AIP-2 trust-model premise | Instruction enforcement, signer rules, and upgrade governance |
-| `GATE-LICENSE-001` | `APACHE_2_0` | Accepted | Not started | License-selection question | `LICENSE`, `NOTICE`, compatibility review, and contribution policy |
+| `GATE-LICENSE-001` | `APACHE_2_0` | Accepted | Implemented on 2026-08-27 | License selection and root `LICENSE` realization | Legal review, evolving `NOTICE` obligations, compatibility review, and contribution policy |
 | `GATE-AIP2-001` | `AUTHORIZE_AFTER_GATE_PASS` | Accepted and effective | Entry gate passed | AIP-2 documentation | AIP-2 content in this sprint, AIP-3, and implementation |
 
 ## GATE-POSITION-001 — Product positioning
@@ -211,15 +211,24 @@ deployment model, or production posture is accepted by implication.
   third-party dependencies, and future commercial agreements remain separate.
 - **Affected decision:**
   [ADR-0023](../decisions/ADR-0023-public-license.md).
+- **License decision:** Apache License 2.0.
+- **License realization:** Implemented on 2026-08-27.
+- **License artifact:** [../../LICENSE](../../LICENSE).
+- **NOTICE:** Not created for the current repository state. The repository
+  contains project-authored documentation and no incorporated third-party
+  source or existing upstream `NOTICE` file known to require preservation in a
+  root `NOTICE` artifact. This conclusion is limited to the present repository
+  state and must be reassessed when dependencies, generated artifacts, copied
+  assets, or external contributions are introduced. Legal review remains
+  absent.
 - **Architectural consequence:** Future distribution and contribution planning
-  may use Apache-2.0 as the accepted direction.
-- **Explicit non-authorizations:** No `LICENSE` or `NOTICE` is created, no
-  current reuse permission is claimed, no contribution invitation is made, and
-  no code is authorized. The decision is legally unreviewed and is not legal
-  advice.
-- **Remaining open decisions:** License-text realization, `NOTICE` policy,
-  dependency compatibility, generated-artifact treatment, and contribution
-  guidance.
+  may use the realized Apache-2.0 artifact, subject to its terms and the stated
+  scope boundaries.
+- **Explicit non-authorizations:** No `NOTICE` or contribution policy is
+  created, no contribution invitation is made, and no code is authorized. The
+  decision and realization are legally unreviewed and are not legal advice.
+- **Remaining open decisions:** Evolving `NOTICE` obligations, dependency
+  compatibility, generated-artifact treatment, and contribution guidance.
 - **Review triggers:** The realization sprint, first external contribution,
   first published package, first deployed release, incompatible dependency,
   entity formation, commercial distribution, or legal advice.

@@ -588,6 +588,17 @@ Which public license should BumpBox use?
 **Decision record:**
 [owner-decision-record-2026-08-27.md](owner-decision-record-2026-08-27.md).
 
+**Decision:** Resolved.
+
+**Realization:** Implemented.
+
+**License file:** [../../LICENSE](../../LICENSE).
+
+**Realization date:** 2026-08-27.
+
+**NOTICE:** Not currently created; revisit when notice-bearing material is
+introduced.
+
 **Source basis:** `EXTERNAL_PRIMARY_SOURCE` evidence and limitations recorded
 in accepted but unrealized
 [ADR-0023](../decisions/ADR-0023-public-license.md), plus the repository's

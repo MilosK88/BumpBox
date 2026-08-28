@@ -31,7 +31,7 @@ exists.
 | ADR-0020 Production and mainnet gates | What independent security, legal, operational, data, wallet, incident, and owner approvals would be required before reconsidering the current prohibition? | proposed | Project owner | All MVP ADRs; security and legal reviews | High while prototype-only | Critical: premature use could expose funds or users | Explicit gate checklist; independent reviews; rehearsals; owner approval | future |
 | ADR-0021 Reference-kernel strategy | Should BumpBox integrate an existing backend, implement one narrow reference kernel, demonstrate only claim/adapter policy, support multiple backends, or pivot away? | accepted | Project owner | ADR-0000 accepted; OQ-BACKEND-001 resolved for MVP architecture; OQ-WORQEN-001 remains open. Realization not started; implementation authority none. | High before program code or deployed accounts; medium after interfaces persist | Critical: selecting a non-conforming backend or unnecessary custody kernel can misallocate or lock principal and expand public data | Complete critical conformance matrix; clean-room record; explicit owner response `OPTION_2`; reassessment before devnet and production | AIP-1B / mvp |
 | ADR-0022 Public branding | BumpBox is the current project and repository name. | accepted | project owner | Explicit project-owner decision; OQ-NAME-003 remains open | High before public adoption; lower after package, domain, or protocol namespaces depend on the name | Remaining risk: legal and market name clearance remains incomplete | Realization: implemented in local folder, GitHub repository, and documentation | mvp |
-| ADR-0023 Public license | Which public software license, if any, should govern repository source, documentation, future program code, generated clients, SDKs, and adapter contracts? | accepted | project owner | Apache-2.0 selected; realization not started; license file absent; blocks contribution policy and package publication | Moderate now, costly after third-party contributions | High legal/operational | Official license text; explicit owner response; later compatibility and legal review | AIP-1B |
+| ADR-0023 Public license | Which public software license, if any, should govern repository source, documentation, future program code, generated clients, SDKs, and adapter contracts? | accepted | project owner | Apache-2.0 selected; realization implemented; license artifact `LICENSE`; `NOTICE` not currently required by known repository content and must be reassessed later; contribution policy and package publication remain separate | Moderate now, costly after third-party contributions | High legal/operational | Official license text and verified hash; explicit owner response; later compatibility and legal review | AIP-1B |
 
 ## ADR-0022 accepted branding decision
 
@@ -47,8 +47,9 @@ exists.
 - **ADR-0000:** accepted; realization is designed.
 - **ADR-0021:** accepted; realization is not started; implementation authority
   is none.
-- **ADR-0023:** accepted; realization is not started; the `LICENSE` file is
-  absent.
+- **ADR-0023:** accepted; realization is implemented; the license artifact is
+  [`LICENSE`](../../LICENSE). `NOTICE` is not currently required by known
+  repository content and must be reassessed as content evolves.
 - **AIP-2 documentation:** authorized.
 - **Program implementation:** unauthorized.
 - **Authority:** Exact project-owner responses recorded on 2026-08-27 in the

@@ -29,18 +29,15 @@ remains proposed.
 
 ## License status
 
-The repository is publicly visible for architecture review. Apache License 2.0
-has been selected through accepted
-[ADR-0023](docs/decisions/ADR-0023-public-license.md), but license realization
-has not started. No `LICENSE` or `NOTICE` file exists, the repository must not
-yet be described as license-realized, and default copyright restrictions apply
-until the exact approved license text is added in a separate authorized sprint.
+The repository is licensed under the Apache License, Version 2.0. The realized
+license text is in [LICENSE](LICENSE), following accepted
+[ADR-0023](docs/decisions/ADR-0023-public-license.md). Unless otherwise stated,
+repository-authored content is covered by that license. Third-party material
+remains governed by its own license.
 
-The project is intended to become open source in a later owner-authorized phase.
-That future intent does not currently grant permission to use, copy, modify, or
-redistribute repository content. OQ-LICENSE-001 records the accepted choice and
-pending realization in the
-[open-question register](docs/decisions/open-questions.md#oq-license-001-public-license).
+Apache-2.0 does not grant rights to the BumpBox names, marks, or branding.
+Project-specific legal advice has not been obtained. Licensing changes none of
+the prototype, production, real-funds, or mainnet restrictions below.
 
 ## Prototype warning and boundaries
 

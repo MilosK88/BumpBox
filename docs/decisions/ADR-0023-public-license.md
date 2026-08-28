@@ -2,7 +2,7 @@
 id: ADR-0023
 title: Select the public repository license
 decision_status: accepted
-realization_status: not_started
+realization_status: implemented
 delivery_horizon: mvp
 assurance_status: legally_unreviewed
 date: 2026-08-27
@@ -16,19 +16,18 @@ deciders:
 
 ## Decision summary
 
-Apache License 2.0 is selected for BumpBox's future public repository
-licensing. The decision remains legally unreviewed, is not legal advice, and
-creates no current reuse permission because realization has not started.
-`LICENSE` and `NOTICE` remain absent during AIP-1B.3D.
+Apache License 2.0 is selected and realized for BumpBox through the root
+[`LICENSE`](../../LICENSE). The decision and realization remain legally
+unreviewed and are not legal advice. `LICENSE` and `NOTICE` were absent during
+AIP-1B.3D; the later realization created `LICENSE` without creating `NOTICE`.
 
 ## Context
 
-BumpBox is publicly visible and Apache License 2.0 is selected, but the
-repository has no realized public license. The repository currently contains
-documentation and is intended to contain future program, client, SDK,
-generated-client, and adapter artifacts only after their separate gates. Public
-visibility, future open-source intent, and an accepted but unrealized license
-decision are not substitutes for adding the exact approved license text.
+BumpBox is publicly visible and the repository now contains the realized
+Apache License 2.0 text. The repository currently contains documentation and is
+intended to contain future program, client, SDK, generated-client, and adapter
+artifacts only after their separate gates. License realization does not satisfy
+those implementation gates or license third-party material or BumpBox branding.
 
 A license choice should precede outside contributions and substantial reusable
 code so contributors and consumers can understand permissions and conditions.
@@ -85,10 +84,10 @@ structure, package-publication policy, or production distribution plan.
 
 ## Binding constraints
 
-- The project owner accepted the license decision; only a separately authorized
-  sprint may realize it.
-- No license permission exists until a later authorized realization adds the
-  exact accepted license text and updates repository guidance.
+- The project owner accepted the license decision and separately authorized the
+  bounded sprint that realized it.
+- The exact accepted license text and current repository guidance govern the
+  realized repository license scope.
 - A BumpBox license cannot relicense private LuKul material or third-party work.
 - A software license does not grant trademark rights, legal clearance, security
   assurance, or production authorization.
@@ -97,8 +96,8 @@ structure, package-publication policy, or production distribution plan.
 
 ## Assumptions
 
-- The owner selected terms for future public reuse and contributions, but has
-  not yet realized or granted them through a repository license file.
+- The owner selected terms for public reuse, and the repository license file now
+  realizes those terms for repository-authored content unless otherwise stated.
 - No outside contribution has been accepted under a public repository license.
 - No package, SDK, generated client, program, or adapter has been published from
   this repository.
@@ -180,8 +179,8 @@ patent-license language; intended future public reuse; and the benefit of
 selecting terms before external contributions or substantial reusable code.
 
 This is an accepted architectural and legal-operations decision, not legal
-advice. `decision_status` is `accepted`, `realization_status` remains
-`not_started`, and no `LICENSE` or `NOTICE` file is created in this sprint.
+advice. `decision_status` is `accepted`, `realization_status` is `implemented`,
+the root `LICENSE` is realized, and no `NOTICE` file is created in this sprint.
 
 ## Decision realization — 2026-08-27
 
@@ -197,21 +196,48 @@ adapter contracts, subject to dependency and generated-artifact review.
 Trademark rights, product naming, hosted services, private materials, and
 third-party dependencies remain separate.
 
-No `LICENSE` or `NOTICE` file currently exists. License realization has not
-started, current repository content must not claim that reuse permission is
-already realized, dependency compatibility remains unverified, and generated-
-artifact licensing remains to be reviewed. A separate bounded realization
-sprint is required. The decision remains legally unreviewed and is not legal
-advice. The complete response is preserved in the
+At acceptance time no `LICENSE` or `NOTICE` file existed and realization had
+not started. The later bounded AIP-1B.4A sprint realized `LICENSE`; dependency
+compatibility remains unverified, generated-artifact licensing remains to be
+reviewed, and `NOTICE` obligations remain subject to reassessment. The decision
+remains legally unreviewed and is not legal advice. The complete response is
+preserved in the
 [owner decision record](../product/owner-decision-record-2026-08-27.md).
+
+## License realization — 2026-08-27
+
+**Realization date:** 2026-08-27.
+
+**License artifact:** [../../LICENSE](../../LICENSE).
+
+**Authoritative source:**
+https://www.apache.org/licenses/LICENSE-2.0.txt
+
+**License SHA-256:**
+`cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`.
+
+**NOTICE status:** Not created for the current repository state.
+
+The official license text was reproduced exactly apart from LF normalization
+and ensuring exactly one final newline. No custom wording, project preamble,
+copyright line, trademark statement, or notice section was inserted into
+`LICENSE`.
+
+The current repository contains project-authored documentation and no
+incorporated third-party source or existing upstream `NOTICE` file known to
+require preservation in a root `NOTICE` artifact. This conclusion is limited to
+the present repository state and must be reassessed when dependencies,
+generated artifacts, copied assets, or external contributions are introduced.
+Trademark and naming rights, hosted services, and third-party materials remain
+separate. Project-specific legal review remains absent.
 
 ## Normative consequences
 
-When a separate authorized realization sprint completes:
+The authorized realization sprint establishes that:
 
 - the repository MUST include the exact approved license text;
-- distribution and contribution guidance MUST identify applicable permissions,
-  conditions, attribution, and notice handling;
+- future distribution and contribution guidance MUST identify applicable
+  permissions, conditions, attribution, and notice handling;
 - third-party dependency and generated-artifact terms MUST be verified rather
   than assumed from the repository license;
 - documentation, program, client, SDK, and adapter scope MUST be stated
@@ -220,7 +246,7 @@ When a separate authorized realization sprint completes:
 - any required `NOTICE` treatment MUST follow the accepted policy and verified
   inputs.
 
-These conditional consequences do not authorize realization now.
+These consequences authorize no program implementation or contribution process.
 
 ## Positive consequences
 
@@ -232,8 +258,8 @@ These conditional consequences do not authorize realization now.
 
 ## Negative consequences and accepted trade-offs
 
-The owner accepted Apache-2.0 with these trade-offs, while realization remains
-not started:
+The owner accepted Apache-2.0 with these trade-offs, and realization is now
+implemented:
 
 - compliance is more detailed than under MIT;
 - redistribution and notice handling require deliberate guidance;
@@ -255,10 +281,11 @@ privacy controls independent of the license text.
 
 ## Operational impact
 
-License realization will affect repository headers or notices where
-appropriate, README language, contribution guidance, dependency review,
-package metadata, generated-artifact handling, release checklists, and external
-distribution. No such operational change occurs in AIP-1B.3D.
+License realization added the root legal artifact and aligned current README and
+decision status. Repository headers or notices where appropriate, contribution
+guidance, dependency review, package metadata, generated-artifact handling,
+release checklists, and external distribution remain subject to later bounded
+work. No such operational change occurred in AIP-1B.3D.
 
 ## Compatibility and migration
 
@@ -274,25 +301,18 @@ guidance.
 The decision is moderately reversible while the repository contains only
 owner-authored documentation and no external contribution or published package.
 Reversibility decreases after contributions, releases, or downstream reliance.
-If evidence changes before realization, retain the repository's current
-unlicensed state and amend or supersede this accepted ADR rather than adding
-provisional license text.
+If evidence changes after realization, amend or supersede this accepted ADR and
+review contributor and downstream reliance rather than silently changing the
+license terms.
 
 ## Verification and fitness functions
 
-A later realization sprint must, under separate authorization:
-
-- create the exact approved `LICENSE`;
-- create `NOTICE` only if required by the accepted policy;
-- update README licensing language;
-- verify dependency licenses;
-- update contribution guidance;
-- verify generated-artifact headers where appropriate; and
-- commit and push the license realization separately.
-
-Verification must also confirm that the realized files match the accepted
-option, scope, copyright-holder information, and notice policy, and that no
-private or third-party material is silently relicensed.
+The bounded realization verified the exact approved `LICENSE`, updated current
+repository guidance, omitted `NOTICE` under the present-state rationale, and
+preserved private and third-party licensing boundaries. Later authorized work
+must verify dependency licenses, contribution guidance, and generated-artifact
+headers where applicable, and must reassess `NOTICE` whenever repository content
+changes materially.
 
 ## Residual risks
 
@@ -302,15 +322,15 @@ private or third-party material is silently relicensed.
   advice and may omit project-specific legal considerations.
 - **Dependency owner:** Future dependency or generator terms may be
   incompatible with the selected distribution plan.
-- **Repository owner:** Outside contributions before realization could increase
-  consent and provenance complexity.
+- **Repository owner:** Outside contributions can increase consent, provenance,
+  notice, and future relicensing complexity.
 - **Brand owner:** Neither Apache-2.0 nor MIT supplies trademark or naming
   clearance.
 
-## Remaining realization decisions
+## Remaining licensing work
 
-- [OQ-LICENSE-001](open-questions.md#oq-license-001-public-license), resolved as
-  a selection with realization pending.
+- [OQ-LICENSE-001](open-questions.md#oq-license-001-public-license), resolved and
+  realized for the current repository state.
 - [GATE-LICENSE-001](../product/owner-decision-gates.md#gate-license-001),
   resolved through the owner response.
 - Exact copyright-holder statement.
