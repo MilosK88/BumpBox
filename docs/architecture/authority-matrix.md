@@ -1915,6 +1915,30 @@ protocol_administrator != resolver
   monitoring, incident response, security review, release authorization,
   mainnet/real-funds gates, and implementation authorization.
 
+### Quality-verification routing
+
+The [quality-attribute scenario specification](quality-attribute-scenarios.md)
+owns measurable coverage and later-verification routing for this authority
+inventory:
+
+- financial and logic-replacement `ACTION-*` records route to `SEC-QS-001`
+  through `SEC-QS-006`, `COR-QS-007` through `COR-QS-010`, `GOV-QS-004`,
+  `FIT-011`, `FIT-031`, and `FIT-032`;
+- all 12 accepted `allowed` cells route through the quality source-coverage
+  matrix and `FIT-009`;
+- unresolved financial cells route through the same coverage matrix,
+  `FIT-010`, their scenario blockers, and their later owners;
+- negative authorities route to `SEC-QS-001` through `SEC-QS-005` and
+  `FIT-012` through `FIT-015`;
+- overlap/controller risks route to `SEC-QS-003`, `SEC-QS-006`,
+  `SEC-QS-008`, `OPS-QS-002`, and `FIT-040`; and
+- lifecycle/loss risks route to `REL-QS-009`, `REL-QS-010`, `OPS-QS-005`,
+  and `FIT-038`.
+
+These links do not alter a `ROLE-*` or `ACTION-*` record, any of the 960
+permission cells, permission totals, financial-discretion records, negative
+authorities, overlap dispositions, or lifecycle records.
+
 ## 13. AIP-2C acceptance criteria
 
 AIP-2C may accept this specification only if all role/action records, matrix

@@ -369,7 +369,10 @@ financial service, audit assurance, or product-market validation.
   all pending AIP-2C owner review.
 - **AIP-2B.3:** detailed trust boundaries, actor authority matrix, and proposed
   ADR-0007.
-- **AIP-2B.4:** measurable quality-attribute scenarios.
+- **AIP-2B.4:** proposed measurable quality-attribute scenarios and
+  architecture fitness functions in the
+  [quality-attribute scenario specification](quality-attribute-scenarios.md),
+  pending AIP-2C and not executed as verification.
 - **AIP-3:** state machines, deadlines, resolver liveness, and instruction
   permissions.
 - **AIP-4:** token, vault, accounting, accounts, and upgrades.
@@ -378,6 +381,11 @@ financial service, audit assurance, or product-market validation.
 
 No reference to a deferred item is an acceptance or implementation
 authorization.
+
+Context-level quality measures and failure scenarios are governed by the
+[quality-attribute scenario specification](quality-attribute-scenarios.md).
+This cross-link does not change the context diagram, relationship catalogue,
+system inventory, candidate containers, failure cases, or authority assignments.
 
 ## 15. Review and acceptance criteria
 

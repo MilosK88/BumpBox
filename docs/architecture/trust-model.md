@@ -2058,6 +2058,26 @@ model minimizes public fields but makes no privacy guarantee.
   monitoring, incident response, security review, release authorization,
   mainnet/real-funds gates, and final implementation authorization.
 
+### Quality-verification routing
+
+The [quality-attribute scenario specification](quality-attribute-scenarios.md)
+owns measurable coverage and verification routing for this trust inventory:
+
+- all critical/high `ASSET-*` records route through the source-coverage matrix
+  and `FIT-016`;
+- all critical/high `TB-*` records route through the scenario catalogue and
+  `FIT-017`;
+- `ABUSE-001` through `ABUSE-028` route through the security, privacy,
+  correctness, reliability, governance, and usability scenario families;
+- superuser and authority-loss risks route to `SEC-QS-006`, `REL-QS-009`,
+  `OPS-QS-002`, `OPS-QS-005`, `GOV-QS-004`, `FIT-038`, and `FIT-040`; and
+- private/financial-domain separation routes to `BUS-QS-001`,
+  `PRIV-QS-001` through `PRIV-QS-009`, `COR-QS-002`, `FIT-015`, `FIT-018`,
+  and `FIT-021`.
+
+These links do not alter an `ASSET-*`, `ZONE-*`, `TB-*`, or `ABUSE-*` record
+or either diagram.
+
 ## 16. AIP-2C acceptance criteria
 
 AIP-2C may accept this trust model only if all 28 assets, 13 zones, 20

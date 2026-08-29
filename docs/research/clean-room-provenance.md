@@ -448,3 +448,46 @@ itself.
   created.
 - **Phase boundary:** AIP-2B.4, AIP-2C, and AIP-3 did not begin. No commit or
   push occurred. Program implementation remains unauthorized.
+
+## AIP-2B.4B quality-scenario documentation record — 2026-08-29
+
+- **Sprint:** AIP-2B.4B.
+- **Date:** 2026-08-29.
+- **Source:** `docs/aip-2b3-trust-authority` at
+  `537a46cd3be743bcb8eb8add0c577c36a9793ad3`.
+- **Local write branch:** `docs/aip-2b4-quality-attributes`; the branch was not
+  pushed.
+- **Artifact scope:** One proposed quality-attribute scenario specification
+  was created and exactly eleven existing documentation files received bounded
+  status, index, routing, open-question, or append-only provenance updates.
+- **Discovery source:** AIP-2B.4A read-only discovery was used as the bounded
+  source for vocabulary, catalogue, fitness functions, traceability, coverage,
+  parameters, completion criteria, owner gates, and deferrals.
+- **Official-source boundary:** The AIP-2B.4A official-source registry was
+  reused with its original 2026-08-29 access date. No official source was
+  re-accessed during AIP-2B.4B and none is described as newly accessed.
+- **Namespace normalization:** Quality scenarios use collision-free
+  `BUS-QS-*`, `SEC-QS-*`, and equivalent identifiers; existing concern IDs
+  remain unchanged.
+- **Vocabulary normalization:** Response measures and future verification
+  families use separate enumerations; no execution method is stored as a
+  response measure or vice versa.
+- **Research boundary:** No competitor research or competitor implementation
+  inspection occurred. No external repository was cloned or archived.
+- **Independent-authorship boundary:** No external prose, diagram, source code,
+  schema, or test was copied.
+- **Private-material boundary:** No LuKul access occurred and no private,
+  customer, or real service data entered the work.
+- **Implementation boundary:** No source code, manifest, lockfile, test,
+  workflow, deployment artifact, build, tool installation, or Solana operation
+  occurred.
+- **Architecture boundary:** No exact state, transition, deadline, timeout
+  result, signer/account list, PDA, account layout, token CPI, custody or
+  accounting equation, pause behavior, upgrade governance, commitment
+  encoding, adapter schema/idempotency algorithm, technology, vendor, or
+  operational implementation decision was selected.
+- **Status boundary:** All 81 scenarios remain proposed/not_executed; all 40
+  fitness functions remain not_executed. ADR-0006 and ADR-0007 and all seven
+  architecture specifications remain proposed pending AIP-2C.
+- **Gate and phase boundary:** No AIP-2C gate was answered, AIP-3 did not begin,
+  no commit or push occurred, and implementation remains unauthorized.

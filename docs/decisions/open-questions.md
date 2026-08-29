@@ -284,3 +284,29 @@ defaults for review, not silent decisions.
   GATE-ADR0007-001: DEFER
   GATE-ADR0007-001: AMEND: <complete replacement role model>
   ```
+
+## OQ-QUALITY-001: AIP-2 quality requirements and verification model
+
+> Should the proposed quality-attribute scenario specification be accepted
+> as requirements for AIP-3 and later verification while remaining explicitly
+> unverified?
+
+- **Status:** open.
+- **Owner:** Project owner.
+- **Recommendation:** Accept through `GATE-AIP2-QUALITY-001` only after AIP-2C
+  verifies complete scenario, coverage, fitness-function, traceability,
+  parameter, and later-owner records.
+- **Blocks:** AIP-2 completion; quality-requirement acceptance; AIP-3 entry;
+  later verification traceability.
+- **Does not authorize:** Scenario verification; tool installation; source
+  code; tests; builds; AIP-3 implementation; deployment; production.
+- **Owner response syntax:**
+
+  ```text
+  GATE-AIP2-QUALITY-001: ACCEPT_AS_REQUIREMENTS
+  GATE-AIP2-QUALITY-001: REJECT
+  GATE-AIP2-QUALITY-001: DEFER
+  GATE-AIP2-QUALITY-001: AMEND: <complete amendments>
+  ```
+
+The gate remains unanswered.

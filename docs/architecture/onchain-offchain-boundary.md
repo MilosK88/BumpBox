@@ -868,6 +868,23 @@ Before any later implementation phase, validation MUST establish that:
 - **AIP-7:** operations, incident response, production gates, and
   implementation authorization.
 
+### Quality traceability routing
+
+The [quality-attribute scenario specification](quality-attribute-scenarios.md)
+owns measures and later-verification routing for this data inventory:
+
+- prohibited/private data rules route to `PRIV-QS-001` through `PRIV-QS-003`,
+  `PRIV-QS-009`, `FIT-018`, `FIT-021`, and `FIT-033`;
+- commitment and nonce risks route to `PRIV-QS-004`, `PRIV-QS-005`,
+  `FIT-020`, and `FIT-034`;
+- public correlation and persistent history route to `PRIV-QS-006` through
+  `PRIV-QS-008`, `FIT-019`, and `FIT-040`;
+- flow reliability routes to `REL-QS-005`, `REL-QS-007`, `REL-QS-008`, and
+  `FIT-038`; and
+- adapter compatibility routes to `COMP-QS-004` and `FIT-033`.
+
+These links do not alter a `DATA-*` or `FLOW-*` record or classification.
+
 ## 14. AIP-2C review and acceptance criteria
 
 AIP-2C may accept or amend this proposal only after confirming that all 49

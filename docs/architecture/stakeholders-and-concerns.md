@@ -902,6 +902,27 @@ AIP-2C and do not replace the linked trust or authority specifications.
 - **Separate product discovery:** participant recruitment, interviews,
   evidence quality, validation threshold, and pilot decisions.
 
+### Quality-scenario family routing
+
+The concern codes remain authoritative in this document. Their proposed
+measures and verification ownership are defined without duplication in the
+[quality-attribute scenario specification](quality-attribute-scenarios.md):
+
+| Existing concern family | Proposed scenario family |
+|---|---|
+| `BUS-*` | `BUS-QS-*` |
+| `SEC-*` | `SEC-QS-*` |
+| `PRIV-*` | `PRIV-QS-*` |
+| `COR-*` | `COR-QS-*` |
+| `REL-*` | `REL-QS-*` |
+| `OPS-*` | `OPS-QS-*` |
+| `USE-*` | `USE-QS-*` |
+| `COMP-*` | `COMP-QS-*` |
+| `GOV-*` | `GOV-QS-*` |
+
+`PERF-QS-*` is an architecture-derived quality category classified as
+`INFERENCE`; it does not rename or add a stakeholder concern ID.
+
 ## 11. AIP-2C acceptance criteria
 
 AIP-2C may accept this document only when reviewers and the project owner

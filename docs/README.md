@@ -17,6 +17,7 @@ documentation-led phase and how later artifacts will relate to one another.
 | On-chain/off-chain specification — proposed architecture specification and proposed authority for field classifications, data flows, public exposure, logging, fixtures, and retention | Defines the proposed public, private, secret, opaque, commitment-only, and prohibited data boundary. It is not owner-accepted and authorizes no implementation. | [On-chain/off-chain boundary](architecture/onchain-offchain-boundary.md) |
 | Trust-model specification — proposed architecture specification and proposed authority for trust vocabulary, protected assets, trust zones, trust boundaries, privileged actors, and abuse cases | Defines context-level trust and compromise boundaries without selecting program, custody, deployment, or production mechanisms. It remains proposed pending AIP-2C and authorizes no implementation. | [Trust model](architecture/trust-model.md) |
 | Authority-matrix specification — proposed architecture specification and proposed authority for logical roles, protected actions, role/action permissions, negative authorities, overlap, and authority lifecycle | Classifies all 960 role/action cells and financial discretion without defining exact instruction enforcement. It remains proposed pending AIP-2C and authorizes no implementation. | [Authority matrix](architecture/authority-matrix.md) |
+| Quality-attribute specification — proposed architecture specification and proposed authority for quality vocabulary, quality scenarios, response measures, architecture fitness functions, traceability, coverage, AIP-2 completion criteria, and proposed AIP-2C gates | Defines 81 proposed scenarios and 40 not-executed fitness functions. Owner acceptance remains pending AIP-2C, verification remains not executed, and implementation authority remains none. | [Quality-attribute scenarios](architecture/quality-attribute-scenarios.md) |
 | ADR-0006 — proposed decision history for the BumpBox, Package Vault, private-source, adapter, and derived-system boundary | Records five boundary options, recommends the layered option, and leaves the AIP-2C owner gate pending. It does not accept the recommendation or authorize implementation. | [ADR-0006](decisions/ADR-0006-protocol-and-backend-boundary.md) |
 | ADR-0007 — proposed decision history for role separation, capability boundaries, controller limitations, and minimum address guards | Records five role-separation options, recommends the logical-role option, and leaves the AIP-2C owner gate pending. It does not accept the recommendation or authorize implementation. | [ADR-0007](decisions/ADR-0007-role-separation.md) |
 | Phase-entry gate — passed documentation gate | Records the deterministic `PASS` conditions and authorizes AIP-2 documentation without authorizing implementation. | [AIP-2 entry gate](architecture/aip-2-entry-gate.md) |
@@ -100,8 +101,9 @@ is a current normative protocol specification or implementation evidence. The
 [on-chain/off-chain boundary](architecture/onchain-offchain-boundary.md),
 [trust model](architecture/trust-model.md),
 [authority matrix](architecture/authority-matrix.md),
+[quality-attribute scenarios](architecture/quality-attribute-scenarios.md),
 [ADR-0006](decisions/ADR-0006-protocol-and-backend-boundary.md), and
 [ADR-0007](decisions/ADR-0007-role-separation.md) are proposed AIP-2 artifacts
-awaiting AIP-2C owner acceptance. None authorizes implementation; exact state,
-custody, commitment, quality-scenario, and technology decisions remain later
-work.
+awaiting AIP-2C owner acceptance. Quality verification is not executed and
+none authorizes implementation; exact state, custody, commitment, technology,
+and implementation decisions remain later work.

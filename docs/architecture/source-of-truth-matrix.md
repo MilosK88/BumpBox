@@ -1042,6 +1042,23 @@ make LuKul dependent on Solana or BumpBox.
 - **AIP-7:** operations, incident response, production/mainnet gates, final
   traceability, and implementation authorization.
 
+### Quality traceability routing
+
+The [quality-attribute scenario specification](quality-attribute-scenarios.md)
+owns response measures and verification traceability for this inventory:
+
+- authoritative-source consistency routes to `COR-QS-001` through
+  `COR-QS-006` and `FIT-004` through `FIT-006`;
+- financial-fact separation routes to `COR-QS-007` through `COR-QS-010`,
+  `FIT-011`, and `FIT-032`;
+- finality and reconciliation route to `COR-QS-003` through `COR-QS-005`,
+  `REL-QS-002`, `REL-QS-004`, `REL-QS-008`, `FIT-028`, and `FIT-038`; and
+- failure independence routes to `BUS-QS-001`, `REL-QS-001` through
+  `REL-QS-010`, `FIT-015`, `FIT-017`, `FIT-021`, and `FIT-038`.
+
+These links do not alter any `FACT-*`, `RESP-*`, or `CONFLICT-*` record,
+authority assignment, lifecycle transfer, or status term.
+
 ## 15. AIP-2C review and acceptance criteria
 
 AIP-2C may accept or amend this proposal only after confirming that:

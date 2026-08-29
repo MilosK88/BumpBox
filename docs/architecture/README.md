@@ -134,6 +134,7 @@ separate dimensions defined by the [decision governance model](../decisions/READ
 | [On-chain/off-chain boundary](onchain-offchain-boundary.md) | Proposed; owner acceptance pending AIP-2C | Proposed authority for field classifications, data flows, public exposure, logging/telemetry, fixtures, and retention/deletion limitations. It does not select serialization, technology, or authorize implementation. |
 | [Trust model](trust-model.md) | Proposed; owner acceptance pending AIP-2C | Proposed authority for trust vocabulary, protected assets, trust zones, trust boundaries, privileged actors, superusers, compromise, and abuse cases. It does not define implementation mechanisms or authorize implementation. |
 | [Authority matrix](authority-matrix.md) | Proposed; owner acceptance pending AIP-2C | Proposed authority for logical roles, protected actions, complete role/action permissions, negative authorities, overlap, and authority lifecycle. Exact instruction enforcement remains deferred and unauthorized. |
+| [Quality-attribute scenarios](quality-attribute-scenarios.md) | Proposed; owner acceptance pending AIP-2C; verification not executed | Proposed authority for quality vocabulary, scenarios, measures, fitness functions, traceability, coverage, AIP-2 completion criteria, and proposed owner gates. It supplies requirements, not passing evidence, and authorizes no implementation. |
 | [ADR-0006](../decisions/ADR-0006-protocol-and-backend-boundary.md) | Proposed; owner response pending AIP-2C | Proposed decision history explaining why the layered BumpBox, Package Vault, private-source, adapter, and derived-system boundary is recommended. It does not accept the option or authorize implementation. |
 | [ADR-0007](../decisions/ADR-0007-role-separation.md) | Proposed; owner response pending AIP-2C | Proposed decision history explaining role separation, bounded capabilities, controller limitations, and minimum address guards. It does not accept the option or authorize implementation. |
 
@@ -150,10 +151,14 @@ Authority routing is one-source-per-scope:
   superusers, and abuse cases;
 - `authority-matrix.md` owns proposed roles, actions, permissions,
   prohibitions, overlap, and lifecycle;
+- `quality-attribute-scenarios.md` owns proposed quality vocabulary, scenarios,
+  measures, fitness functions, traceability, coverage, and AIP-2 completion
+  criteria;
 - ADR-0006 records the rationale for the layered responsibility boundary; and
 - ADR-0007 records the rationale for role separation and the capability model.
 
 Later documents MUST link to these proposed authorities rather than duplicate
-their complete inventories. Quality scenarios, states, custody, commitments,
-and technology remain assigned to later bounded work. None of these artifacts
-is accepted before AIP-2C.
+their complete inventories, including the 81 scenarios or 40 fitness-function
+records. States, custody, commitments, technology, and all verification remain
+assigned to later bounded work. None of these artifacts is accepted before
+AIP-2C.
