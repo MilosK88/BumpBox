@@ -26,6 +26,14 @@ derived observations. When accepted, it will be authoritative for:
 - conflict ownership and context-level reconciliation principles; and
 - failure independence.
 
+Context-level role and action authority is owned by the proposed
+[authority matrix](authority-matrix.md). Protected assets, trust zones,
+boundaries, privileged actors, and abuse cases are owned by the proposed
+[trust model](trust-model.md). The rationale for role separation and minimum
+address guards is owned by proposed
+[ADR-0007](../decisions/ADR-0007-role-separation.md). These links do not change
+any material-fact authority assignment or stable ID in this specification.
+
 It is not authoritative for exact states or transitions, instruction
 authorization, account layouts, PDA seeds, token-transfer mechanics,
 accounting equations, exact commitment encoding, retry algorithms, database
@@ -1069,7 +1077,10 @@ Accepted and proposed repository sources:
 - [Stakeholders and concerns](stakeholders-and-concerns.md)
 - [AIP-2 entry gate](aip-2-entry-gate.md)
 - [Proposed on-chain/off-chain boundary](onchain-offchain-boundary.md)
+- [Proposed trust model](trust-model.md)
+- [Proposed authority matrix](authority-matrix.md)
 - [Proposed ADR-0006](../decisions/ADR-0006-protocol-and-backend-boundary.md)
+- [Proposed ADR-0007](../decisions/ADR-0007-role-separation.md)
 
 Official source facts use the bounded source registry from AIP-2B.2A:
 

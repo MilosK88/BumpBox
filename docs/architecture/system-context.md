@@ -30,6 +30,13 @@ deadlines, instruction accounts, PDA seeds, token custody, commitment encoding,
 or deployment technology. Those decisions remain with the later artifacts and
 owner gates identified in this document.
 
+Detailed role/action permissions and negative authorities are routed to the
+proposed [authority matrix](authority-matrix.md). Protected assets, trust zones,
+boundaries, superusers, and abuse cases are routed to the proposed
+[trust model](trust-model.md). The role-separation rationale is routed to
+proposed [ADR-0007](../decisions/ADR-0007-role-separation.md); this context does
+not duplicate those inventories.
+
 The classifications, relationships, and requirements below are proposed. They
 do not assert that any application, program, adapter, indexer, or database
 exists, and they grant no implementation authority.
@@ -407,7 +414,10 @@ stop acceptance until a reviewed amendment identifies the authoritative source.
 - [AIP-2 entry gate](aip-2-entry-gate.md)
 - [Source-of-truth matrix](source-of-truth-matrix.md)
 - [On-chain/off-chain boundary](onchain-offchain-boundary.md)
+- [Trust model](trust-model.md)
+- [Authority matrix](authority-matrix.md)
 - [ADR-0006: Protocol and backend boundary](../decisions/ADR-0006-protocol-and-backend-boundary.md)
+- [ADR-0007: Role separation](../decisions/ADR-0007-role-separation.md)
 
 No new external source was required or accessed for this document. Platform
 facts are stated only at the context level accepted by repository inputs; later

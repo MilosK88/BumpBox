@@ -866,8 +866,8 @@ No conflict assigned to a later ADR is resolved by this document.
 | View | Stakeholder questions it must answer | Stakeholders represented |
 | --- | --- | --- |
 | System context | Who interacts with BumpBox, Package Vault, source systems, wallets, Solana, RPC, and operational projections? | STK-001, STK-002, STK-004, STK-008, STK-010, STK-012, STK-014, STK-018, STK-019. |
-| Trust model | Which inputs, operators, signers, origins, providers, and future superusers are trusted, and for what? | STK-001–STK-019. |
-| Authority matrix | Which context-level actions are allowed, prohibited, future, or unresolved, without inventing instruction behavior? | STK-001–STK-009, STK-011, STK-013, STK-014, STK-016, STK-019. |
+| [Trust model](trust-model.md) | Which inputs, operators, signers, origins, providers, and future superusers are trusted, and for what? | STK-001–STK-019. |
+| [Authority matrix](authority-matrix.md) | Which context-level actions are allowed, prohibited, future, or unresolved, without inventing instruction behavior? | STK-001–STK-009, STK-011, STK-013, STK-014, STK-016, STK-019. |
 | [Source-of-truth matrix](source-of-truth-matrix.md) | Which system owns each private, public, derived, signing, version, and reconciliation fact? | STK-001–STK-004, STK-008, STK-009, STK-012, STK-013, STK-015, STK-017–STK-019. |
 | [On-chain/off-chain boundary](onchain-offchain-boundary.md) | What remains public, private, secret, opaque, prohibited, or commitment-only? | STK-001–STK-004, STK-008–STK-010, STK-012–STK-017, STK-019, STK-020. |
 | Quality scenarios | How will security, privacy, correctness, reliability, usability, compatibility, and recovery concerns become measurable? | All STK-001–STK-020. |
@@ -877,8 +877,10 @@ No conflict assigned to a later ADR is resolved by this document.
 Every stakeholder in the catalogue appears in at least one mapping above and in
 the stakeholder-to-concern matrix. Proposed responsibility-boundary reasoning
 and its alternatives are recorded in
-[ADR-0006](../decisions/ADR-0006-protocol-and-backend-boundary.md); the ADR
-remains pending AIP-2C and does not replace either matrix.
+[ADR-0006](../decisions/ADR-0006-protocol-and-backend-boundary.md). Role-
+separation rationale is recorded in proposed
+[ADR-0007](../decisions/ADR-0007-role-separation.md). Both ADRs remain pending
+AIP-2C and do not replace the linked trust or authority specifications.
 
 ## 10. Deferred questions
 
@@ -931,7 +933,10 @@ confirm that:
 - [ADR-0021: Reference-kernel strategy](../decisions/ADR-0021-reference-kernel-strategy.md)
 - [Source-of-truth matrix](source-of-truth-matrix.md)
 - [On-chain/off-chain boundary](onchain-offchain-boundary.md)
+- [Trust model](trust-model.md)
+- [Authority matrix](authority-matrix.md)
 - [ADR-0006: Protocol and backend boundary](../decisions/ADR-0006-protocol-and-backend-boundary.md)
+- [ADR-0007: Role separation](../decisions/ADR-0007-role-separation.md)
 - [Open questions](../decisions/open-questions.md)
 - [AIP-2 entry gate](aip-2-entry-gate.md)
 

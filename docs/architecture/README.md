@@ -132,16 +132,28 @@ separate dimensions defined by the [decision governance model](../decisions/READ
 | [Stakeholders and concerns](stakeholders-and-concerns.md) | Proposed; owner acceptance pending AIP-2C | Proposed authority for stakeholder identities, objectives, assets, concerns, trust assumptions, and required architecture views. It does not define instruction authorization or authorize implementation. |
 | [Source-of-truth matrix](source-of-truth-matrix.md) | Proposed; owner acceptance pending AIP-2C | Proposed authority for material facts, lifecycle authority, responsibility ownership, status vocabulary, conflict/reconciliation principles, and failure independence. It does not define implementation mechanisms or authorize implementation. |
 | [On-chain/off-chain boundary](onchain-offchain-boundary.md) | Proposed; owner acceptance pending AIP-2C | Proposed authority for field classifications, data flows, public exposure, logging/telemetry, fixtures, and retention/deletion limitations. It does not select serialization, technology, or authorize implementation. |
+| [Trust model](trust-model.md) | Proposed; owner acceptance pending AIP-2C | Proposed authority for trust vocabulary, protected assets, trust zones, trust boundaries, privileged actors, superusers, compromise, and abuse cases. It does not define implementation mechanisms or authorize implementation. |
+| [Authority matrix](authority-matrix.md) | Proposed; owner acceptance pending AIP-2C | Proposed authority for logical roles, protected actions, complete role/action permissions, negative authorities, overlap, and authority lifecycle. Exact instruction enforcement remains deferred and unauthorized. |
 | [ADR-0006](../decisions/ADR-0006-protocol-and-backend-boundary.md) | Proposed; owner response pending AIP-2C | Proposed decision history explaining why the layered BumpBox, Package Vault, private-source, adapter, and derived-system boundary is recommended. It does not accept the option or authorize implementation. |
+| [ADR-0007](../decisions/ADR-0007-role-separation.md) | Proposed; owner response pending AIP-2C | Proposed decision history explaining role separation, bounded capabilities, controller limitations, and minimum address guards. It does not accept the option or authorize implementation. |
 
-Authority routing is one-source-per-scope: `system-context.md` remains the
-proposed context boundary; `stakeholders-and-concerns.md` remains the proposed
-stakeholder authority; `source-of-truth-matrix.md` is the proposed material-
-fact and responsibility authority; `onchain-offchain-boundary.md` is the
-proposed field-classification and data-flow authority; and ADR-0006 records why
-the boundary option is recommended. Later AIP-2 artifacts MUST link to these
-proposed authorities rather than restating their complete matrices or content.
-Detailed trust/actor authority, quality scenarios, states, custody,
-commitments, and technology remain assigned to later bounded work. None of
-these artifacts is accepted before AIP-2C, and no accepted architecture status
-changes during AIP-2B.2B.
+Authority routing is one-source-per-scope:
+
+- `system-context.md` owns the proposed logical context and relationships;
+- `stakeholders-and-concerns.md` owns the proposed stakeholder catalogue and
+  concerns;
+- `source-of-truth-matrix.md` owns proposed material facts, responsibility,
+  finality, conflicts, and reconciliation;
+- `onchain-offchain-boundary.md` owns proposed field classifications, flows,
+  public exposure, logging, and retention;
+- `trust-model.md` owns proposed trust vocabulary, assets, zones, boundaries,
+  superusers, and abuse cases;
+- `authority-matrix.md` owns proposed roles, actions, permissions,
+  prohibitions, overlap, and lifecycle;
+- ADR-0006 records the rationale for the layered responsibility boundary; and
+- ADR-0007 records the rationale for role separation and the capability model.
+
+Later documents MUST link to these proposed authorities rather than duplicate
+their complete inventories. Quality scenarios, states, custody, commitments,
+and technology remain assigned to later bounded work. None of these artifacts
+is accepted before AIP-2C.

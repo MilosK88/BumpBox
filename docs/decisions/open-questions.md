@@ -258,3 +258,29 @@ defaults for review, not silent decisions.
   GATE-ADR0006-001: DEFER
   GATE-ADR0006-001: AMEND: <complete replacement boundary>
   ```
+
+## OQ-AUTHORITY-001: Detailed logical-role, authority, and address-separation model
+
+- **Question:** Should ADR-0007 accept OPTION_2, preserving the accepted minimum
+  address inequalities while defining bounded capabilities, explicit
+  prohibitions, controller-overlap limitations, and a separate upgrade-authority
+  trust boundary?
+- **Status:** open.
+- **Owner:** Project owner.
+- **Recommendation:** Accept ADR-0007 OPTION_2 after AIP-2C reviews the complete
+  trust model, authority matrix, overlap analysis, lifecycle analysis, and abuse
+  cases.
+- **Blocks:** ADR-0007 acceptance; AIP-2 completion; AIP-3 entry;
+  instruction-level role enforcement; signer-negative test design; later
+  administrator and upgrade-governance work.
+- **Does not authorize:** Program implementation; exact signer lists; exact
+  account constraints; state machines; deadlines; resolver timeout; upgrade
+  custody; multisig or timelock selection; deployment; or production.
+- **Owner response syntax:**
+
+  ```text
+  GATE-ADR0007-001: ACCEPT_OPTION_2
+  GATE-ADR0007-001: REJECT
+  GATE-ADR0007-001: DEFER
+  GATE-ADR0007-001: AMEND: <complete replacement role model>
+  ```

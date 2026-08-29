@@ -408,3 +408,43 @@ itself.
 - **Implementation boundary:** No source code, manifest, test, tool
   installation, or Solana operation occurred.
 - **Phase boundary:** Program implementation remained unauthorized.
+
+## AIP-2B.3B trust-and-authority documentation record — 2026-08-29
+
+- **Sprint:** AIP-2B.3B.
+- **Date:** 2026-08-29.
+- **Source:** `docs/aip-2b2-responsibility-boundary` at
+  `7f32691826820c7ea509e703b4542333a4f7ec0d`.
+- **Local write branch:** `docs/aip-2b3-trust-authority`; the branch was not
+  pushed.
+- **Artifact scope:** Three proposed files were created: the trust model, the
+  complete authority matrix, and proposed ADR-0007. Exactly ten existing
+  documentation files received bounded routing, register, open-question, or
+  append-only provenance updates.
+- **Repository evidence used:** Accepted owner decisions, accepted product
+  specifications, accepted ADRs, repository governance, and all 35 starting
+  repository files were read. Proposed AIP-2B.1 and AIP-2B.2 inputs were used
+  only as proposed architecture.
+- **Official-source boundary:** No official source was re-accessed during this
+  sprint. The official Solana, SPL Token, Anza, and Wallet Standard evidence
+  already recorded by AIP-2B.3A was reused without changing its access date or
+  presenting it as newly accessed.
+- **Research boundary:** No competitor research or competitor implementation
+  inspection occurred. No external repository was cloned or downloaded.
+- **Independent-authorship boundary:** No external prose, diagram, schema,
+  source code, or test was copied.
+- **Private-material boundary:** No LuKul access occurred, and no private or
+  customer data entered the work.
+- **Architecture boundary:** No exact state machine, transition, deadline,
+  resolver-timeout outcome, signer or account implementation, PDA, token CPI,
+  custody or accounting implementation, pause implementation, commitment
+  encoding, adapter schema, idempotency algorithm, technology, framework, or
+  vendor was selected.
+- **Decision boundary:** ADR-0007 remains proposed and not started. No owner
+  response was recorded; ADR-0006 and all proposed AIP-2 specifications remain
+  unaccepted.
+- **Implementation boundary:** No source code, manifest, lockfile, test,
+  workflow, deployment artifact, build, or implementation authorization was
+  created.
+- **Phase boundary:** AIP-2B.4, AIP-2C, and AIP-3 did not begin. No commit or
+  push occurred. Program implementation remains unauthorized.

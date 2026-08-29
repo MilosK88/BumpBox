@@ -24,10 +24,10 @@ The product contract, MVP/non-goals, and terminology are accepted inputs for
 AIP-2 architecture. The two-layer audience is accepted for architecture use but
 is not market-validated. LuKul isolation is a binding architecture boundary.
 AIP-2 proposed architecture documentation is in progress on bounded
-documentation branches. The current context, stakeholder, source-of-truth,
-data-boundary, and ADR artifacts remain proposed pending AIP-2C owner review.
-AIP-3 is not authorized, program implementation remains unauthorized, and the
-toolchain remains proposed.
+documentation branches. The context, stakeholder, source-of-truth, data-
+boundary, trust-model, authority-matrix, ADR-0006, and ADR-0007 artifacts remain
+proposed pending AIP-2C owner review. AIP-3 is not authorized, program
+implementation remains unauthorized, and the toolchain remains proposed.
 
 ## License status
 
@@ -75,6 +75,9 @@ reviewed prior-art findings and does not claim unsupported invention.
 - [Accepted owner decision record](docs/product/owner-decision-record-2026-08-27.md)
 - [Passed AIP-2 entry gate](docs/architecture/aip-2-entry-gate.md)
 - [Architecture documentation standard](docs/architecture/README.md)
+- [Proposed trust model](docs/architecture/trust-model.md)
+- [Proposed complete authority matrix](docs/architecture/authority-matrix.md)
+- [Proposed ADR-0007: Role separation](docs/decisions/ADR-0007-role-separation.md)
 - [Decision governance and ADR index](docs/decisions/README.md)
 - [ADR-0022: Current public branding](docs/decisions/ADR-0022-public-branding.md)
 - [Decision register](docs/decisions/decision-register.md)

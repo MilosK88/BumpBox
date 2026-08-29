@@ -20,6 +20,14 @@ classifications, allowed and prohibited placement, context-level data flows,
 public exposure, correlation risks, logging and telemetry rules, fixture rules,
 and retention/deletion limitations.
 
+Signer/controller trust, wallet and frontend trust, public authority-address
+exposure, private-evidence access, and upgrade-key risk are routed to the
+proposed [trust model](trust-model.md). Context-level role and action authority
+is routed to the proposed [authority matrix](authority-matrix.md), and the
+role-separation rationale is routed to proposed
+[ADR-0007](../decisions/ADR-0007-role-separation.md). These bounded references
+do not change any `DATA-*` or `FLOW-*` record or classification.
+
 It is not authoritative for final field serialization, account layouts, exact
 event schemas, commitment canonicalization, a selected hash, nonce generation,
 transport, queues, retry algorithms, database schemas, or implementation
@@ -878,7 +886,10 @@ and every implementation mechanism remains deferred.
 - [System context](system-context.md)
 - [Stakeholders and concerns](stakeholders-and-concerns.md)
 - [Source-of-truth matrix](source-of-truth-matrix.md)
+- [Proposed trust model](trust-model.md)
+- [Proposed authority matrix](authority-matrix.md)
 - [Proposed ADR-0006](../decisions/ADR-0006-protocol-and-backend-boundary.md)
+- [Proposed ADR-0007](../decisions/ADR-0007-role-separation.md)
 - EXT-002, [Transactions](https://solana.com/docs/core/transactions), Solana Foundation.
 - EXT-006, [Token accounts](https://solana.com/docs/tokens/basics/create-token-account), Solana Foundation.
 - EXT-008, [RPC and commitment](https://solana.com/docs/rpc), Solana Foundation.
